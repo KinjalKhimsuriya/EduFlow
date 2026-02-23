@@ -1,0 +1,366 @@
+﻿
+@{
+    ViewData["Title"] = "Assignments";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>Assignment Management</h1>
+        <p class="subtitle">Create and manage student assignments</p>
+    </div>
+    <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addAssignmentModal">
+        <i class="bi bi-plus-lg me-1"></i> Create Assignment
+    </button>
+</div>
+
+<!-- Filter Bar -->
+<div class="ef-filter-bar mb-4 animate-in delay-1">
+    <div class="position-relative flex-grow-1" style="max-width:320px">
+        <i class="bi bi-search position-absolute"
+           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+        <input type="text" class="form-control ps-5" placeholder="Search assignments...">
+    </div>
+    <select class="form-select" style="width:180px">
+        <option selected>All Standards</option>
+        <option>10th</option>
+        <option>11th</option>
+        <option>12th</option>
+    </select>
+    <select class="form-select" style="width:180px">
+        <option selected>All Subjects</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+    </select>
+</div>
+
+<!-- Assignments Grid -->
+<div class="row g-4">
+    <!-- Assignment 1 -->
+    <div class="col-md-6 col-xl-4 animate-in delay-1">
+        <div class="ef-card h-100">
+            <div class="card-body-custom">
+                <div class="d-flex align-items-start justify-content-between mb-2">
+                    <h6 class="fw-semibold mb-0">Quadratic Equations Practice</h6>
+                    <span class="badge badge-soft-green rounded-pill">Active</span>
+                </div>
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge badge-soft-purple">11th Standard</span>
+                    <span class="badge badge-soft-blue">Mathematics</span>
+                </div>
+                <p class="text-muted small mb-3">
+                    Solve 20 quadratic equations using different methods including
+                    factoring and the quadratic formula.
+                </p>
+                <div class="d-flex align-items-center gap-3 mb-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Due: Feb 20</span>
+                    <span><i class="bi bi-award me-1"></i>50 marks</span>
+                </div>
+                <!-- Submission progress -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="text-muted">Submissions</span><span class="fw-medium">24/38</span>
+                    </div>
+                    <div class="progress progress-admin" style="height:6px">
+                        <div class="progress-bar" style="width:63%"></div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary flex-fill">
+                        <i class="bi bi-eye me-1"></i>View
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary"
+                            onclick="openEditAssignment('Quadratic Equations Practice','Solve 20 quadratic equations using different methods including factoring and the quadratic formula.','11th','Mathematics','50','2026-02-20','text')">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteAssignmentModal">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Assignment 2 -->
+    <div class="col-md-6 col-xl-4 animate-in delay-2">
+        <div class="ef-card h-100">
+            <div class="card-body-custom">
+                <div class="d-flex align-items-start justify-content-between mb-2">
+                    <h6 class="fw-semibold mb-0">Newton's Laws Lab Report</h6>
+                    <span class="badge badge-soft-amber rounded-pill">Due Soon</span>
+                </div>
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge badge-soft-purple">12th Standard</span>
+                    <span class="badge badge-soft-blue">Physics</span>
+                    <span class="badge badge-soft-cyan"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>
+                </div>
+                <p class="text-muted small mb-3">
+                    Write a lab report on the experiment demonstrating Newton's
+                    three laws of motion.
+                </p>
+                <div class="d-flex align-items-center gap-3 mb-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Due: Feb 18</span>
+                    <span><i class="bi bi-award me-1"></i>100 marks</span>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="text-muted">Submissions</span><span class="fw-medium">12/35</span>
+                    </div>
+                    <div class="progress progress-admin" style="height:6px">
+                        <div class="progress-bar" style="width:34%"></div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary flex-fill">
+                        <i class="bi bi-eye me-1"></i>View
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary"
+                            onclick="openEditAssignment('Newton&#39;s Laws Lab Report','Write a lab report on the experiment demonstrating Newton&#39;s three laws of motion.','12th','Physics','100','2026-02-18','pdf')">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteAssignmentModal">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Assignment 3 -->
+    <div class="col-md-6 col-xl-4 animate-in delay-3">
+        <div class="ef-card h-100">
+            <div class="card-body-custom">
+                <div class="d-flex align-items-start justify-content-between mb-2">
+                    <h6 class="fw-semibold mb-0">Chemical Bonding Worksheet</h6>
+                    <span class="badge badge-soft-red rounded-pill">Expired</span>
+                </div>
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge badge-soft-purple">11th Standard</span>
+                    <span class="badge badge-soft-blue">Chemistry</span>
+                </div>
+                <p class="text-muted small mb-3">
+                    Complete the worksheet on ionic, covalent, and metallic bonding
+                    types.
+                </p>
+                <div class="d-flex align-items-center gap-3 mb-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Due: Feb 10</span>
+                    <span><i class="bi bi-award me-1"></i>30 marks</span>
+                </div>
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="text-muted">Submissions</span><span class="fw-medium">35/38</span>
+                    </div>
+                    <div class="progress progress-green" style="height:6px">
+                        <div class="progress-bar" style="width:92%"></div>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary flex-fill">
+                        <i class="bi bi-eye me-1"></i>View
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary"
+                            onclick="openEditAssignment('Chemical Bonding Worksheet','Complete the worksheet on ionic, covalent, and metallic bonding types.','11th','Chemistry','30','2026-02-10','text')">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteAssignmentModal">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Assignment Modal -->
+<div class="modal fade" id="addAssignmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Create Assignment</h5><button type="button" class="btn-close"
+                                                                              data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Title</label><input type="text"
+                                                                            class="form-control" placeholder="Assignment title">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Description</label><textarea class="form-control" rows="3" placeholder="Assignment instructions"></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-4">
+                        <label class="form-label fw-medium">Standard</label><select class="form-select">
+                            <option>Select</option>
+                            <option>10th</option>
+                            <option>11th</option>
+                            <option>12th</option>
+                        </select>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label fw-medium">Subject</label><select class="form-select">
+                            <option>Select</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                        </select>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label fw-medium">Total Marks</label><input type="number"
+                                                                                      class="form-control" placeholder="100">
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Due Date</label><input type="date"
+                                                                                   class="form-control">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Type</label>
+                        <div class="d-flex gap-3 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="type"
+                                       id="typeText" checked><label class="form-check-label" for="typeText">
+                                    Text
+                                    Only
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="type"
+                                       id="typePdf"><label class="form-check-label" for="typePdf">PDF Upload</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Attachment (optional)</label><input type="file" class="form-control" accept=".pdf">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-admin">Create Assignment</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Assignment Modal -->
+<div class="modal fade" id="editAssignmentModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-pencil-square me-2"
+                       style="color:var(--admin-primary)"></i>Edit Assignment
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Title</label><input type="text"
+                                                                            class="form-control" id="editAsgTitle">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Description</label><textarea class="form-control" rows="3" id="editAsgDesc"></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-4">
+                        <label class="form-label fw-medium">Standard</label><select class="form-select" id="editAsgStandard">
+                            <option>Select</option>
+                            <option>10th</option>
+                            <option>11th</option>
+                            <option>12th</option>
+                        </select>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label fw-medium">Subject</label><select class="form-select" id="editAsgSubject">
+                            <option>Select</option>
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                        </select>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label fw-medium">Total Marks</label><input type="number"
+                                                                                      class="form-control" id="editAsgMarks">
+                    </div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Due Date</label><input type="date"
+                                                                                   class="form-control" id="editAsgDueDate">
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Type</label>
+                        <div class="d-flex gap-3 mt-2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="editType"
+                                       id="editTypeText"><label class="form-check-label" for="editTypeText">
+                                    Text
+                                    Only
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="editType"
+                                       id="editTypePdf"><label class="form-check-label" for="editTypePdf">
+                                    PDF
+                                    Upload
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Replace Attachment (optional)</label><input type="file" class="form-control" accept=".pdf">
+                    <small class="text-muted">Leave empty to keep existing file</small>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-admin">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteAssignmentModal" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-body text-center py-4">
+                <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width:56px;height:56px;background:rgba(239,68,68,0.1)">
+                    <i class="bi bi-trash-fill fs-4 text-danger"></i>
+                </div>
+                <h6 class="fw-bold mb-1">Delete Assignment?</h6>
+                <p class="text-muted small mb-3">All student submissions will be lost.</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openEditAssignment(title, desc, standard, subject, marks, dueDate, type) {
+            document.getElementById('editAsgTitle').value = title;
+            document.getElementById('editAsgDesc').value = desc;
+            const stdSel = document.getElementById('editAsgStandard');
+            const subSel = document.getElementById('editAsgSubject');
+            for (let o of stdSel.options) { if (o.text === standard) { stdSel.value = o.value; break; } }
+            for (let o of subSel.options) { if (o.text === subject) { subSel.value = o.value; break; } }
+            document.getElementById('editAsgMarks').value = marks;
+            document.getElementById('editAsgDueDate').value = dueDate;
+            document.getElementById(type === 'pdf' ? 'editTypePdf' : 'editTypeText').checked = true;
+            new bootstrap.Modal(document.getElementById('editAssignmentModal')).show();
+        }
+    </script>
+}
+

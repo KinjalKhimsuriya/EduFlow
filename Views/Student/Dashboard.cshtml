@@ -1,0 +1,340 @@
+﻿
+@{
+    ViewData["Title"] = "Student Dashboard - EduFlow Student";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<!-- Welcome Banner -->
+<div class="ef-welcome-banner student mb-4 animate-in">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+            <p class="mb-1 small" style="opacity:.8"><i class="bi bi-stars me-1"></i> Student Dashboard</p>
+            <h1 class="mb-1">Welcome back, Arjun! ðŸ‘‹</h1>
+            <p>11th Standard â€¢ Keep up the great work!</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a href="materials.html" class="btn btn-light fw-semibold">
+                <i class="bi bi-book me-1"></i> Study
+                Materials
+            </a>
+            <a href="assignments.html" class="btn btn-outline-light">
+                <i class="bi bi-file-earmark-text me-1"></i> Assignments
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3 animate-in delay-1">
+        <div class="ef-stat-card">
+            <div class="stat-icon icon-cyan"><i class="bi bi-book-fill"></i></div>
+            <div>
+                <div class="stat-value">5</div>
+                <div class="stat-label">Subjects</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3 animate-in delay-2">
+        <div class="ef-stat-card">
+            <div class="stat-icon icon-blue"><i class="bi bi-file-earmark-text-fill"></i></div>
+            <div>
+                <div class="stat-value">12</div>
+                <div class="stat-label">Materials</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3 animate-in delay-3">
+        <div class="ef-stat-card">
+            <div class="stat-icon icon-purple"><i class="bi bi-bar-chart-fill"></i></div>
+            <div>
+                <div class="stat-value">6</div>
+                <div class="stat-label">of 8 Assignments</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3 animate-in delay-4">
+        <div class="ef-stat-card">
+            <div class="stat-icon icon-emerald"><i class="bi bi-award-fill"></i></div>
+            <div>
+                <div class="stat-value">78%</div>
+                <div class="stat-label">Avg. Grade</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Grade Ring + Assignment Scores Row -->
+<div class="row g-4 mb-4">
+    <!-- Assignment Scores -->
+    <div class="col-lg-8 animate-in delay-2">
+        <div class="ef-card h-100">
+            <div class="card-header-custom">
+                <h5>
+                    <i class="bi bi-graph-up me-1" style="color:var(--student-primary)"></i> Assignment Scores
+                </h5>
+                <span class="badge badge-soft-cyan rounded-pill">4 graded</span>
+            </div>
+            <div class="card-body-custom">
+                <!-- Score 1 -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-medium">
+                            Quadratic
+                            Equations
+                        </span><span class="text-muted">42/50 (84%)</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar rounded-pill"
+                             style="width:84%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                    </div>
+                    <small class="text-muted">Mathematics</small>
+                </div>
+                <!-- Score 2 -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-medium">
+                            Newton's Laws
+                            Lab
+                        </span><span class="text-muted">88/100 (88%)</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar rounded-pill"
+                             style="width:88%;background:linear-gradient(to right,#10b981,#34d399)"></div>
+                    </div>
+                    <small class="text-muted">Physics</small>
+                </div>
+                <!-- Score 3 -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-medium">
+                            Chemical
+                            Bonding
+                        </span><span class="text-muted">22/30 (73%)</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar rounded-pill"
+                             style="width:73%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                    </div>
+                    <small class="text-muted">Chemistry</small>
+                </div>
+                <!-- Score 4 -->
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="fw-medium">
+                            Essay
+                            Writing
+                        </span><span class="text-muted">38/50 (76%)</span>
+                    </div>
+                    <div class="progress" style="height:8px">
+                        <div class="progress-bar rounded-pill"
+                             style="width:76%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                    </div>
+                    <small class="text-muted">English</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Overall Grade Ring -->
+    <div class="col-lg-4 animate-in delay-3">
+        <div class="ef-card h-100">
+            <div class="card-header-custom">
+                <h5><i class="bi bi-mortarboard-fill me-1" style="color:#10b981"></i> Overall Grade</h5>
+            </div>
+            <div class="card-body-custom d-flex flex-column align-items-center justify-content-center py-4">
+                <!-- SVG Grade Ring -->
+                <div class="position-relative" style="width:140px;height:140px">
+                    <svg width="140" height="140" style="transform:rotate(-90deg)">
+                        <circle cx="70" cy="70" r="60" fill="none" stroke="#e2e8f0" stroke-width="10" />
+                        <circle cx="70" cy="70" r="60" fill="none" stroke="#10b981" stroke-width="10"
+                                stroke-linecap="round" stroke-dasharray="376.99" stroke-dashoffset="83.94"
+                                style="transition:stroke-dashoffset 1s ease" />
+                    </svg>
+                    <div class="position-absolute top-50 start-50 translate-middle text-center">
+                        <div class="fw-bold" style="font-size:2rem">B+</div>
+                        <small class="text-muted">78%</small>
+                    </div>
+                </div>
+                <p class="text-muted small mt-3">ðŸ‘ Good Progress!</p>
+                <!-- Completion bar -->
+                <div class="w-100 mt-3">
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span class="text-muted">
+                            Assignment
+                            Completion
+                        </span><span>75%</span>
+                    </div>
+                    <div class="progress progress-student" style="height:6px">
+                        <div class="progress-bar" style="width:75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Materials -->
+<div class="ef-card mb-4 animate-in delay-3">
+    <div class="card-header-custom">
+        <h5><i class="bi bi-book-fill me-1" style="color:#2563eb"></i> Recent Study Materials</h5>
+        <a href="materials.html" class="btn btn-sm btn-student">View All</a>
+    </div>
+    <div class="card-body-custom">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="ef-material-card">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="material-icon icon-blue"><i class="bi bi-file-earmark-text-fill"></i></div>
+                        <div>
+                            <h6 class="fw-medium mb-0 small">Algebra Notes Ch.1</h6><small class="text-muted">Mathematics</small><br><small class="text-muted">
+                                Feb 10,
+                                2026
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ef-material-card">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="material-icon icon-cyan"><i class="bi bi-file-earmark-text-fill"></i></div>
+                        <div>
+                            <h6 class="fw-medium mb-0 small">Newton's Laws Summary</h6><small class="text-muted">Physics</small><br><small class="text-muted">
+                                Feb 8,
+                                2026
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ef-material-card">
+                    <div class="d-flex align-items-start gap-3">
+                        <div class="material-icon icon-emerald">
+                            <i class="bi bi-file-earmark-text-fill"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-medium mb-0 small">Organic Chemistry</h6><small class="text-muted">Chemistry</small><br><small class="text-muted">
+                                Feb 5,
+                                2026
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Assignments List -->
+<div class="ef-card mb-4 animate-in delay-4">
+    <div class="card-header-custom">
+        <h5>
+            <i class="bi bi-file-earmark-text-fill me-1" style="color:var(--admin-primary)"></i> Assignments
+        </h5>
+        <a href="assignments.html" class="btn btn-sm btn-student">View All</a>
+    </div>
+    <div class="card-body-custom p-0">
+        <table class="ef-table">
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Subject</th>
+                    <th>Due Date</th>
+                    <th>Marks</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-medium">Trigonometry Worksheet</td>
+                    <td>Mathematics</td>
+                    <td>Feb 22</td>
+                    <td>50</td>
+                    <td>
+                        <span class="badge badge-soft-amber rounded-pill">
+                            <i class="bi bi-clock me-1"></i>Pending
+                        </span>
+                    </td>
+                    <td>
+                        <a href="assignments.html" class="btn btn-sm btn-student">
+                            Submit <i class="bi bi-arrow-right ms-1"></i>
+                        </a>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-medium">Newton's Laws Lab</td>
+                    <td>Physics</td>
+                    <td>Feb 18</td>
+                    <td>100</td>
+                    <td>
+                        <span class="badge badge-soft-blue rounded-pill">
+                            <i class="bi bi-clock me-1"></i>Submitted
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td class="fw-medium">Quadratic Equations</td>
+                    <td>Mathematics</td>
+                    <td>Feb 15</td>
+                    <td>50</td>
+                    <td>
+                        <span class="badge badge-soft-green rounded-pill">
+                            <i class="bi bi-check-circle me-1"></i>Graded: 42/50
+                        </span>
+                    </td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Notifications -->
+<div class="ef-card animate-in delay-4">
+    <div class="card-header-custom">
+        <h5>
+            <i class="bi bi-bell-fill me-1" style="color:#f59e0b"></i> Notifications <span class="badge bg-danger rounded-pill ms-1">3</span>
+        </h5>
+        <a href="notifications.html" class="btn btn-sm btn-outline-secondary">View All</a>
+    </div>
+    <div class="card-body-custom p-0">
+        <div class="ef-notification-item priority-high d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-red flex-shrink-0">
+                <i class="bi bi-exclamation-triangle-fill small"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-0 small">Mid-term Examination Schedule</h6>
+                <p class="text-muted small mb-0 mt-1">
+                    Mid-term exams begin March 1st. Carry your hall tickets.
+                </p>
+                <small class="text-muted">Feb 15, 2026 â€¢ 10:30 AM</small>
+            </div>
+            <button class="btn btn-sm btn-light notif-dismiss" title="Mark as read">
+                <i class="bi bi-x"></i>
+            </button>
+        </div>
+        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-amber flex-shrink-0"><i class="bi bi-megaphone-fill small"></i></div>
+            <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-0 small">New Study Materials Available</h6>
+                <p class="text-muted small mb-0 mt-1">Physics and Chemistry materials uploaded.</p>
+                <small class="text-muted">Feb 12, 2026 â€¢ 2:15 PM</small>
+            </div>
+            <button class="btn btn-sm btn-light notif-dismiss"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="ef-notification-item priority-low d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-blue flex-shrink-0">
+                <i class="bi bi-info-circle-fill small"></i>
+            </div>
+            <div class="flex-grow-1">
+                <h6 class="fw-semibold mb-0 small">Assignment Deadline Extended</h6>
+                <p class="text-muted small mb-0 mt-1">Mathematics assignment extended to Feb 25th.</p>
+                <small class="text-muted">Feb 16, 2026 â€¢ 9:00 AM</small>
+            </div>
+            <button class="btn btn-sm btn-light notif-dismiss"><i class="bi bi-x"></i></button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,146 @@
+﻿
+@{
+    ViewData["Title"] = "Materials - EduFlow Student";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>Study Materials</h1>
+        <p class="subtitle">Access all your course materials</p>
+    </div>
+</div>
+
+<!-- Filter Bar -->
+<div class="ef-filter-bar mb-4 animate-in delay-1">
+    <div class="position-relative flex-grow-1" style="max-width:320px">
+        <i class="bi bi-search position-absolute"
+           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+        <input type="text" class="form-control ps-5" placeholder="Search materials...">
+    </div>
+    <select class="form-select" style="width:200px">
+        <option selected>All Subjects</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>English</option>
+        <option>Biology</option>
+    </select>
+</div>
+
+<p class="text-muted small mb-3 animate-in">Showing 6 materials</p>
+
+<!-- Materials Grid -->
+<div class="row g-4">
+    <div class="col-md-6 col-xl-4 animate-in delay-1">
+        <div class="ef-material-card">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="material-icon icon-blue"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="flex-grow-1">
+                    <h6 class="fw-semibold mb-0">Algebra Chapter 1</h6><small class="text-muted">Mathematics</small>
+                </div>
+            </div>
+            <p class="text-muted small mb-3">
+                Linear equations and quadratic equations explained with examples.
+            </p>
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-soft-cyan">Mathematics</span><small class="text-muted">Feb 10, 2026</small>
+            </div>
+            <button class="btn btn-sm btn-student w-100">
+                <i class="bi bi-download me-1"></i> Download
+                Material
+            </button>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-4 animate-in delay-2">
+        <div class="ef-material-card">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="material-icon icon-cyan"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="flex-grow-1">
+                    <h6 class="fw-semibold mb-0">Newton's Laws Summary</h6><small class="text-muted">Physics</small>
+                </div>
+            </div>
+            <p class="text-muted small mb-3">All three laws with practical examples and diagrams.</p>
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-soft-cyan">Physics</span><small class="text-muted">Feb 8, 2026</small>
+            </div>
+            <button class="btn btn-sm btn-student w-100">
+                <i class="bi bi-download me-1"></i> Download
+                Material
+            </button>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-4 animate-in delay-3">
+        <div class="ef-material-card">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="material-icon icon-emerald"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="flex-grow-1">
+                    <h6 class="fw-semibold mb-0">Organic Chemistry Basics</h6><small class="text-muted">Chemistry</small>
+                </div>
+            </div>
+            <p class="text-muted small mb-3">Carbon bonding, functional groups, and nomenclature.</p>
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-soft-cyan">Chemistry</span><small class="text-muted">Feb 5, 2026</small>
+            </div>
+            <button class="btn btn-sm btn-student w-100">
+                <i class="bi bi-download me-1"></i> Download
+                Material
+            </button>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-4 animate-in delay-1">
+        <div class="ef-material-card">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="material-icon icon-purple"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="flex-grow-1">
+                    <h6 class="fw-semibold mb-0">English Grammar Rules</h6><small class="text-muted">English</small>
+                </div>
+            </div>
+            <p class="text-muted small mb-3">Tenses, voice, and narration with practice exercises.</p>
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-soft-cyan">English</span><small class="text-muted">Feb 3, 2026</small>
+            </div>
+            <button class="btn btn-sm btn-student w-100">
+                <i class="bi bi-download me-1"></i> Download
+                Material
+            </button>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-4 animate-in delay-2">
+        <div class="ef-material-card">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="material-icon icon-amber"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="flex-grow-1">
+                    <h6 class="fw-semibold mb-0">Trigonometry Formulas</h6><small class="text-muted">Mathematics</small>
+                </div>
+            </div>
+            <p class="text-muted small mb-3">Complete trigonometric identities and formulas reference sheet.</p>
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-soft-cyan">Mathematics</span><small class="text-muted">Jan 28, 2026</small>
+            </div>
+            <button class="btn btn-sm btn-student w-100">
+                <i class="bi bi-download me-1"></i> Download
+                Material
+            </button>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-4 animate-in delay-3">
+        <div class="ef-material-card">
+            <div class="d-flex align-items-start gap-3 mb-3">
+                <div class="material-icon icon-pink"><i class="bi bi-file-earmark-text-fill"></i></div>
+                <div class="flex-grow-1">
+                    <h6 class="fw-semibold mb-0">Cell Biology Notes</h6><small class="text-muted">Biology</small>
+                </div>
+            </div>
+            <p class="text-muted small mb-3">Cell structure, organelles, and cell division processes.</p>
+            <div class="d-flex gap-2 mb-3">
+                <span class="badge badge-soft-cyan">Biology</span><small class="text-muted">Jan 25, 2026</small>
+            </div>
+            <button class="btn btn-sm btn-student w-100">
+                <i class="bi bi-download me-1"></i> Download
+                Material
+            </button>
+        </div>
+    </div>
+</div>
+

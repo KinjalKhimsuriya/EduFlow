@@ -1,0 +1,261 @@
+﻿
+@{
+    ViewData["Title"] = "Standards";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>Standard Management</h1>
+        <p class="subtitle">Manage classes and their subjects</p>
+    </div>
+    <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addStandardModal">
+        <i class="bi bi-plus-lg me-1"></i> Add Standard
+    </button>
+</div>
+
+<!-- Standards Grid -->
+<div class="row g-4">
+    <!-- Standard Card 1 -->
+    <div class="col-md-6 col-xl-4 animate-in delay-1">
+        <div class="ef-card h-100">
+            <div class="card-header-custom">
+                <h5>
+                    <i class="bi bi-mortarboard-fill me-1" style="color:var(--admin-primary)"></i> 10th Standard
+                </h5>
+                <span class="badge badge-soft-purple">STD-10</span>
+            </div>
+            <div class="card-body-custom">
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">42</div>
+                        <div class="text-muted small">Students</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">6</div>
+                        <div class="text-muted small">Subjects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">18</div>
+                        <div class="text-muted small">Materials</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <p class="small fw-medium text-muted mb-2">Subjects</p>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="badge bg-light text-dark border">Mathematics</span>
+                        <span class="badge bg-light text-dark border">Science</span>
+                        <span class="badge bg-light text-dark border">English</span>
+                        <span class="badge bg-light text-dark border">Hindi</span>
+                        <span class="badge bg-light text-dark border">Social Studies</span>
+                        <span class="badge bg-light text-dark border">Computer</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary flex-fill"
+                            onclick="openEditStandard('10th Standard','STD-10','Mathematics, Science, English, Hindi, Social Studies, Computer')">
+                        <i class="bi bi-pencil me-1"></i>
+                        Edit
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteStandardModal">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Standard Card 2 -->
+    <div class="col-md-6 col-xl-4 animate-in delay-2">
+        <div class="ef-card h-100">
+            <div class="card-header-custom">
+                <h5>
+                    <i class="bi bi-mortarboard-fill me-1" style="color:var(--admin-primary)"></i> 11th Standard
+                </h5>
+                <span class="badge badge-soft-purple">STD-11</span>
+            </div>
+            <div class="card-body-custom">
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">38</div>
+                        <div class="text-muted small">Students</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">5</div>
+                        <div class="text-muted small">Subjects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">12</div>
+                        <div class="text-muted small">Materials</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <p class="small fw-medium text-muted mb-2">Subjects</p>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="badge bg-light text-dark border">Physics</span>
+                        <span class="badge bg-light text-dark border">Chemistry</span>
+                        <span class="badge bg-light text-dark border">Mathematics</span>
+                        <span class="badge bg-light text-dark border">English</span>
+                        <span class="badge bg-light text-dark border">Biology</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary flex-fill"
+                            onclick="openEditStandard('11th Standard','STD-11','Physics, Chemistry, Mathematics, English, Biology')">
+                        <i class="bi bi-pencil me-1"></i>
+                        Edit
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteStandardModal">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Standard Card 3 -->
+    <div class="col-md-6 col-xl-4 animate-in delay-3">
+        <div class="ef-card h-100">
+            <div class="card-header-custom">
+                <h5>
+                    <i class="bi bi-mortarboard-fill me-1" style="color:var(--admin-primary)"></i> 12th Standard
+                </h5>
+                <span class="badge badge-soft-purple">STD-12</span>
+            </div>
+            <div class="card-body-custom">
+                <div class="d-flex justify-content-between mb-3">
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">35</div>
+                        <div class="text-muted small">Students</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">5</div>
+                        <div class="text-muted small">Subjects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="fw-bold fs-5">10</div>
+                        <div class="text-muted small">Materials</div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <p class="small fw-medium text-muted mb-2">Subjects</p>
+                    <div class="d-flex flex-wrap gap-1">
+                        <span class="badge bg-light text-dark border">Physics</span>
+                        <span class="badge bg-light text-dark border">Chemistry</span>
+                        <span class="badge bg-light text-dark border">Mathematics</span>
+                        <span class="badge bg-light text-dark border">English</span>
+                        <span class="badge bg-light text-dark border">Computer Sci</span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-primary flex-fill"
+                            onclick="openEditStandard('12th Standard','STD-12','Physics, Chemistry, Mathematics, English, Computer Sci')">
+                        <i class="bi bi-pencil me-1"></i>
+                        Edit
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                            data-bs-target="#deleteStandardModal">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Standard Modal -->
+<div class="modal fade" id="addStandardModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Add Standard</h5><button type="button" class="btn-close"
+                                                                         data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Standard Name</label><input type="text"
+                                                                                    class="form-control" placeholder="e.g. 10th Standard">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Code</label><input type="text"
+                                                                           class="form-control" placeholder="e.g. STD-10">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Subjects (comma separated)</label><input type="text" class="form-control" placeholder="Mathematics, Science, English">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-admin">Create Standard</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Standard Modal -->
+<div class="modal fade" id="editStandardModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-pencil-square me-2"
+                       style="color:var(--admin-primary)"></i>Edit Standard
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Standard Name</label><input type="text"
+                                                                                    class="form-control" id="editStdName">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Code</label><input type="text"
+                                                                           class="form-control" id="editStdCode">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Subjects (comma separated)</label><input type="text" class="form-control" id="editStdSubjects">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-admin">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteStandardModal" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-body text-center py-4">
+                <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width:56px;height:56px;background:rgba(239,68,68,0.1)">
+                    <i class="bi bi-trash-fill fs-4 text-danger"></i>
+                </div>
+                <h6 class="fw-bold mb-1">Delete Standard?</h6>
+                <p class="text-muted small mb-3">All students and materials in this standard will be affected.</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openEditStandard(name, code, subjects) {
+            document.getElementById('editStdName').value = name;
+            document.getElementById('editStdCode').value = code;
+            document.getElementById('editStdSubjects').value = subjects;
+            new bootstrap.Modal(document.getElementById('editStandardModal')).show();
+        }
+    </script>
+}
+

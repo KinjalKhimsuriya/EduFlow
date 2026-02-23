@@ -1,0 +1,200 @@
+﻿
+@{
+    ViewData["Title"] = "Students";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Page Header -->
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>Student Management</h1>
+        <p class="subtitle">Manage all enrolled students</p>
+    </div>
+    <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+        <i class="bi bi-plus-lg me-1"></i> Add Student
+    </button>
+</div>
+
+<!-- Filter Bar -->
+<div class="ef-filter-bar mb-4 animate-in delay-1">
+    <div class="position-relative flex-grow-1" style="max-width:320px">
+        <i class="bi bi-search position-absolute"
+           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+        <input type="text" class="form-control ps-5" placeholder="Search students...">
+    </div>
+    <select class="form-select" style="width:200px">
+        <option selected>All Standards</option>
+        <option>10th Standard</option>
+        <option>11th Standard</option>
+        <option>12th Standard</option>
+    </select>
+</div>
+
+<!-- Students Table -->
+<div class="ef-card animate-in delay-2">
+    <div class="card-body-custom p-0">
+        <table class="ef-table">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Standard</th>
+                    <th>Roll No</th>
+                    <th>Status</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:36px;height:36px;background:rgba(147,51,234,0.1)">
+                                <i class="bi bi-person-fill" style="color:var(--admin-primary)"></i>
+                            </div>
+                            <span class="fw-medium">Arjun Patel</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">arjun@example.com</td>
+                    <td><span class="badge badge-soft-purple rounded-pill">11th</span></td>
+                    <td>101</td>
+                    <td><span class="badge badge-soft-green rounded-pill">Active</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary me-1" title="View">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-primary me-1" title="Edit">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger" title="Delete">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+                <!-- Row 2 -->
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:36px;height:36px;background:rgba(236,72,153,0.1)">
+                                <i class="bi bi-person-fill" style="color:#ec4899"></i>
+                            </div>
+                            <span class="fw-medium">Priya Sharma</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">priya@example.com</td>
+                    <td><span class="badge badge-soft-purple rounded-pill">10th</span></td>
+                    <td>205</td>
+                    <td><span class="badge badge-soft-green rounded-pill">Active</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="bi bi-eye"></i></button>
+                        <button class="btn btn-sm btn-outline-primary me-1">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+                <!-- Row 3 -->
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:36px;height:36px;background:rgba(37,99,235,0.1)">
+                                <i class="bi bi-person-fill" style="color:#2563eb"></i>
+                            </div>
+                            <span class="fw-medium">Rahul Verma</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">rahul@example.com</td>
+                    <td><span class="badge badge-soft-purple rounded-pill">12th</span></td>
+                    <td>312</td>
+                    <td><span class="badge badge-soft-green rounded-pill">Active</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="bi bi-eye"></i></button>
+                        <button class="btn btn-sm btn-outline-primary me-1">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+                <!-- Row 4 -->
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center"
+                                 style="width:36px;height:36px;background:rgba(16,185,129,0.1)">
+                                <i class="bi bi-person-fill" style="color:#10b981"></i>
+                            </div>
+                            <span class="fw-medium">Sneha Gupta</span>
+                        </div>
+                    </td>
+                    <td class="text-muted">sneha@example.com</td>
+                    <td><span class="badge badge-soft-purple rounded-pill">11th</span></td>
+                    <td>102</td>
+                    <td><span class="badge badge-soft-amber rounded-pill">Pending</span></td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="bi bi-eye"></i></button>
+                        <button class="btn btn-sm btn-outline-primary me-1">
+                            <i class="bi bi-pencil"></i>
+                        </button>
+                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- Add Student Modal -->
+<div class="modal fade" id="addStudentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Add New Student</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Full Name</label><input type="text"
+                                                                                    class="form-control" placeholder="Enter full name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Email</label><input type="email"
+                                                                                class="form-control" placeholder="Enter email">
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Standard</label>
+                            <select class="form-select">
+                                <option>Select Standard</option>
+                                <option>10th</option>
+                                <option>11th</option>
+                                <option>12th</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Roll Number</label><input type="text"
+                                                                                          class="form-control" placeholder="Roll No">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Password</label><input type="password"
+                                                                                   class="form-control" placeholder="Set password">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Profile Picture</label><input type="file"
+                                                                                          class="form-control" accept="image/*">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-admin">Add Student</button>
+            </div>
+        </div>
+    </div>
+</div>
+

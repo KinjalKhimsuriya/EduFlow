@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Admin Dashboard - EduFlow</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body class="admin-theme">
+
+    <!-- Animated background blobs -->
+    <div class="dash-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <button class="ef-mobile-toggle" id="sidebarToggle"><i class="bi bi-list fs-5"></i></button>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="ef-sidebar admin-sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="ef-logo-icon admin">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
+                          fill="white" opacity="0.95" />
+                    <path d="M42 30c3-6 6-12 6-20" stroke="#f472b6" stroke-width="4" stroke-linecap="round"
+                          fill="none" />
+                    <path d="M44 10l4-5 4 5" stroke="#f472b6" stroke-width="3.5" stroke-linecap="round"
+                          stroke-linejoin="round" fill="none" />
+                    <circle cx="48" cy="4" r="3" fill="#f472b6" />
+                </svg>
+            </div>
+            <div>
+                <div class="logo-text">EduFlow</div>
+                <div class="sidebar-subtitle">Admin Panel</div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a asp-action="Dashboard" asp-controller="Admin" class="nav-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
+            <a asp-action="Students" asp-controller="Admin" class="nav-link"><i class="bi bi-people-fill"></i> Students</a>
+            <a asp-action="Index" asp-controller="Standards" class="nav-link"><i class="bi bi-mortarboard-fill"></i> Standards</a>
+            <a asp-action="AdminMaterials" asp-controller="Materials" class="nav-link"><i class="bi bi-book-fill"></i> Materials</a>
+            <a asp-action="AdminAssignments" asp-controller="Assignments" class="nav-link"><i class="bi bi-file-earmark-text-fill"></i> Assignments</a>
+            <a asp-action="AdminNotifications" asp-controller="Notifications" class="nav-link"><i class="bi bi-bell-fill"></i> Notifications</a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="../login.html" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Logout</a>
+        </div>
+    </aside>
+    
+    <!-- ============ MAIN ============ -->
+    <main class="ef-main">
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // Bar Chart — Students per Standard (gradient fill like React)
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        const barGradient = barCtx.createLinearGradient(0, 0, 0, 260);
+        barGradient.addColorStop(0, 'hsla(266,65%,58%,0.8)');
+        barGradient.addColorStop(1, 'hsla(340,75%,60%,0.8)');
+
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['9th', '10th', '11th', '12th'],
+                datasets: [{
+                    label: 'Students',
+                    data: [41, 42, 38, 35],
+                    backgroundColor: barGradient,
+                    borderRadius: 8,
+                    borderSkipped: false,
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#9ca3af' } },
+                    y: { grid: { color: 'rgba(0,0,0,0.06)', drawBorder: false }, ticks: { color: '#9ca3af' } }
+                }
+            }
+        });
+
+        // Pie Chart — Distribution by Standard (donut with modern palette)
+        new Chart(document.getElementById('pieChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['9th (26%)', '10th (27%)', '11th (24%)', '12th (23%)'],
+                datasets: [{
+                    data: [41, 42, 38, 35],
+                    backgroundColor: [
+                        'hsl(266, 65%, 58%)',
+                        'hsl(200, 80%, 55%)',
+                        'hsl(340, 75%, 60%)',
+                        'hsl(160, 60%, 50%)'
+                    ],
+                    borderWidth: 0,
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                cutout: '55%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 16, usePointStyle: true, pointStyle: 'circle', font: { size: 12 } } }
+                },
+                maintainAspectRatio: true,
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

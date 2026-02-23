@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduFlow – Where Learning Meets Innovation</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EduFlow.styles.css" asp-append-version="true" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+</head>
+<body class="landing-page">
+    <!-- Animated Background -->
+    <div class="landing-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="landing-nav" id="landingNav">
+        <div class="container d-flex align-items-center justify-content-between py-3">
+            <!-- Logo -->
+            <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+                <div class="ef-logo-icon default">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
+                              fill="white" opacity="0.95" />
+                        <path d="M42 30c3-6 6-12 6-20" stroke="#34d399" stroke-width="4" stroke-linecap="round"
+                              fill="none" />
+                        <path d="M44 10l4-5 4 5" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"
+                              stroke-linejoin="round" fill="none" />
+                        <circle cx="48" cy="4" r="3" fill="#34d399" />
+                    </svg>
+                </div>
+                <span class="fw-bold fs-5"
+                      style="background:linear-gradient(to right,#818cf8,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
+                      EduFlow
+                </span>
+            </a>
+            <div class="d-flex align-items-center gap-2">
+                <a asp-action="Login" asp-controller="Home" class="btn btn-sm text-light d-none d-sm-inline-flex"
+                   style="background:transparent;border:1px solid rgba(255,255,255,0.08)">Student Login</a>
+                <a asp-action="Login" asp-controller="Home" class="btn btn-sm"
+                   style="background:linear-gradient(to right,#4f46e5,#7c3aed);color:#fff;border:none">Admin Login</a>
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="landing-footer position-relative" style="z-index:1">
+        <div class="container py-5">
+            <div class="row g-5">
+                <!-- Brand -->
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="ef-logo-icon default" style="width:36px;height:36px">
+                            <svg viewBox="0 0 64 64" fill="none">
+                                <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
+                                      fill="white" opacity="0.95" />
+                                <path d="M42 30c3-6 6-12 6-20" stroke="#34d399" stroke-width="4" stroke-linecap="round"
+                                      fill="none" />
+                                <path d="M44 10l4-5 4 5" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"
+                                      stroke-linejoin="round" fill="none" />
+                                <circle cx="48" cy="4" r="3" fill="#34d399" />
+                            </svg>
+                        </div>
+                        <span class="fw-bold"
+                              style="background:linear-gradient(to right,#818cf8,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent">EduFlow</span>
+                    </div>
+                    <p class="small" style="color:#94a3b8;max-width:400px;line-height:1.8">
+                        EduFlow is a modern education
+                        management platform that empowers institutions with powerful tools for student management,
+                        resource sharing, and seamless communication.
+                    </p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-3"
+                           style="width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)">
+                            <i class="bi bi-twitter-x small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-3"
+                           style="width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)">
+                            <i class="bi bi-github small"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-3"
+                           style="width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)">
+                            <i class="bi bi-linkedin small"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Platform links -->
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-semibold small text-uppercase mb-3" style="letter-spacing:0.1em">
+                        Platform
+                    </h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li>
+                            <a href="admin/dashboard.html" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Admin Portal
+                            </a>
+                        </li>
+                        <li>
+                            <a href="student/dashboard.html" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Student Portal
+                            </a>
+                        </li>
+                        <li>
+                            <a href="student/materials.html" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Study Materials
+                            </a>
+                        </li>
+                        <li>
+                            <a href="student/assignments.html" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Assignments
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Resources links -->
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-semibold small text-uppercase mb-3" style="letter-spacing:0.1em">
+                        Resources
+                    </h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li>
+                            <a href="#" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small"
+                                   style="color:#475569"></i> Documentation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small"
+                                   style="color:#475569"></i> Help Center
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small"
+                                   style="color:#475569"></i> Privacy Policy
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="d-flex align-items-center gap-1">
+                                <i class="bi bi-chevron-right small"
+                                   style="color:#475569"></i> Terms of Service
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.05)">
+            <div class="container py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+                <p class="mb-0 small" style="color:#475569">
+                    &copy; 2026 EduFlow. All rights reserved. Built with ❤️ for
+                    education.
+                </p>
+                <a href="#" class="small d-flex align-items-center gap-1" style="color:#475569"
+                   onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
+                    Back to top <i class="bi bi-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

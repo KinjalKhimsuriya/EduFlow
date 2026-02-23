@@ -1,0 +1,335 @@
+﻿
+@{
+    ViewData["Title"] = "Notifications";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>Notification Management</h1>
+        <p class="subtitle">Send announcements to students</p>
+    </div>
+    <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addNotifModal">
+        <i class="bi bi-plus-lg me-1"></i> Create Notification
+    </button>
+</div>
+
+<!-- Filter -->
+<div class="ef-filter-bar mb-4 animate-in delay-1">
+    <div class="position-relative flex-grow-1" style="max-width:320px">
+        <i class="bi bi-search position-absolute"
+           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+        <input type="text" class="form-control ps-5" placeholder="Search notifications...">
+    </div>
+    <select class="form-select" style="width:180px">
+        <option selected>All Types</option>
+        <option>Announcement</option>
+        <option>Exam</option>
+        <option>Assignment</option>
+    </select>
+    <select class="form-select" style="width:180px">
+        <option selected>All Priority</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+</div>
+
+<!-- Notification List -->
+<div class="ef-card animate-in delay-2">
+    <div class="card-body-custom p-0">
+        <!-- Notification 1 â€“ High Priority -->
+        <div class="ef-notification-item priority-high d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-red flex-shrink-0">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h6 class="fw-semibold mb-0">Mid-term Examination Schedule</h6>
+                    <span class="badge badge-soft-red rounded-pill small">High</span>
+                    <span class="badge badge-soft-amber rounded-pill small">Exam</span>
+                </div>
+                <p class="text-muted small mb-1">
+                    Mid-term examinations will begin from March 1st. Students must
+                    carry their hall tickets. Check the detailed schedule on the notice board.
+                </p>
+                <div class="d-flex gap-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Feb 15, 2026</span>
+                    <span><i class="bi bi-mortarboard me-1"></i>All Standards</span>
+                </div>
+            </div>
+            <div class="d-flex gap-1 flex-shrink-0">
+                <button class="btn btn-sm btn-outline-primary"
+                        onclick="openEditNotif('Mid-term Examination Schedule','Mid-term examinations will begin from March 1st. Students must carry their hall tickets. Check the detailed schedule on the notice board.','Exam','High','all')">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteNotifModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification 2 â€“ Medium Priority -->
+        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-amber flex-shrink-0"><i class="bi bi-megaphone-fill"></i></div>
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h6 class="fw-semibold mb-0">New Study Materials Available</h6>
+                    <span class="badge badge-soft-amber rounded-pill small">Medium</span>
+                    <span class="badge badge-soft-blue rounded-pill small">Announcement</span>
+                </div>
+                <p class="text-muted small mb-1">
+                    New study materials for Physics and Chemistry have been
+                    uploaded. Students can download them from the Materials section.
+                </p>
+                <div class="d-flex gap-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Feb 12, 2026</span>
+                    <span><i class="bi bi-mortarboard me-1"></i>11th, 12th</span>
+                </div>
+            </div>
+            <div class="d-flex gap-1 flex-shrink-0">
+                <button class="btn btn-sm btn-outline-primary"
+                        onclick="openEditNotif('New Study Materials Available','New study materials for Physics and Chemistry have been uploaded. Students can download them from the Materials section.','Announcement','Medium','11th,12th')">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteNotifModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification 3 â€“ Low Priority -->
+        <div class="ef-notification-item priority-low d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-blue flex-shrink-0"><i class="bi bi-info-circle-fill"></i></div>
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h6 class="fw-semibold mb-0">Holiday Notice â€“ Republic Day</h6>
+                    <span class="badge badge-soft-blue rounded-pill small">Low</span>
+                    <span class="badge badge-soft-purple rounded-pill small">Announcement</span>
+                </div>
+                <p class="text-muted small mb-1">
+                    School will remain closed on January 26th for Republic Day.
+                    Regular classes will resume on January 27th.
+                </p>
+                <div class="d-flex gap-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Jan 24, 2026</span>
+                    <span><i class="bi bi-mortarboard me-1"></i>All Standards</span>
+                </div>
+            </div>
+            <div class="d-flex gap-1 flex-shrink-0">
+                <button class="btn btn-sm btn-outline-primary"
+                        onclick="openEditNotif('Holiday Notice â€“ Republic Day','School will remain closed on January 26th for Republic Day. Regular classes will resume on January 27th.','Announcement','Low','all')">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteNotifModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification 4 -->
+        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3">
+            <div class="rounded-3 p-2 icon-purple flex-shrink-0">
+                <i class="bi bi-file-earmark-text-fill"></i>
+            </div>
+            <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h6 class="fw-semibold mb-0">Assignment Deadline Extended</h6>
+                    <span class="badge badge-soft-amber rounded-pill small">Medium</span>
+                    <span class="badge badge-soft-cyan rounded-pill small">Assignment</span>
+                </div>
+                <p class="text-muted small mb-1">
+                    The deadline for the Mathematics assignment has been extended
+                    to February 25th.
+                </p>
+                <div class="d-flex gap-3 small text-muted">
+                    <span><i class="bi bi-calendar3 me-1"></i>Feb 16, 2026</span>
+                    <span><i class="bi bi-mortarboard me-1"></i>11th Standard</span>
+                </div>
+            </div>
+            <div class="d-flex gap-1 flex-shrink-0">
+                <button class="btn btn-sm btn-outline-primary"
+                        onclick="openEditNotif('Assignment Deadline Extended','The deadline for the Mathematics assignment has been extended to February 25th.','Assignment','Medium','11th')">
+                    <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
+                        data-bs-target="#deleteNotifModal">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Notification Modal -->
+<div class="modal fade" id="addNotifModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Create Notification</h5><button type="button" class="btn-close"
+                                                                                data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Title</label><input type="text"
+                                                                            class="form-control" placeholder="Notification title">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Message</label><textarea class="form-control"
+                                                                                 rows="3" placeholder="Notification message"></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Type</label><select class="form-select">
+                            <option>Announcement</option>
+                            <option>Exam</option>
+                            <option>Assignment</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Priority</label><select class="form-select">
+                            <option>Low</option>
+                            <option selected>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Target Standards</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="allStd"
+                                   checked><label class="form-check-label" for="allStd">All</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="std10"><label class="form-check-label" for="std10">10th</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="std11"><label class="form-check-label" for="std11">11th</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="std12"><label class="form-check-label" for="std12">12th</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-admin">Send Notification</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Notification Modal -->
+<div class="modal fade" id="editNotifModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">
+                    <i class="bi bi-pencil-square me-2"
+                       style="color:var(--admin-primary)"></i>Edit Notification
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Title</label><input type="text"
+                                                                            class="form-control" id="editNotifTitle">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Message</label><textarea class="form-control"
+                                                                                 rows="3" id="editNotifMsg"></textarea>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Type</label><select class="form-select"
+                                                                                id="editNotifType">
+                            <option>Announcement</option>
+                            <option>Exam</option>
+                            <option>Assignment</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label fw-medium">Priority</label><select class="form-select" id="editNotifPriority">
+                            <option>Low</option>
+                            <option>Medium</option>
+                            <option>High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Target Standards</label>
+                    <div class="d-flex flex-wrap gap-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="editAllStd"><label class="form-check-label" for="editAllStd">All</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="editStd10"><label class="form-check-label" for="editStd10">10th</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="editStd11"><label class="form-check-label" for="editStd11">11th</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="editStd12"><label class="form-check-label" for="editStd12">12th</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-admin">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteNotifModal" tabindex="-1">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-body text-center py-4">
+                <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width:56px;height:56px;background:rgba(239,68,68,0.1)">
+                    <i class="bi bi-trash-fill fs-4 text-danger"></i>
+                </div>
+                <h6 class="fw-bold mb-1">Delete Notification?</h6>
+                <p class="text-muted small mb-3">This action cannot be undone.</p>
+                <div class="d-flex gap-2 justify-content-center">
+                    <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button class="btn btn-danger btn-sm">Delete</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+         function openEditNotif(title, message, type, priority, targets) {
+            document.getElementById('editNotifTitle').value = title;
+            document.getElementById('editNotifMsg').value = message;
+            const typeSel = document.getElementById('editNotifType');
+            const priSel = document.getElementById('editNotifPriority');
+            for (let o of typeSel.options) { if (o.text === type) { typeSel.value = o.value; break; } }
+            for (let o of priSel.options) { if (o.text === priority) { priSel.value = o.value; break; } }
+            // Set target checkboxes
+            document.getElementById('editAllStd').checked = targets === 'all';
+            document.getElementById('editStd10').checked = targets.includes('10th');
+            document.getElementById('editStd11').checked = targets.includes('11th');
+            document.getElementById('editStd12').checked = targets.includes('12th');
+            new bootstrap.Modal(document.getElementById('editNotifModal')).show();
+        }
+    </script>
+}
+

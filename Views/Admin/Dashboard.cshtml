@@ -1,0 +1,187 @@
+﻿
+@{
+    ViewData["Title"] = "Dashboard - EduFlow Admin";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Welcome Header (matches React) -->
+<div class="dash-header animate-in">
+    <div class="dash-header-icon"><i class="bi bi-stars"></i></div>
+    <div>
+        <h1>Welcome back, <span>Admin</span>!</h1>
+        <p>Here's what's happening at your tuition center today</p>
+    </div>
+</div>
+
+<!-- Stats Grid — 4 cards matching StatCard.tsx variants -->
+<div class="row g-4 mb-4 mt-2">
+    <!-- Total Students — primary (violet → purple) -->
+    <div class="col-6 col-lg-3 animate-in delay-1">
+        <div class="stat-card-wrap">
+            <div class="glow glow-purple"></div>
+            <div class="stat-card-inner">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <p class="stat-label">Total Students</p>
+                        <p class="stat-value">156</p>
+                    </div>
+                    <div class="stat-icon-box glow-purple"><i class="bi bi-people-fill"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Total Standards — accent (cyan → blue) -->
+    <div class="col-6 col-lg-3 animate-in delay-2">
+        <div class="stat-card-wrap">
+            <div class="glow glow-cyan"></div>
+            <div class="stat-card-inner">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <p class="stat-label">Total Standards</p>
+                        <p class="stat-value">8</p>
+                    </div>
+                    <div class="stat-icon-box glow-cyan"><i class="bi bi-mortarboard-fill"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Study Materials — success (green → emerald) -->
+    <div class="col-6 col-lg-3 animate-in delay-3">
+        <div class="stat-card-wrap">
+            <div class="glow glow-green"></div>
+            <div class="stat-card-inner">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <p class="stat-label">Study Materials</p>
+                        <p class="stat-value">42</p>
+                    </div>
+                    <div class="stat-icon-box glow-green"><i class="bi bi-book-fill"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Total Subjects — info (pink → rose) -->
+    <div class="col-6 col-lg-3 animate-in delay-4">
+        <div class="stat-card-wrap">
+            <div class="glow glow-pink"></div>
+            <div class="stat-card-inner">
+                <div class="d-flex align-items-start justify-content-between">
+                    <div>
+                        <p class="stat-label">Total Subjects</p>
+                        <p class="stat-value">24</p>
+                    </div>
+                    <div class="stat-icon-box glow-pink"><i class="bi bi-file-earmark-text-fill"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row — Bar + Pie side by side (matches React) -->
+<div class="row g-4 mb-4">
+    <!-- Bar Chart — Students per Standard -->
+    <div class="col-lg-6 animate-in delay-2">
+        <div class="glass-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="card-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">
+                    <i class="bi bi-graph-up"></i>
+                </div>
+                <h5>Students per Standard</h5>
+            </div>
+            <div style="height:260px"><canvas id="barChart"></canvas></div>
+        </div>
+    </div>
+    <!-- Pie Chart — Distribution by Standard -->
+    <div class="col-lg-6 animate-in delay-3">
+        <div class="glass-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="card-icon" style="background:linear-gradient(135deg,#06b6d4,#2563eb)">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <h5>Distribution by Standard</h5>
+            </div>
+            <div class="d-flex align-items-center justify-content-center" style="height:260px">
+                <canvas id="pieChart" style="max-width:260px"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Student Registrations (matches React) -->
+<div class="glass-card animate-in delay-4">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="card-icon" style="background:linear-gradient(135deg,#22c55e,#10b981)">
+            <i class="bi bi-people-fill"></i>
+        </div>
+        <h5>Recent Student Registrations</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="students-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th class="d-none d-sm-table-cell">Email</th>
+                    <th>Standard</th>
+                    <th class="d-none d-md-table-cell">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="animate-in delay-1">
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="student-avatar"><span>A</span></div>
+                            <span class="fw-medium">Arjun Patel</span>
+                        </div>
+                    </td>
+                    <td class="text-muted d-none d-sm-table-cell">arjun@example.com</td>
+                    <td><span class="standard-badge">11th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 15, 2026</td>
+                </tr>
+                <tr class="animate-in delay-2">
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="student-avatar"><span>P</span></div>
+                            <span class="fw-medium">Priya Sharma</span>
+                        </div>
+                    </td>
+                    <td class="text-muted d-none d-sm-table-cell">priya@example.com</td>
+                    <td><span class="standard-badge">10th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 12, 2026</td>
+                </tr>
+                <tr class="animate-in delay-3">
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="student-avatar"><span>R</span></div>
+                            <span class="fw-medium">Rahul Verma</span>
+                        </div>
+                    </td>
+                    <td class="text-muted d-none d-sm-table-cell">rahul@example.com</td>
+                    <td><span class="standard-badge">12th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 10, 2026</td>
+                </tr>
+                <tr class="animate-in delay-4">
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="student-avatar"><span>S</span></div>
+                            <span class="fw-medium">Sneha Gupta</span>
+                        </div>
+                    </td>
+                    <td class="text-muted d-none d-sm-table-cell">sneha@example.com</td>
+                    <td><span class="standard-badge">11th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 08, 2026</td>
+                </tr>
+                <tr class="animate-in delay-4">
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="student-avatar"><span>V</span></div>
+                            <span class="fw-medium">Vivek Joshi</span>
+                        </div>
+                    </td>
+                    <td class="text-muted d-none d-sm-table-cell">vivek@example.com</td>
+                    <td><span class="standard-badge">9th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 05, 2026</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

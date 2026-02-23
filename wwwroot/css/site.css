@@ -1,0 +1,1730 @@
+/* ================================================================
+   EduFlow Template – Custom Styles
+   Matches the React app's design system:
+   - Admin: Purple/Pink gradients
+   - Student: Cyan/Blue gradients
+   - Modern cards, rounded corners, shadows, hover effects
+   ================================================================ */
+
+/* ---------- Google Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+    /* Admin palette */
+    --admin-primary: #9333ea;
+    --admin-secondary: #ec4899;
+    --admin-gradient: linear-gradient(135deg, #9333ea, #ec4899);
+    --admin-gradient-r: linear-gradient(to right, #9333ea, #ec4899);
+    --admin-sidebar-bg: linear-gradient(to bottom, rgba(243, 232, 255, 0.5), rgba(252, 231, 243, 0.3), #ffffff);
+    --admin-sidebar-border: rgba(192, 132, 252, 0.3);
+    --admin-active-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.3);
+    /* Student palette */
+    --student-primary: #0891b2;
+    --student-secondary: #2563eb;
+    --student-gradient: linear-gradient(135deg, #0891b2, #2563eb);
+    --student-gradient-r: linear-gradient(to right, #0891b2, #2563eb);
+    --student-sidebar-bg: linear-gradient(to bottom, rgba(207, 250, 254, 0.5), rgba(219, 234, 254, 0.3), #ffffff);
+    --student-sidebar-border: rgba(34, 211, 238, 0.3);
+    --student-active-shadow: 0 10px 15px -3px rgba(8, 145, 178, 0.3);
+    /* Shared */
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --radius: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s ease;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---------- Sidebar (shared) ---------- */
+.ef-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 260px;
+    height: 100vh;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border);
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+    .ef-sidebar.admin-sidebar {
+        background: var(--admin-sidebar-bg);
+        border-color: var(--admin-sidebar-border);
+    }
+
+    .ef-sidebar.student-sidebar {
+        background: var(--student-sidebar-bg);
+        border-color: var(--student-sidebar-border);
+    }
+
+    .ef-sidebar .sidebar-logo {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+        .ef-sidebar .sidebar-logo .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+.admin-sidebar .logo-icon {
+    background: var(--admin-gradient);
+}
+
+.student-sidebar .logo-icon {
+    background: var(--student-gradient);
+}
+
+.ef-sidebar .sidebar-logo .logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.admin-sidebar .logo-text {
+    background: var(--admin-gradient-r);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.student-sidebar .logo-text {
+    background: var(--student-gradient-r);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ef-sidebar .sidebar-subtitle {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Sidebar nav links */
+.ef-sidebar .sidebar-nav {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.ef-sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: var(--transition);
+}
+
+    .ef-sidebar .nav-link i {
+        font-size: 1.1rem;
+        width: 1.25rem;
+        text-align: center;
+    }
+
+.admin-sidebar .nav-link:hover {
+    background: rgba(147, 51, 234, 0.08);
+}
+
+.student-sidebar .nav-link:hover {
+    background: rgba(8, 145, 178, 0.08);
+}
+
+.admin-sidebar .nav-link i {
+    color: var(--admin-primary);
+}
+
+.student-sidebar .nav-link i {
+    color: var(--student-primary);
+}
+
+.admin-sidebar .nav-link.active {
+    background: var(--admin-gradient-r);
+    color: #fff;
+    box-shadow: var(--admin-active-shadow);
+}
+
+    .admin-sidebar .nav-link.active i {
+        color: #fff;
+    }
+
+.student-sidebar .nav-link.active {
+    background: var(--student-gradient-r);
+    color: #fff;
+    box-shadow: var(--student-active-shadow);
+}
+
+    .student-sidebar .nav-link.active i {
+        color: #fff;
+    }
+
+/* Sidebar footer / logout */
+.ef-sidebar .sidebar-footer {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.ef-sidebar .logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-lg);
+    font-weight: 500;
+    color: #dc2626;
+    background: transparent;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+    .ef-sidebar .logout-btn:hover {
+        background: rgba(220, 38, 38, 0.08);
+    }
+
+/* ---------- Main Content ---------- */
+.ef-main {
+    margin-left: 260px;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* ---------- Page Header ---------- */
+.ef-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+    .ef-page-header h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0;
+    }
+
+.admin-theme .ef-page-header h1 {
+    background: var(--admin-gradient-r);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.student-theme .ef-page-header h1 {
+    background: var(--student-gradient-r);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ef-page-header .subtitle {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin: 0.25rem 0 0;
+}
+
+/* ---------- Stat Cards ---------- */
+.ef-stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: var(--transition);
+}
+
+    .ef-stat-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-2px);
+    }
+
+    .ef-stat-card .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+    }
+
+    .ef-stat-card .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .ef-stat-card .stat-label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+/* Icon backgrounds */
+.icon-purple {
+    background: rgba(147, 51, 234, 0.1);
+    color: #9333ea;
+}
+
+.icon-cyan {
+    background: rgba(8, 145, 178, 0.1);
+    color: #0891b2;
+}
+
+.icon-blue {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+}
+
+.icon-pink {
+    background: rgba(236, 72, 153, 0.1);
+    color: #ec4899;
+}
+
+.icon-emerald {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+.icon-amber {
+    background: rgba(245, 158, 11, 0.1);
+    color: #f59e0b;
+}
+
+.icon-red {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+/* ---------- Cards ---------- */
+.ef-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+    .ef-card:hover {
+        box-shadow: var(--shadow-lg);
+    }
+
+    .ef-card .card-header-custom {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+        .ef-card .card-header-custom h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+    .ef-card .card-body-custom {
+        padding: 1.25rem 1.5rem;
+    }
+
+/* Admin card header gradient bg */
+.admin-theme .card-header-custom {
+    background: linear-gradient(to right, rgba(147, 51, 234, 0.04), transparent);
+}
+
+.student-theme .card-header-custom {
+    background: linear-gradient(to right, rgba(8, 145, 178, 0.04), transparent);
+}
+
+/* ---------- Welcome Banner ---------- */
+.ef-welcome-banner {
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+    .ef-welcome-banner.admin {
+        background: var(--admin-gradient);
+        box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.3);
+    }
+
+    .ef-welcome-banner.student {
+        background: var(--student-gradient-r);
+        box-shadow: 0 10px 25px -5px rgba(8, 145, 178, 0.3);
+    }
+
+    .ef-welcome-banner::before {
+        content: '';
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 160px;
+        height: 160px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 50%;
+        filter: blur(40px);
+    }
+
+    .ef-welcome-banner h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #fff;
+        -webkit-text-fill-color: #fff;
+        background: none;
+    }
+
+    .ef-welcome-banner p {
+        opacity: 0.85;
+        margin: 0;
+    }
+
+/* ---------- Buttons ---------- */
+.btn-admin {
+    background: var(--admin-gradient-r);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: var(--radius);
+    padding: 0.5rem 1.25rem;
+    box-shadow: 0 4px 14px -3px rgba(147, 51, 234, 0.35);
+    transition: var(--transition);
+}
+
+    .btn-admin:hover {
+        opacity: 0.9;
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px -3px rgba(147, 51, 234, 0.45);
+    }
+
+.btn-student {
+    background: var(--student-gradient-r);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: var(--radius);
+    padding: 0.5rem 1.25rem;
+    box-shadow: 0 4px 14px -3px rgba(8, 145, 178, 0.35);
+    transition: var(--transition);
+}
+
+    .btn-student:hover {
+        opacity: 0.9;
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px -3px rgba(8, 145, 178, 0.45);
+    }
+
+/* ---------- Tables ---------- */
+.ef-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+    .ef-table thead th {
+        background: var(--bg);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .ef-table tbody td {
+        padding: 0.875rem 1rem;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+        vertical-align: middle;
+    }
+
+    .ef-table tbody tr:hover {
+        background: rgba(0, 0, 0, 0.015);
+    }
+
+/* ---------- Badge overrides ---------- */
+.badge-gradient-admin {
+    background: var(--admin-gradient-r);
+    color: #fff;
+}
+
+.badge-gradient-student {
+    background: var(--student-gradient-r);
+    color: #fff;
+}
+
+.badge-soft-green {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.badge-soft-blue {
+    background: rgba(37, 99, 235, 0.1);
+    color: #2563eb;
+}
+
+.badge-soft-amber {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.badge-soft-red {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.badge-soft-purple {
+    background: rgba(147, 51, 234, 0.1);
+    color: #9333ea;
+}
+
+.badge-soft-cyan {
+    background: rgba(8, 145, 178, 0.1);
+    color: #0891b2;
+}
+
+/* ---------- Progress Bars ---------- */
+.progress-admin .progress-bar {
+    background: var(--admin-gradient-r);
+}
+
+.progress-student .progress-bar {
+    background: var(--student-gradient-r);
+}
+
+.progress-green .progress-bar {
+    background: linear-gradient(to right, #10b981, #34d399);
+}
+
+/* ---------- Filter Bar ---------- */
+.ef-filter-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+}
+
+/* ---------- Material Item Card ---------- */
+.ef-material-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 1.25rem;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+    .ef-material-card:hover {
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(8, 145, 178, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .ef-material-card .material-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+/* ---------- Notification Item ---------- */
+.ef-notification-item {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border);
+    border-left: 4px solid transparent;
+    transition: var(--transition);
+}
+
+    .ef-notification-item:hover {
+        background: rgba(0, 0, 0, 0.01);
+    }
+
+    .ef-notification-item.priority-high {
+        border-left-color: #ef4444;
+    }
+
+    .ef-notification-item.priority-medium {
+        border-left-color: #f59e0b;
+    }
+
+    .ef-notification-item.priority-low {
+        border-left-color: #3b82f6;
+    }
+
+/* ---------- Grade Ring (SVG based) ---------- */
+.grade-ring-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+    .grade-ring-wrap .grade-label {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .grade-ring-wrap .grade-letter {
+        font-size: 2rem;
+        font-weight: 800;
+    }
+
+    .grade-ring-wrap .grade-pct {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+/* ---------- Mobile Hamburger ---------- */
+.ef-mobile-toggle {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1050;
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.delay-1 {
+    animation-delay: 0.05s;
+}
+
+.delay-2 {
+    animation-delay: 0.1s;
+}
+
+.delay-3 {
+    animation-delay: 0.15s;
+}
+
+.delay-4 {
+    animation-delay: 0.2s;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+    .ef-sidebar {
+        transform: translateX(-100%);
+    }
+
+        .ef-sidebar.show {
+            transform: translateX(0);
+        }
+
+    .ef-main {
+        margin-left: 0;
+        padding: 1rem;
+        padding-top: 4.5rem;
+    }
+
+    .ef-mobile-toggle {
+        display: flex;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(4px);
+        z-index: 1035;
+        display: none;
+    }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+}
+
+@media (max-width: 575.98px) {
+    .ef-welcome-banner {
+        padding: 1.25rem;
+    }
+
+        .ef-welcome-banner h1 {
+            font-size: 1.35rem;
+        }
+}
+
+/* ---------- SVG Logo Component ---------- */
+.ef-logo-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+    .ef-logo-icon.admin {
+        background: var(--admin-gradient);
+        box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4);
+    }
+
+    .ef-logo-icon.student {
+        background: var(--student-gradient);
+        box-shadow: 0 4px 12px rgba(8, 145, 178, 0.4);
+    }
+
+    .ef-logo-icon.default {
+        background: linear-gradient(135deg, #4f46e5, #7c3aed, #06b6d4);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+    }
+
+    .ef-logo-icon svg {
+        width: 60%;
+        height: 60%;
+    }
+
+/* ================================================================
+   LANDING PAGE STYLES
+   Dark theme matching the React LandingPage.tsx
+   ================================================================ */
+.landing-page {
+    min-height: 100vh;
+    background: #050a18;
+    color: #fff;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Animated background */
+.landing-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+    .landing-bg .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(120px);
+        animation: pulse 8s ease-in-out infinite;
+    }
+
+    .landing-bg .orb-1 {
+        top: -80px;
+        left: -80px;
+        width: 500px;
+        height: 500px;
+        background: rgba(79, 70, 229, 0.15);
+    }
+
+    .landing-bg .orb-2 {
+        top: 33%;
+        right: 0;
+        width: 600px;
+        height: 600px;
+        background: rgba(6, 182, 212, 0.10);
+        animation-delay: 2s;
+    }
+
+    .landing-bg .orb-3 {
+        bottom: 0;
+        left: 25%;
+        width: 500px;
+        height: 500px;
+        background: rgba(124, 58, 237, 0.10);
+        animation-delay: 4s;
+    }
+
+    .landing-bg .orb-4 {
+        bottom: 25%;
+        right: 33%;
+        width: 400px;
+        height: 400px;
+        background: rgba(16, 185, 129, 0.06);
+        animation-delay: 3s;
+    }
+
+    .landing-bg .grid-overlay {
+        position: absolute;
+        inset: 0;
+        opacity: 0.03;
+        background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+        background-size: 60px 60px;
+    }
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+/* Navbar */
+.landing-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transition: all 0.5s ease;
+}
+
+    .landing-nav.scrolled {
+        background: rgba(5, 10, 24, 0.8);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    }
+
+/* Hero */
+.landing-hero {
+    position: relative;
+    padding: 10rem 0 5rem;
+}
+
+    .landing-hero .badge-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.625rem 1.25rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.875rem;
+        color: #cbd5e1;
+    }
+
+    .landing-hero h1 {
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 0.95;
+        background: none;
+        -webkit-text-fill-color: unset;
+    }
+
+    .landing-hero .gradient-text {
+        background: linear-gradient(to right, #818cf8, #a78bfa, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+/* Feature cards */
+.landing-feature-card {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+    .landing-feature-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .landing-feature-card .feature-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        font-size: 1.25rem;
+        color: #fff;
+        transition: transform 0.3s ease;
+    }
+
+    .landing-feature-card:hover .feature-icon {
+        transform: scale(1.1) rotate(3deg);
+    }
+
+/* Portal cards */
+.landing-portal-card {
+    padding: 2rem 2.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+    .landing-portal-card .hover-bg {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+    }
+
+    .landing-portal-card:hover .hover-bg {
+        opacity: 1;
+    }
+
+    .landing-portal-card:hover {
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .landing-portal-card .portal-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-lg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 1.5rem;
+        color: #fff;
+        transition: transform 0.3s ease;
+    }
+
+    .landing-portal-card:hover .portal-icon {
+        transform: scale(1.1);
+    }
+
+/* Stats section */
+.landing-stats {
+    background: rgba(255, 255, 255, 0.01);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+    .landing-stats .stat-number {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        background: linear-gradient(to right, #818cf8, #22d3ee);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+/* Benefits pills */
+.landing-benefit-pill {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: var(--transition);
+}
+
+    .landing-benefit-pill:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+/* CTA section */
+.landing-cta-bg {
+    background: linear-gradient(to bottom, transparent, rgba(49, 46, 129, 0.15), transparent);
+}
+
+/* Footer */
+.landing-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+    .landing-footer a {
+        color: #94a3b8;
+        font-size: 0.875rem;
+        transition: color 0.2s;
+    }
+
+        .landing-footer a:hover {
+            color: #fff;
+        }
+
+/* Gradient buttons for landing */
+.btn-landing-admin {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+    padding: 0.875rem 2rem;
+    font-size: 1.1rem;
+    box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.3);
+    transition: all 0.3s ease;
+}
+
+    .btn-landing-admin:hover {
+        opacity: 0.9;
+        color: #fff;
+        transform: scale(1.05);
+        box-shadow: 0 25px 50px -12px rgba(79, 70, 229, 0.5);
+    }
+
+.btn-landing-student {
+    background: linear-gradient(to right, #0891b2, #2563eb);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: var(--radius-lg);
+    padding: 0.875rem 2rem;
+    font-size: 1.1rem;
+    box-shadow: 0 25px 50px -12px rgba(8, 145, 178, 0.3);
+    transition: all 0.3s ease;
+}
+
+    .btn-landing-student:hover {
+        opacity: 0.9;
+        color: #fff;
+        transform: scale(1.05);
+        box-shadow: 0 25px 50px -12px rgba(8, 145, 178, 0.5);
+    }
+
+/* ======== Login-specific styles ======== */
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+}
+
+.login-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+    .login-bg .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: pulse 8s ease-in-out infinite;
+    }
+
+/* Admin color scheme */
+.login-page.admin-login .blob-1 {
+    top: 80px;
+    left: 40px;
+    width: 288px;
+    height: 288px;
+    background: rgba(147, 51, 234, 0.15);
+}
+
+.login-page.admin-login .blob-2 {
+    top: 160px;
+    right: 80px;
+    width: 384px;
+    height: 384px;
+    background: rgba(236, 72, 153, 0.12);
+    animation-delay: 1s;
+}
+
+.login-page.admin-login .blob-3 {
+    bottom: 80px;
+    left: 33%;
+    width: 320px;
+    height: 320px;
+    background: rgba(59, 130, 246, 0.12);
+    animation-delay: 2s;
+}
+
+/* Student color scheme */
+.login-page.student-login .blob-1 {
+    top: 80px;
+    left: 40px;
+    width: 288px;
+    height: 288px;
+    background: rgba(6, 182, 212, 0.15);
+}
+
+.login-page.student-login .blob-2 {
+    top: 160px;
+    right: 80px;
+    width: 384px;
+    height: 384px;
+    background: rgba(37, 99, 235, 0.12);
+    animation-delay: 1s;
+}
+
+.login-page.student-login .blob-3 {
+    bottom: 80px;
+    left: 33%;
+    width: 320px;
+    height: 320px;
+    background: rgba(147, 51, 234, 0.12);
+    animation-delay: 2s;
+}
+
+/* Role tabs */
+.role-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.25rem;
+    background: var(--bg-secondary);
+    border-radius: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.role-tab {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    background: transparent;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .role-tab:hover {
+        color: var(--text-primary);
+    }
+
+    .role-tab.active-admin {
+        background: linear-gradient(to right, #9333ea, #ec4899);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+    }
+
+    .role-tab.active-student {
+        background: linear-gradient(to right, #0891b2, #2563eb);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+    }
+
+/* Card glow border */
+.login-card-wrapper {
+    position: relative;
+}
+
+    .login-card-wrapper .glow {
+        position: absolute;
+        inset: -2px;
+        border-radius: 1.25rem;
+        opacity: 0.2;
+        transition: opacity 0.5s ease;
+        filter: blur(4px);
+    }
+
+    .login-card-wrapper:hover .glow {
+        opacity: 0.3;
+    }
+
+.admin-login .glow {
+    background: linear-gradient(to right, #9333ea, #ec4899);
+}
+
+.student-login .glow {
+    background: linear-gradient(to right, #0891b2, #2563eb);
+}
+
+.login-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+}
+
+/* Form inputs */
+.login-input-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+    .login-input-group i.icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.1rem;
+    }
+
+.admin-login .login-input-group i.icon {
+    color: #a855f7;
+}
+
+.student-login .login-input-group i.icon {
+    color: #06b6d4;
+}
+
+.login-input-group input {
+    width: 100%;
+    padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    transition: all 0.3s ease;
+}
+
+.admin-login .login-input-group input:focus {
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+    outline: none;
+}
+
+.student-login .login-input-group input:focus {
+    border-color: rgba(6, 182, 212, 0.5);
+    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    outline: none;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+    .login-btn:hover {
+        transform: scale(1.03);
+        color: #fff;
+    }
+
+.admin-login .login-btn {
+    background: linear-gradient(to right, #9333ea, #ec4899);
+    box-shadow: 0 8px 24px rgba(147, 51, 234, 0.35);
+}
+
+    .admin-login .login-btn:hover {
+        box-shadow: 0 12px 32px rgba(147, 51, 234, 0.5);
+    }
+
+.student-login .login-btn {
+    background: linear-gradient(to right, #0891b2, #2563eb);
+    box-shadow: 0 8px 24px rgba(8, 145, 178, 0.35);
+}
+
+    .student-login .login-btn:hover {
+        box-shadow: 0 12px 32px rgba(8, 145, 178, 0.5);
+    }
+
+/* Demo credentials box */
+.demo-box {
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
+    margin-top: 1.5rem;
+}
+
+.admin-login .demo-box {
+    background: rgba(147, 51, 234, 0.08);
+    border: 1px solid rgba(147, 51, 234, 0.15);
+}
+
+.student-login .demo-box {
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.15);
+}
+
+.demo-label {
+    font-weight: 600;
+}
+
+.admin-login .demo-label {
+    color: #a855f7;
+}
+
+.student-login .demo-label {
+    color: #06b6d4;
+}
+
+/* Logo heading gradient */
+.admin-login .login-heading {
+    background: linear-gradient(to right, #9333ea, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.student-login .login-heading {
+    background: linear-gradient(to right, #0891b2, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+/* Landing animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.2;
+    }
+
+    50% {
+        transform: translateY(-30px) scale(1.5);
+        opacity: 0.5;
+    }
+}
+
+.fade-up {
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.fade-up-d1 {
+    animation-delay: 0.1s;
+}
+
+.fade-up-d2 {
+    animation-delay: 0.2s;
+}
+
+.fade-up-d3 {
+    animation-delay: 0.35s;
+}
+
+.fade-up-d4 {
+    animation-delay: 0.5s;
+}
+
+/* Section label badges */
+.section-badge {
+    display: inline-block;
+    padding: 0.375rem 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+    .section-badge.indigo {
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        color: #818cf8;
+    }
+
+    .section-badge.violet {
+        background: rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(139, 92, 246, 0.2);
+        color: #a78bfa;
+    }
+
+    .section-badge.emerald {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.2);
+        color: #34d399;
+    }
+
+/* Trust indicators */
+.trust-indicator {
+    color: #64748b;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+    .trust-indicator i {
+        color: #10b981;
+    }
+
+
+/* ===== Admin Dashboard — glassmorphism cards matching React ===== */
+
+/* Animated bg blurs */
+.dash-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+    .dash-bg .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: pulse 8s ease-in-out infinite;
+    }
+
+    .dash-bg .blob-1 {
+        top: 80px;
+        right: 40px;
+        width: 288px;
+        height: 288px;
+        background: rgba(147, 51, 234, 0.2);
+    }
+
+    .dash-bg .blob-2 {
+        bottom: 80px;
+        left: 40px;
+        width: 384px;
+        height: 384px;
+        background: rgba(59, 130, 246, 0.2);
+        animation-delay: 1s;
+    }
+
+@keyframes pulse {
+
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: .6;
+        transform: scale(1.1)
+    }
+}
+
+/* Welcome header */
+.dash-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.dash-header-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    box-shadow: 0 8px 24px rgba(147, 51, 234, 0.4);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+    .dash-header-icon i {
+        color: #fff;
+        font-size: 1.25rem;
+    }
+
+.dash-header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+    .dash-header h1 span {
+        background: linear-gradient(to right, #9333ea, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+.dash-header p {
+    color: var(--text-muted);
+    margin: 0.25rem 0 0;
+}
+
+/* Stat cards (matching StatCard.tsx) */
+.stat-card-wrap {
+    position: relative;
+}
+
+    .stat-card-wrap .glow {
+        position: absolute;
+        inset: -2px;
+        border-radius: 1rem;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        filter: blur(4px);
+    }
+
+    .stat-card-wrap:hover .glow {
+        opacity: 0.3;
+    }
+
+    .stat-card-wrap:hover .stat-card-inner {
+        transform: scale(1.04);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+.stat-card-inner {
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+    .stat-card-inner .stat-icon-box {
+        width: 52px;
+        height: 52px;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+    }
+
+.stat-card-wrap:hover .stat-icon-box {
+    transform: scale(1.1);
+}
+
+.stat-card-inner .stat-icon-box i {
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.stat-card-inner .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin: 0;
+}
+
+.stat-card-inner .stat-value {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin: 0.5rem 0 0;
+}
+
+/* Gradient variants */
+.glow-purple {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+}
+
+.glow-cyan {
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+}
+
+.glow-green {
+    background: linear-gradient(135deg, #22c55e, #10b981);
+}
+
+.glow-pink {
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+}
+
+/* Glass chart cards (matching React) */
+.glass-card {
+    position: relative;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.3s ease;
+}
+
+    .glass-card:hover {
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    .glass-card .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        flex-shrink: 0;
+    }
+
+        .glass-card .card-icon i {
+            color: #fff;
+            font-size: 1.1rem;
+        }
+
+    .glass-card h5 {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+/* Recent Students table */
+.students-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .students-table thead th {
+        text-align: left;
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border-color);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .students-table tbody tr {
+        border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        transition: background 0.2s;
+    }
+
+        .students-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .students-table tbody tr:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+    .students-table tbody td {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        vertical-align: middle;
+    }
+
+.student-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.15), rgba(236, 72, 153, 0.15));
+    flex-shrink: 0;
+}
+
+    .student-avatar span {
+        font-weight: 600;
+        font-size: 0.85rem;
+        background: linear-gradient(to right, #9333ea, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+.standard-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: linear-gradient(to right, rgba(147, 51, 234, 0.15), rgba(236, 72, 153, 0.15));
+    color: #9333ea;
+    border: 1px solid rgba(147, 51, 234, 0.25);
+}

@@ -1,0 +1,190 @@
+﻿
+@{
+    ViewData["Title"] = "Assignments - EduFlow Student";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>My Assignments</h1>
+        <p class="subtitle">View and submit your assignments</p>
+    </div>
+</div>
+
+<!-- Filter -->
+<div class="ef-filter-bar mb-4 animate-in delay-1">
+    <div class="position-relative flex-grow-1" style="max-width:320px">
+        <i class="bi bi-search position-absolute"
+           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+        <input type="text" class="form-control ps-5" placeholder="Search assignments...">
+    </div>
+    <select class="form-select" style="width:200px">
+        <option selected>All Subjects</option>
+        <option>Mathematics</option>
+        <option>Physics</option>
+        <option>Chemistry</option>
+        <option>English</option>
+    </select>
+    <select class="form-select" style="width:180px">
+        <option selected>All Status</option>
+        <option>Pending</option>
+        <option>Submitted</option>
+        <option>Graded</option>
+        <option>Overdue</option>
+    </select>
+</div>
+
+<!-- Assignments List -->
+<div class="d-flex flex-column gap-3">
+    <!-- Pending Assignment -->
+    <div class="ef-card animate-in delay-1">
+        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2 icon-purple flex-shrink-0">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Trigonometry Worksheet</h6>
+                    <div class="d-flex flex-wrap gap-2 small text-muted">
+                        <span>Mathematics</span><span>â€¢</span><span>Due: Feb 22</span><span>â€¢</span><span>
+                            50
+                            marks
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="badge badge-soft-amber rounded-pill"><i class="bi bi-clock me-1"></i>Pending</span>
+                <button class="btn btn-sm btn-student" data-bs-toggle="modal"
+                        data-bs-target="#submitModal">
+                    Submit <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Submitted -->
+    <div class="ef-card animate-in delay-2">
+        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2 icon-cyan flex-shrink-0">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Newton's Laws Lab Report</h6>
+                    <div class="d-flex flex-wrap gap-2 small text-muted">
+                        <span>Physics</span><span>â€¢</span><span>Due: Feb 18</span><span>â€¢</span><span>
+                            100
+                            marks
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <span class="badge badge-soft-blue rounded-pill"><i class="bi bi-check2 me-1"></i>Submitted</span>
+        </div>
+    </div>
+    <!-- Graded -->
+    <div class="ef-card animate-in delay-3">
+        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2 icon-blue flex-shrink-0">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Quadratic Equations Practice</h6>
+                    <div class="d-flex flex-wrap gap-2 small text-muted">
+                        <span>Mathematics</span><span>â€¢</span><span>Due: Feb 15</span><span>â€¢</span><span>
+                            50
+                            marks
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <span class="badge badge-soft-green rounded-pill">
+                <i class="bi bi-check-circle me-1"></i>Graded:
+                42/50
+            </span>
+        </div>
+    </div>
+    <!-- Graded 2 -->
+    <div class="ef-card animate-in delay-4">
+        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2 icon-emerald flex-shrink-0">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Chemical Bonding Worksheet</h6>
+                    <div class="d-flex flex-wrap gap-2 small text-muted">
+                        <span>Chemistry</span><span>â€¢</span><span>Due: Feb 10</span><span>â€¢</span><span>
+                            30
+                            marks
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <span class="badge badge-soft-green rounded-pill">
+                <i class="bi bi-check-circle me-1"></i>Graded:
+                22/30
+            </span>
+        </div>
+    </div>
+    <!-- Overdue -->
+    <div class="ef-card animate-in delay-4">
+        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-3 p-2 icon-red flex-shrink-0">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+                <div>
+                    <h6 class="fw-semibold mb-1">Essay Writing â€“ My Inspiration</h6>
+                    <div class="d-flex flex-wrap gap-2 small text-muted">
+                        <span>English</span><span>â€¢</span><span>Due: Feb 5</span><span>â€¢</span><span>
+                            50
+                            marks
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <span class="badge badge-soft-red rounded-pill">
+                <i class="bi bi-exclamation-circle me-1"></i>Overdue
+            </span>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="submitModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Submit Assignment</h5><button type="button" class="btn-close"
+                                                                              data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="p-3 rounded-3 mb-3" style="background:rgba(8,145,178,0.05)">
+                    <h6 class="fw-semibold mb-1">Trigonometry Worksheet</h6>
+                    <div class="d-flex gap-3 small text-muted">
+                        <span>Mathematics</span><span>
+                            Due: Feb
+                            22
+                        </span><span>50 marks</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Answer Text</label><textarea class="form-control" rows="4"
+                                                                                     placeholder="Type your answer or paste your solution..."></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Or Upload File (PDF)</label><input type="file"
+                                                                                           class="form-control" accept=".pdf">
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    Cancel
+                </button><button class="btn btn-student">Submit</button>
+            </div>
+        </div>
+    </div>
+</div>
+

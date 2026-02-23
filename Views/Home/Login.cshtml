@@ -1,0 +1,142 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Login to EduFlow – Education Management System for administrators and students.</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EduFlow.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="login-page student-login" id="loginPage">
+
+        <!-- Animated Blobs -->
+        <div class="login-bg">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <div style="width:100%;max-width:420px;position:relative;z-index:1">
+
+            <!-- Logo -->
+            <div class="text-center mb-4">
+                <div class="d-flex justify-content-center mb-3">
+                    <div class="ef-logo-icon" id="logoIcon"
+                         style="width:64px;height:64px;border-radius:1rem;background:linear-gradient(135deg,#0891b2,#2563eb);box-shadow:0 12px 24px rgba(8,145,178,0.3)">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"
+                             style="width:60%;height:60%">
+                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
+                                  fill="white" opacity="0.95" />
+                            <path id="svgStroke1" d="M42 30c3-6 6-12 6-20" stroke="#34d399" stroke-width="4"
+                                  stroke-linecap="round" fill="none" />
+                            <path id="svgStroke2" d="M44 10l4-5 4 5" stroke="#34d399" stroke-width="3.5"
+                                  stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                            <circle id="svgDot" cx="48" cy="4" r="3" fill="#34d399" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="fw-bold fs-3 login-heading">EduFlow</h1>
+                <p class="text-muted small fw-medium">Education Management System</p>
+            </div>
+
+            <!-- Role Selector -->
+            <div class="role-tabs">
+                <button class="role-tab active-student" id="studentTab" onclick="switchRole('student')">Student</button>
+                <button class="role-tab" id="adminTab" onclick="switchRole('admin')">Admin</button>
+            </div>
+
+            <!-- Login Card -->
+            <div class="login-card-wrapper">
+                <div class="glow"></div>
+                <div class="login-card">
+                    <h2 class="fw-bold fs-4 mb-1" id="loginTitle">Student Login</h2>
+                    <p class="text-muted small mb-4" id="loginSubtitle">Access your learning dashboard</p>
+
+                    <form id="loginForm" onsubmit="return handleLogin(event)">
+                        <div class="login-input-group">
+                            <label class="form-label small fw-medium">Email</label>
+                            <div style="position:relative">
+                                <i class="bi bi-envelope-fill icon"></i>
+                                <input type="email" id="emailInput" placeholder="student@example.com">
+                            </div>
+                        </div>
+                        <div class="login-input-group">
+                            <label class="form-label small fw-medium">Password</label>
+                            <div style="position:relative">
+                                <i class="bi bi-lock-fill icon"></i>
+                                <input type="password" id="passwordInput" placeholder="••••••••">
+                            </div>
+                        </div>
+                        <button type="submit" class="login-btn">Sign In <i class="bi bi-arrow-right"></i></button>
+                    </form>
+
+                    <div class="demo-box" id="demoBox">
+                        <span class="demo-label">Demo:</span>
+                        <span class="text-muted" id="demoCredentials">xyz@gmail.com / xyz@123</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const loginPage = document.getElementById('loginPage');
+        const studentTab = document.getElementById('studentTab');
+        const adminTab = document.getElementById('adminTab');
+        const loginTitle = document.getElementById('loginTitle');
+        const loginSubtitle = document.getElementById('loginSubtitle');
+        const emailInput = document.getElementById('emailInput');
+        const demoCredentials = document.getElementById('demoCredentials');
+        const logoIcon = document.getElementById('logoIcon');
+        const svgStroke1 = document.getElementById('svgStroke1');
+        const svgStroke2 = document.getElementById('svgStroke2');
+        const svgDot = document.getElementById('svgDot');
+
+        // Check URL for role param
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('role') === 'admin') switchRole('admin');
+
+        function switchRole(role) {
+            if (role === 'admin') {
+                loginPage.className = 'login-page admin-login';
+                studentTab.className = 'role-tab';
+                adminTab.className = 'role-tab active-admin';
+                loginTitle.textContent = 'Admin Login';
+                loginSubtitle.textContent = 'Access the admin portal';
+                emailInput.placeholder = 'admin@example.com';
+                demoCredentials.textContent = 'admin@eduflow.com / admin123';
+                logoIcon.style.background = 'linear-gradient(135deg,#9333ea,#ec4899)';
+                logoIcon.style.boxShadow = '0 12px 24px rgba(147,51,234,0.3)';
+                svgStroke1.setAttribute('stroke', '#f472b6');
+                svgStroke2.setAttribute('stroke', '#f472b6');
+                svgDot.setAttribute('fill', '#f472b6');
+            } else {
+                loginPage.className = 'login-page student-login';
+                studentTab.className = 'role-tab active-student';
+                adminTab.className = 'role-tab';
+                loginTitle.textContent = 'Student Login';
+                loginSubtitle.textContent = 'Access your learning dashboard';
+                emailInput.placeholder = 'student@example.com';
+                demoCredentials.textContent = 'xyz@gmail.com / xyz@123';
+                logoIcon.style.background = 'linear-gradient(135deg,#0891b2,#2563eb)';
+                logoIcon.style.boxShadow = '0 12px 24px rgba(8,145,178,0.3)';
+                svgStroke1.setAttribute('stroke', '#34d399');
+                svgStroke2.setAttribute('stroke', '#34d399');
+                svgDot.setAttribute('fill', '#34d399');
+            }
+        }
+        function handleLogin(e) {
+            e.preventDefault();
+            // Static template — just redirect to the correct dashboard
+            const isAdmin = loginPage.classList.contains('admin-login');
+            window.location.href = isAdmin ? '/Admin/Dashboard' : '/Student/Dashboard';
+            return false;
+        }
+    </script>
+</body>
+</html>
