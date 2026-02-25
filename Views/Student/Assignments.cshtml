@@ -13,19 +13,18 @@
 
 <!-- Filter -->
 <div class="ef-filter-bar mb-4 animate-in delay-1">
-    <div class="position-relative flex-grow-1" style="max-width:320px">
-        <i class="bi bi-search position-absolute"
-           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+    <div class="position-relative flex-grow-1 search-container">
+        <i class="bi bi-search position-absolute search-icon"></i>
         <input type="text" class="form-control ps-5" placeholder="Search assignments...">
     </div>
-    <select class="form-select" style="width:200px">
+    <select class="form-select w-200px">
         <option selected>All Subjects</option>
         <option>Mathematics</option>
         <option>Physics</option>
         <option>Chemistry</option>
         <option>English</option>
     </select>
-    <select class="form-select" style="width:180px">
+    <select class="form-select status-select">
         <option selected>All Status</option>
         <option>Pending</option>
         <option>Submitted</option>
@@ -160,7 +159,7 @@
                                                                               data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <div class="p-3 rounded-3 mb-3" style="background:rgba(8,145,178,0.05)">
+                <div class="p-3 rounded-3 mb-3 modal-info-panel">
                     <h6 class="fw-semibold mb-1">Trigonometry Worksheet</h6>
                     <div class="d-flex gap-3 small text-muted">
                         <span>Mathematics</span><span>

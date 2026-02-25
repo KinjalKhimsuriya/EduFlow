@@ -1,178 +1,165 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>EduFlow – Where Learning Meets Innovation</title>
+    <title>EduFlow | Smart Tuition Management System</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site_new.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/EduFlow.styles.css" asp-append-version="true" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
 </head>
-<body class="landing-page">
-    <!-- Animated Background -->
-    <div class="landing-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="orb orb-4"></div>
-        <div class="grid-overlay"></div>
+<body>
+    <div class="bg-glow">
+        <div class="glow-orb glow-orb-1"></div>
+        <div class="glow-orb glow-orb-2"></div>
+        <div class="glow-orb glow-orb-3"></div>
     </div>
 
-    <!-- ========== NAVBAR ========== -->
-    <nav class="landing-nav" id="landingNav">
-        <div class="container d-flex align-items-center justify-content-between py-3">
-            <!-- Logo -->
-            <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
-                <div class="ef-logo-icon default">
+    <nav class="smart-nav navbar navbar-expand-lg">
+        <div class="container py-2">
+            <a class="navbar-brand d-flex align-items-center gap-3 navbar-brand-custom" href="#">
+                <div class="ef-logo-icon">
                     <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
-                              fill="white" opacity="0.95" />
-                        <path d="M42 30c3-6 6-12 6-20" stroke="#34d399" stroke-width="4" stroke-linecap="round"
-                              fill="none" />
-                        <path d="M44 10l4-5 4 5" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"
-                              stroke-linejoin="round" fill="none" />
-                        <circle cx="48" cy="4" r="3" fill="#34d399" />
+                        <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.95" />
+                        <path d="M42 30c3-6 6-12 6-20" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" fill="none" />
+                        <path d="M44 10l4-5 4 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        <circle cx="48" cy="4" r="3" fill="#4f46e5" />
                     </svg>
                 </div>
-                <span class="fw-bold fs-5"
-                      style="background:linear-gradient(to right,#818cf8,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent">
-                      EduFlow
-                </span>
+                <div>
+                    <div class="logo-text">EduFlow</div>
+                </div>
             </a>
-            <div class="d-flex align-items-center gap-2">
-                <a asp-action="Login" asp-controller="Home" class="btn btn-sm text-light d-none d-sm-inline-flex"
-                   style="background:transparent;border:1px solid rgba(255,255,255,0.08)">Student Login</a>
-                <a asp-action="Login" asp-controller="Home" class="btn btn-sm"
-                   style="background:linear-gradient(to right,#4f46e5,#7c3aed);color:#fff;border:none">Admin Login</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">Process</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
+                    @* <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li> *@
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <div id="themeToggle" title="Toggle Light/Dark Mode">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    </div>
+                    <a asp-action="Login" asp-controller="Home" class="btn btn-outline-primary border-2 px-4 rounded-pill fw-bold">Login</a>
+                    <a href="#" class="btn btn-primary px-4 rounded-pill fw-bold shadow-lg btn-gradient">Register</a>
+                </div>
             </div>
         </div>
     </nav>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <!-- ========== FOOTER ========== -->
-    <footer class="landing-footer position-relative" style="z-index:1">
-        <div class="container py-5">
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <!-- ========== 8. FOOTER SECTION ========== -->
+    <footer class="section-padding pb-4 border-top border-white/5">
+        <div class="container">
             <div class="row g-5">
-                <!-- Brand -->
-                <div class="col-lg-5">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <div class="ef-logo-icon default" style="width:36px;height:36px">
-                            <svg viewBox="0 0 64 64" fill="none">
-                                <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
-                                      fill="white" opacity="0.95" />
-                                <path d="M42 30c3-6 6-12 6-20" stroke="#34d399" stroke-width="4" stroke-linecap="round"
-                                      fill="none" />
-                                <path d="M44 10l4-5 4 5" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"
-                                      stroke-linejoin="round" fill="none" />
-                                <circle cx="48" cy="4" r="3" fill="#34d399" />
+                <div class="col-lg-4">
+                    <a class="navbar-brand d-flex align-items-center gap-3 mb-4 navbar-brand-custom" href="#">
+                        <div class="ef-logo-icon">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.95" />
+                                <path d="M42 30c3-6 6-12 6-20" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" fill="none" />
+                                <path d="M44 10l4-5 4 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                <circle cx="48" cy="4" r="3" fill="#4f46e5" />
                             </svg>
                         </div>
-                        <span class="fw-bold"
-                              style="background:linear-gradient(to right,#818cf8,#22d3ee);-webkit-background-clip:text;-webkit-text-fill-color:transparent">EduFlow</span>
-                    </div>
-                    <p class="small" style="color:#94a3b8;max-width:400px;line-height:1.8">
-                        EduFlow is a modern education
-                        management platform that empowers institutions with powerful tools for student management,
-                        resource sharing, and seamless communication.
-                    </p>
-                    <div class="d-flex gap-2 mt-3">
-                        <a href="#" class="d-flex align-items-center justify-content-center rounded-3"
-                           style="width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)">
-                            <i class="bi bi-twitter-x small"></i>
+                        <div>
+                            <div class="logo-text">EduFlow</div>
+                        </div>
+                    </a>
+                    <p class="text-muted small mb-4">India's leading smart tuition management platform. Built to simplify administration and empower educators.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="btn btn-sm glass-card border flex-center social-btn social-btn-custom">
+                            <i class="bi bi-facebook"></i>
                         </a>
-                        <a href="#" class="d-flex align-items-center justify-content-center rounded-3"
-                           style="width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)">
-                            <i class="bi bi-github small"></i>
+                        <a href="#" class="btn btn-sm glass-card border flex-center social-btn social-btn-custom">
+                            <i class="bi bi-twitter-x"></i>
                         </a>
-                        <a href="#" class="d-flex align-items-center justify-content-center rounded-3"
-                           style="width:36px;height:36px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08)">
-                            <i class="bi bi-linkedin small"></i>
+                        <a href="#" class="btn btn-sm glass-card border flex-center social-btn social-btn-custom">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="btn btn-sm glass-card border flex-center social-btn social-btn-custom">
+                            <i class="bi bi-linkedin"></i>
                         </a>
                     </div>
                 </div>
-                <!-- Platform links -->
-                <div class="col-6 col-lg-3">
-                    <h6 class="text-white fw-semibold small text-uppercase mb-3" style="letter-spacing:0.1em">
-                        Platform
-                    </h6>
-                    <ul class="list-unstyled d-flex flex-column gap-2">
-                        <li>
-                            <a href="admin/dashboard.html" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Admin Portal
-                            </a>
-                        </li>
-                        <li>
-                            <a href="student/dashboard.html" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Student Portal
-                            </a>
-                        </li>
-                        <li>
-                            <a href="student/materials.html" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Study Materials
-                            </a>
-                        </li>
-                        <li>
-                            <a href="student/assignments.html" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small" style="color:#475569"></i> Assignments
-                            </a>
-                        </li>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-4">Quick Links</h6>
+                    <ul class="list-unstyled footer-links small">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        @* <li><a href="#pricing">Pricing</a></li> *@
+                        <li><a href="#">Terms of Service</a></li>
                     </ul>
                 </div>
-                <!-- Resources links -->
-                <div class="col-6 col-lg-3">
-                    <h6 class="text-white fw-semibold small text-uppercase mb-3" style="letter-spacing:0.1em">
-                        Resources
-                    </h6>
-                    <ul class="list-unstyled d-flex flex-column gap-2">
-                        <li>
-                            <a href="#" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small"
-                                   style="color:#475569"></i> Documentation
-                            </a>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-4">Support</h6>
+                    <ul class="list-unstyled footer-links small">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-4">Contact Details</h6>
+                    <ul class="list-unstyled small opacity-75">
+                        <li class="mb-4 d-flex align-items-center gap-3">
+                            <div class="icon-box m-0 contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
+                            <span>Rajkot, Gujarat.</span>
                         </li>
-                        <li>
-                            <a href="#" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small"
-                                   style="color:#475569"></i> Help Center
-                            </a>
+                        <li class="mb-4 d-flex align-items-center gap-3">
+                            <div class="icon-box m-0 contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
+                            <span>+91 98765 43210</span>
                         </li>
-                        <li>
-                            <a href="#" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small"
-                                   style="color:#475569"></i> Privacy Policy
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" class="d-flex align-items-center gap-1">
-                                <i class="bi bi-chevron-right small"
-                                   style="color:#475569"></i> Terms of Service
-                            </a>
+                        <li class="mb-4 d-flex align-items-center gap-3">
+                            <div class="icon-box m-0 contact-icon-box"><i class="bi bi-envelope-fill"></i></div>
+                            <span>support@eduflow.io</span>
                         </li>
                     </ul>
                 </div>
             </div>
-        </div>
-        <div style="border-top:1px solid rgba(255,255,255,0.05)">
-            <div class="container py-3 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
-                <p class="mb-0 small" style="color:#475569">
-                    &copy; 2026 EduFlow. All rights reserved. Built with ❤️ for
-                    education.
-                </p>
-                <a href="#" class="small d-flex align-items-center gap-1" style="color:#475569"
-                   onclick="window.scrollTo({top:0,behavior:'smooth'});return false">
-                    Back to top <i class="bi bi-arrow-up"></i>
-                </a>
+            <hr class="my-5 opacity-5">
+            <div class="text-center text-muted small">
+                &copy; 2026 EduFlow Systems Private Limited. All rights reserved.
             </div>
         </div>
     </footer>
+
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // Theme Toggle Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlElement = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
+                htmlElement.setAttribute('data-bs-theme', 'light');
+                themeIcon.classList.replace('bi-moon-stars-fill', 'bi-sun-fill');
+            } else {
+                htmlElement.setAttribute('data-bs-theme', 'dark');
+                themeIcon.classList.replace('bi-sun-fill', 'bi-moon-stars-fill');
+            }
+        });
+
+        // Initialize Scroll-Reveal or custom scroll animations can be added here
+    </script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

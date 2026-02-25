@@ -30,17 +30,17 @@
             </div>
         </div>
     </div>
-    <!-- Total Standards — accent (cyan → blue) -->
+    <!-- Active Batches — accent (cyan → blue) -->
     <div class="col-6 col-lg-3 animate-in delay-2">
         <div class="stat-card-wrap">
             <div class="glow glow-cyan"></div>
             <div class="stat-card-inner">
                 <div class="d-flex align-items-start justify-content-between">
                     <div>
-                        <p class="stat-label">Total Standards</p>
-                        <p class="stat-value">8</p>
+                        <p class="stat-label">Active Batches</p>
+                        <p class="stat-value">12</p>
                     </div>
-                    <div class="stat-icon-box glow-cyan"><i class="bi bi-mortarboard-fill"></i></div>
+                    <div class="stat-icon-box glow-cyan"><i class="bi bi-calendar-event"></i></div>
                 </div>
             </div>
         </div>
@@ -60,17 +60,17 @@
             </div>
         </div>
     </div>
-    <!-- Total Subjects — info (pink → rose) -->
+    <!-- Monthly Revenue — info (pink → rose) -->
     <div class="col-6 col-lg-3 animate-in delay-4">
         <div class="stat-card-wrap">
             <div class="glow glow-pink"></div>
             <div class="stat-card-inner">
                 <div class="d-flex align-items-start justify-content-between">
                     <div>
-                        <p class="stat-label">Total Subjects</p>
-                        <p class="stat-value">24</p>
+                        <p class="stat-label">Monthly Revenue</p>
+                        <p class="stat-value">$12.5k</p>
                     </div>
-                    <div class="stat-icon-box glow-pink"><i class="bi bi-file-earmark-text-fill"></i></div>
+                    <div class="stat-icon-box glow-pink"><i class="bi bi-currency-dollar"></i></div>
                 </div>
             </div>
         </div>
@@ -83,25 +83,25 @@
     <div class="col-lg-6 animate-in delay-2">
         <div class="glass-card h-100">
             <div class="d-flex align-items-center gap-3 mb-4">
-                <div class="card-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">
+                <div class="card-icon card-icon-purple">
                     <i class="bi bi-graph-up"></i>
                 </div>
                 <h5>Students per Standard</h5>
             </div>
-            <div style="height:260px"><canvas id="barChart"></canvas></div>
+            <div class="chart-container"><canvas id="barChart"></canvas></div>
         </div>
     </div>
     <!-- Pie Chart — Distribution by Standard -->
     <div class="col-lg-6 animate-in delay-3">
         <div class="glass-card h-100">
             <div class="d-flex align-items-center gap-3 mb-4">
-                <div class="card-icon" style="background:linear-gradient(135deg,#06b6d4,#2563eb)">
+                <div class="card-icon card-icon-blue">
                     <i class="bi bi-mortarboard-fill"></i>
                 </div>
                 <h5>Distribution by Standard</h5>
             </div>
-            <div class="d-flex align-items-center justify-content-center" style="height:260px">
-                <canvas id="pieChart" style="max-width:260px"></canvas>
+            <div class="d-flex align-items-center justify-content-center chart-container">
+                <canvas id="pieChart" class="pie-chart-canvas"></canvas>
             </div>
         </div>
     </div>
@@ -110,7 +110,7 @@
 <!-- Recent Student Registrations (matches React) -->
 <div class="glass-card animate-in delay-4">
     <div class="d-flex align-items-center gap-3 mb-4">
-        <div class="card-icon" style="background:linear-gradient(135deg,#22c55e,#10b981)">
+        <div class="card-icon card-icon-green">
             <i class="bi bi-people-fill"></i>
         </div>
         <h5>Recent Student Registrations</h5>

@@ -8,17 +8,16 @@
 <div class="ef-welcome-banner student mb-4 animate-in">
     <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
         <div>
-            <p class="mb-1 small" style="opacity:.8"><i class="bi bi-stars me-1"></i> Student Dashboard</p>
-            <h1 class="mb-1">Welcome back, Arjun! ðŸ‘‹</h1>
-            <p>11th Standard â€¢ Keep up the great work!</p>
+            <p class="mb-1 small student-welcome-subtitle"><i class="bi bi-stars me-1"></i> Student Learning Hub</p>
+            <h1 class="mb-1">Welcome back, Arjun! 👋</h1>
+            <p>11th Standard Batch • Academic Excellence at Every Step!</p>
         </div>
         <div class="d-flex gap-2 flex-wrap">
-            <a href="materials.html" class="btn btn-light fw-semibold">
-                <i class="bi bi-book me-1"></i> Study
-                Materials
+            <a asp-action="StudentMaterials" asp-controller="Materials" class="btn btn-light fw-semibold">
+                <i class="bi bi-book me-1"></i> Study Materials
             </a>
-            <a href="assignments.html" class="btn btn-outline-light">
-                <i class="bi bi-file-earmark-text me-1"></i> Assignments
+            <a asp-action="StudentAssignments" asp-controller="Assignments" class="btn btn-outline-light">
+                <i class="bi bi-file-earmark-text me-1"></i> My Assignments
             </a>
         </div>
     </div>
@@ -71,7 +70,7 @@
         <div class="ef-card h-100">
             <div class="card-header-custom">
                 <h5>
-                    <i class="bi bi-graph-up me-1" style="color:var(--student-primary)"></i> Assignment Scores
+                    <i class="bi bi-graph-up me-1 student-primary-icon"></i> Assignment Scores
                 </h5>
                 <span class="badge badge-soft-cyan rounded-pill">4 graded</span>
             </div>
@@ -84,9 +83,9 @@
                             Equations
                         </span><span class="text-muted">42/50 (84%)</span>
                     </div>
-                    <div class="progress" style="height:8px">
-                        <div class="progress-bar rounded-pill"
-                             style="width:84%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                    <div class="progress progress-sm">
+                        <div class="progress-bar rounded-pill progress-bar-cyan"
+                             style="width:84%"></div>
                     </div>
                     <small class="text-muted">Mathematics</small>
                 </div>
@@ -98,9 +97,9 @@
                             Lab
                         </span><span class="text-muted">88/100 (88%)</span>
                     </div>
-                    <div class="progress" style="height:8px">
-                        <div class="progress-bar rounded-pill"
-                             style="width:88%;background:linear-gradient(to right,#10b981,#34d399)"></div>
+                    <div class="progress progress-sm">
+                        <div class="progress-bar rounded-pill progress-bar-emerald"
+                             style="width:88%"></div>
                     </div>
                     <small class="text-muted">Physics</small>
                 </div>
@@ -112,9 +111,9 @@
                             Bonding
                         </span><span class="text-muted">22/30 (73%)</span>
                     </div>
-                    <div class="progress" style="height:8px">
-                        <div class="progress-bar rounded-pill"
-                             style="width:73%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                    <div class="progress progress-sm">
+                        <div class="progress-bar rounded-pill progress-bar-cyan"
+                             style="width:73%"></div>
                     </div>
                     <small class="text-muted">Chemistry</small>
                 </div>
@@ -126,9 +125,9 @@
                             Writing
                         </span><span class="text-muted">38/50 (76%)</span>
                     </div>
-                    <div class="progress" style="height:8px">
-                        <div class="progress-bar rounded-pill"
-                             style="width:76%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                    <div class="progress progress-sm">
+                        <div class="progress-bar rounded-pill progress-bar-cyan"
+                             style="width:76%"></div>
                     </div>
                     <small class="text-muted">English</small>
                 </div>
@@ -139,19 +138,20 @@
     <div class="col-lg-4 animate-in delay-3">
         <div class="ef-card h-100">
             <div class="card-header-custom">
-                <h5><i class="bi bi-mortarboard-fill me-1" style="color:#10b981"></i> Overall Grade</h5>
+                <h5><i class="bi bi-mortarboard-fill me-1 text-emerald"></i> Overall Grade</h5>
             </div>
             <div class="card-body-custom d-flex flex-column align-items-center justify-content-center py-4">
                 <!-- SVG Grade Ring -->
-                <div class="position-relative" style="width:140px;height:140px">
-                    <svg width="140" height="140" style="transform:rotate(-90deg)">
+                <!-- SVG Grade Ring -->
+                <div class="grade-ring-container">
+                    <svg class="grade-ring-svg">
                         <circle cx="70" cy="70" r="60" fill="none" stroke="#e2e8f0" stroke-width="10" />
                         <circle cx="70" cy="70" r="60" fill="none" stroke="#10b981" stroke-width="10"
                                 stroke-linecap="round" stroke-dasharray="376.99" stroke-dashoffset="83.94"
-                                style="transition:stroke-dashoffset 1s ease" />
+                                class="grade-ring-progress" />
                     </svg>
                     <div class="position-absolute top-50 start-50 translate-middle text-center">
-                        <div class="fw-bold" style="font-size:2rem">B+</div>
+                        <div class="fw-bold fs-2rem">B+</div>
                         <small class="text-muted">78%</small>
                     </div>
                 </div>
@@ -164,7 +164,7 @@
                             Completion
                         </span><span>75%</span>
                     </div>
-                    <div class="progress progress-student" style="height:6px">
+                    <div class="progress progress-xs">
                         <div class="progress-bar" style="width:75%"></div>
                     </div>
                 </div>

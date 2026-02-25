@@ -1,7 +1,16 @@
+using EduFlow.Database;
+using System;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+//lamda expression to add db context
+//basic syntax: (parameter) => expression
+builder.Services.AddDbContext<EduFlowDB>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = builder.Build();
 

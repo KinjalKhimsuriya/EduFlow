@@ -16,18 +16,17 @@
 
 <!-- Filter Bar -->
 <div class="ef-filter-bar mb-4 animate-in delay-1">
-    <div class="position-relative flex-grow-1" style="max-width:320px">
-        <i class="bi bi-search position-absolute"
-           style="left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted)"></i>
+    <div class="position-relative flex-grow-1 search-container">
+        <i class="bi bi-search position-absolute search-icon"></i>
         <input type="text" class="form-control ps-5" placeholder="Search materials...">
     </div>
-    <select class="form-select" style="width:200px">
+    <select class="form-select w-200px">
         <option selected>All Standards</option>
         <option>10th Standard</option>
         <option>11th Standard</option>
         <option>12th Standard</option>
     </select>
-    <select class="form-select" style="width:200px">
+    <select class="form-select w-200px">
         <option selected>All Subjects</option>
         <option>Mathematics</option>
         <option>Physics</option>
@@ -237,8 +236,7 @@
         <div class="modal-content border-0 rounded-4 shadow-lg">
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title fw-bold">
-                    <i class="bi bi-pencil-square me-2"
-                       style="color:var(--admin-primary)"></i>Edit Material
+                    <i class="bi bi-pencil-square me-2 admin-primary-icon"></i>Edit Material
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
@@ -289,8 +287,7 @@
     <div class="modal-dialog modal-sm modal-dialog-centered">
         <div class="modal-content border-0 rounded-4 shadow-lg">
             <div class="modal-body text-center py-4">
-                <div class="rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
-                     style="width:56px;height:56px;background:rgba(239,68,68,0.1)">
+                <div class="delete-icon-box">
                     <i class="bi bi-trash-fill fs-4 text-danger"></i>
                 </div>
                 <h6 class="fw-bold mb-1">Delete Material?</h6>

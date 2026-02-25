@@ -59,10 +59,10 @@
         <div class="ef-card h-100">
             <div class="card-header-custom">
                 <h5>
-                    <i class="bi bi-graph-up me-1" style="color:var(--student-primary)"></i> Performance Trend
+                    <i class="bi bi-graph-up me-1 student-primary-icon"></i> Performance Trend
                 </h5>
             </div>
-            <div class="card-body-custom" style="min-height:300px">
+            <div class="card-body-custom min-h-300">
                 <canvas id="perfChart"></canvas>
             </div>
         </div>
@@ -71,10 +71,9 @@
     <div class="col-lg-4 animate-in delay-3">
         <div class="ef-card h-100">
             <div class="card-header-custom">
-                <h5><i class="bi bi-pie-chart-fill me-1" style="color:#2563eb"></i> By Subject</h5>
+                <h5><i class="bi bi-pie-chart-fill me-1 text-blue"></i> By Subject</h5>
             </div>
-            <div class="card-body-custom d-flex align-items-center justify-content-center"
-                 style="min-height:300px">
+            <div class="card-body-custom d-flex align-items-center justify-content-center min-h-300">
                 <canvas id="radarChart"></canvas>
             </div>
         </div>
@@ -84,7 +83,7 @@
 <!-- Subject-wise Scores Table -->
 <div class="ef-card animate-in delay-3">
     <div class="card-header-custom">
-        <h5><i class="bi bi-table me-1" style="color:var(--student-primary)"></i> Subject-wise Scores</h5>
+        <h5><i class="bi bi-table me-1 student-primary-icon"></i> Subject-wise Scores</h5>
     </div>
     <div class="card-body-custom p-0">
         <table class="ef-table">
@@ -102,11 +101,11 @@
                     <td class="fw-medium">Mathematics</td>
                     <td>3</td>
                     <td>2</td>
-                    <td><span class="fw-bold" style="color:#10b981">84%</span></td>
-                    <td style="width:200px">
-                        <div class="progress" style="height:6px">
-                            <div class="progress-bar rounded-pill"
-                                 style="width:84%;background:linear-gradient(to right,#10b981,#34d399)"></div>
+                    <td><span class="text-emerald-bold">84%</span></td>
+                    <td class="w-200px">
+                        <div class="progress progress-xs">
+                            <div class="progress-bar rounded-pill progress-bar-emerald"
+                                 style="width:84%"></div>
                         </div>
                     </td>
                 </tr>
@@ -114,11 +113,11 @@
                     <td class="fw-medium">Physics</td>
                     <td>2</td>
                     <td>2</td>
-                    <td><span class="fw-bold" style="color:#10b981">88%</span></td>
+                    <td><span class="text-emerald-bold">88%</span></td>
                     <td>
-                        <div class="progress" style="height:6px">
-                            <div class="progress-bar rounded-pill"
-                                 style="width:88%;background:linear-gradient(to right,#10b981,#34d399)"></div>
+                        <div class="progress progress-xs">
+                            <div class="progress-bar rounded-pill progress-bar-emerald"
+                                 style="width:88%"></div>
                         </div>
                     </td>
                 </tr>
@@ -126,11 +125,11 @@
                     <td class="fw-medium">Chemistry</td>
                     <td>1</td>
                     <td>1</td>
-                    <td><span class="fw-bold" style="color:#0891b2">73%</span></td>
+                    <td><span class="fw-bold student-primary-text">73%</span></td>
                     <td>
-                        <div class="progress" style="height:6px">
-                            <div class="progress-bar rounded-pill"
-                                 style="width:73%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                        <div class="progress progress-xs">
+                            <div class="progress-bar rounded-pill progress-bar-cyan"
+                                 style="width:73%"></div>
                         </div>
                     </td>
                 </tr>
@@ -138,11 +137,11 @@
                     <td class="fw-medium">English</td>
                     <td>1</td>
                     <td>1</td>
-                    <td><span class="fw-bold" style="color:#0891b2">76%</span></td>
+                    <td><span class="fw-bold student-primary-text">76%</span></td>
                     <td>
-                        <div class="progress" style="height:6px">
-                            <div class="progress-bar rounded-pill"
-                                 style="width:76%;background:linear-gradient(to right,#3b82f6,#06b6d4)"></div>
+                        <div class="progress progress-xs">
+                            <div class="progress-bar rounded-pill progress-bar-cyan"
+                                 style="width:76%"></div>
                         </div>
                     </td>
                 </tr>
@@ -152,7 +151,7 @@
                     <td>0</td>
                     <td><span class="text-muted">â€”</span></td>
                     <td>
-                        <div class="progress" style="height:6px">
+                        <div class="progress progress-xs">
                             <div class="progress-bar rounded-pill" style="width:0%"></div>
                         </div>
                     </td>

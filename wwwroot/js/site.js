@@ -58,13 +58,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-                entry.target.classList.add('animate-in');
+                if (entry.target.classList.contains('reveal')) {
+                    entry.target.classList.add('active');
+                } else {
+                    entry.target.classList.add('animate-in');
+                }
                 observer.unobserve(entry.target);
             }
         });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.animate-on-scroll').forEach(function (el) {
+    document.querySelectorAll('.animate-on-scroll, .reveal').forEach(function (el) {
         observer.observe(el);
     });
 });

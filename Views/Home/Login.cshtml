@@ -4,138 +4,221 @@
 }
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Login to EduFlow – Education Management System for administrators and students.</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/EduFlow.styles.css" asp-append-version="true" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduFlow | Secure Login</title>
+    <!-- Tailwind for rapid layout, FontAwesome for icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/site_new.css" asp-append-version="true" />
+    
 </head>
-<body>
-    <div class="login-page student-login" id="loginPage">
+<body class="login-body student-body" id="mainBody">
 
-        <!-- Animated Blobs -->
-        <div class="login-bg">
-            <div class="blob blob-1"></div>
-            <div class="blob blob-2"></div>
-            <div class="blob blob-3"></div>
-        </div>
+    <!-- TOP ROLE TOGGLE -->
+    <div class="role-toggle">
+        <button id="btnStudent" onclick="toggleRole('student')" class="role-btn active bg-blue-600 text-white">
+            <i class="fas fa-user-graduate mr-2"></i> Student
+        </button>
+        <button id="btnAdmin" onclick="toggleRole('admin')" class="role-btn bg-slate-100 text-slate-400">
+            <i class="fas fa-user-shield mr-2"></i> Admin
+        </button>
+    </div>
 
-        <div style="width:100%;max-width:420px;position:relative;z-index:1">
-
-            <!-- Logo -->
-            <div class="text-center mb-4">
-                <div class="d-flex justify-content-center mb-3">
-                    <div class="ef-logo-icon" id="logoIcon"
-                         style="width:64px;height:64px;border-radius:1rem;background:linear-gradient(135deg,#0891b2,#2563eb);box-shadow:0 12px 24px rgba(8,145,178,0.3)">
-                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"
-                             style="width:60%;height:60%">
-                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z"
-                                  fill="white" opacity="0.95" />
-                            <path id="svgStroke1" d="M42 30c3-6 6-12 6-20" stroke="#34d399" stroke-width="4"
-                                  stroke-linecap="round" fill="none" />
-                            <path id="svgStroke2" d="M44 10l4-5 4 5" stroke="#34d399" stroke-width="3.5"
-                                  stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                            <circle id="svgDot" cx="48" cy="4" r="3" fill="#34d399" />
+    <!-- START STUDENT LOGIN (Split Screen & Light) -->
+    <div id="studentLogin" class="min-h-screen flex items-stretch">
+        <!-- Left Banner (Vibrant Student Theme) -->
+        <div class="hidden lg:flex flex-1 bg-gradient-to-br from-blue-600 to-indigo-700 p-16 flex-col justify-between relative overflow-hidden">
+            <div class="z-10">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="white" opacity="0.95" />
+                            <path d="M42 30c3-6 6-12 6-20" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path d="M44 10l4-5 4 5" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                            <circle cx="48" cy="4" r="3" fill="#93c5fd" />
                         </svg>
                     </div>
+                    <h1 class="text-2xl font-extrabold text-white tracking-widest uppercase">EduFlow</h1>
                 </div>
-                <h1 class="fw-bold fs-3 login-heading">EduFlow</h1>
-                <p class="text-muted small fw-medium">Education Management System</p>
+                <h2 class="text-5xl font-extrabold text-white leading-tight mb-6">Empower Your <br><span class="text-blue-200">Future.</span></h2>
+                <div class="w-20 h-1.5 bg-blue-300 rounded-full"></div>
             </div>
-
-            <!-- Role Selector -->
-            <div class="role-tabs">
-                <button class="role-tab active-student" id="studentTab" onclick="switchRole('student')">Student</button>
-                <button class="role-tab" id="adminTab" onclick="switchRole('admin')">Admin</button>
-            </div>
-
-            <!-- Login Card -->
-            <div class="login-card-wrapper">
-                <div class="glow"></div>
-                <div class="login-card">
-                    <h2 class="fw-bold fs-4 mb-1" id="loginTitle">Student Login</h2>
-                    <p class="text-muted small mb-4" id="loginSubtitle">Access your learning dashboard</p>
-
-                    <form id="loginForm" onsubmit="return handleLogin(event)">
-                        <div class="login-input-group">
-                            <label class="form-label small fw-medium">Email</label>
-                            <div style="position:relative">
-                                <i class="bi bi-envelope-fill icon"></i>
-                                <input type="email" id="emailInput" placeholder="student@example.com">
-                            </div>
-                        </div>
-                        <div class="login-input-group">
-                            <label class="form-label small fw-medium">Password</label>
-                            <div style="position:relative">
-                                <i class="bi bi-lock-fill icon"></i>
-                                <input type="password" id="passwordInput" placeholder="••••••••">
-                            </div>
-                        </div>
-                        <button type="submit" class="login-btn">Sign In <i class="bi bi-arrow-right"></i></button>
-                    </form>
-
-                    <div class="demo-box" id="demoBox">
-                        <span class="demo-label">Demo:</span>
-                        <span class="text-muted" id="demoCredentials">xyz@gmail.com / xyz@123</span>
+            
+            <div class="z-10 space-y-6">
+                <div class="flex items-start gap-4 p-6 bg-white/10 rounded-2xl border border-white/20 backdrop-blur-md">
+                    <i class="fas fa-rocket text-amber-300 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Interactive Learning</h4>
+                        <p class="text-blue-100 text-xs mt-1">Access over 500+ premium courses and certifications today.</p>
                     </div>
                 </div>
+            </div>
+
+            <!-- Abstract Decoration -->
+            <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-0 right-0 p-20 opacity-10">
+                <i class="fas fa-user-graduate text-[20rem] text-white"></i>
+            </div>
+        </div>
+
+        <!-- Right Side (Login Form) -->
+        <div class="w-full lg:w-[500px] flex items-center justify-center p-8 bg-white">
+            <div class="w-full max-w-sm">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl font-black text-slate-800 mb-2 underline decoration-blue-600 decoration-4 underline-offset-8">Student Portal</h3>
+                    <p class="text-slate-400 text-sm font-medium">Continue your academic excellence</p>
+                </div>
+
+                <form onsubmit="handleLogin(event, 'student')" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Email Address</label>
+                        <div class="relative">
+                            <i class="far fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"></i>
+                            <input type="email" placeholder="student@example.edu"
+                                   class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl pl-11 pr-4 py-4 focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition outline-none text-slate-700 text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between px-1">
+                            <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Secret Passcode</label>
+                            <a href="#" class="text-[10px] font-bold text-blue-600 uppercase hover:underline">Forgot?</a>
+                        </div>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"></i>
+                            <input type="password" placeholder="••••••••••••"
+                                   class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl pl-11 pr-4 py-4 focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition outline-none text-slate-700 text-sm font-medium">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-blue-700 shadow-lg shadow-blue-200 transition duration-300 transform active:scale-[0.98]">
+                        Access Dashboard
+                    </button>
+                    
+                    <div class="flex items-center gap-4 py-4">
+                        <div class="flex-1 h-px bg-slate-100"></div>
+                        <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest">Social Auth</span>
+                        <div class="flex-1 h-px bg-slate-100"></div>
+                    </div>
+
+                    @* <div class="flex gap-4">
+                        <button type="button" class="flex-1 bg-slate-50 border border-slate-100 py-3 rounded-xl flex items-center justify-center text-slate-600 hover:bg-slate-100 transition"><i class="fab fa-google text-sm"></i></button>
+                        <button type="button" class="flex-1 bg-slate-50 border border-slate-100 py-3 rounded-xl flex items-center justify-center text-slate-600 hover:bg-slate-100 transition"><i class="fab fa-apple text-sm"></i></button>
+                    </div> *@
+                </form>
             </div>
         </div>
     </div>
+
+    <!-- START ADMIN LOGIN (Split Screen & Dark) -->
+    <div id="adminLogin" class="hidden min-h-screen flex items-stretch">
+        <!-- Left Banner (Corporate) -->
+        <div class="hidden lg:flex flex-1 admin-gradient p-16 flex-col justify-between relative overflow-hidden">
+            <div class="z-10">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-12 h-12">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="white" opacity="0.95" />
+                            <path d="M42 30c3-6 6-12 6-20" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path d="M44 10l4-5 4 5" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                            <circle cx="48" cy="4" r="3" fill="#3b82f6" />
+                        </svg>
+                    </div>
+                    <h1 class="text-2xl font-extrabold text-white tracking-widest uppercase">EduFlow</h1>
+                </div>
+                <h2 class="text-5xl font-extrabold text-white leading-tight mb-6">Centralize Your <br><span class="text-blue-400">Operations.</span></h2>
+                <div class="w-20 h-1.5 bg-blue-500 rounded-full"></div>
+            </div>
+            
+            <div class="z-10 space-y-6">
+                <div class="flex items-start gap-4 p-6 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md">
+                    <i class="fas fa-bolt text-amber-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-bold text-white text-sm">Real-time Monitoring</h4>
+                        <p class="text-slate-400 text-xs mt-1">Global system logs and automated security patrols active.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Pattern Decoration -->
+            <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#3b82f6 0.5px, transparent 0.5px); background-size: 24px 24px;"></div>
+        </div>
+
+        <!-- Right Side (Login Form) -->
+        <div class="w-full lg:w-[500px] flex items-center justify-center p-8 bg-[#0f172a]">
+            <div class="w-full max-w-sm">
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl font-bold text-white mb-2 underline decoration-blue-500 decoration-4 underline-offset-8">Admin Access</h3>
+                    <p class="text-slate-500 text-sm font-medium">Verify your administrative identity</p>
+                </div>
+
+                <form onsubmit="handleLogin(event, 'admin')" class="space-y-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">System ID / Email</label>
+                        <input type="text" placeholder="admin.001@eduflow.sys"
+                               class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-4 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition outline-none text-white text-sm font-medium">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Secure Key</label>
+                        <input type="password" placeholder="••••••••••••"
+                               class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-4 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition outline-none text-white text-sm font-medium">
+                    </div>
+
+                    <div class="p-4 bg-amber-900/10 border border-amber-900/20 rounded-xl flex gap-3">
+                        <i class="fas fa-circle-exclamation text-amber-500 mt-0.5"></i>
+                        <p class="text-[10px] text-amber-200 leading-relaxed font-medium uppercase tracking-tight">Login activity is monitored and logged for security compliance. Unauthorized access is strictly prohibited.</p>
+                    </div>
+
+                    <button type="submit" class="w-full bg-slate-100 text-slate-950 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-white transition duration-300">
+                        Initiate Session
+                    </button>
+                    
+                    <a href="#" class="block text-center text-xs text-slate-600 hover:text-slate-400 font-bold tracking-widest uppercase transition">Bypass Protocol</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const loginPage = document.getElementById('loginPage');
-        const studentTab = document.getElementById('studentTab');
-        const adminTab = document.getElementById('adminTab');
-        const loginTitle = document.getElementById('loginTitle');
-        const loginSubtitle = document.getElementById('loginSubtitle');
-        const emailInput = document.getElementById('emailInput');
-        const demoCredentials = document.getElementById('demoCredentials');
-        const logoIcon = document.getElementById('logoIcon');
-        const svgStroke1 = document.getElementById('svgStroke1');
-        const svgStroke2 = document.getElementById('svgStroke2');
-        const svgDot = document.getElementById('svgDot');
+        function toggleRole(role) {
+            const body = document.getElementById('mainBody');
+            const studentSection = document.getElementById('studentLogin');
+            const adminSection = document.getElementById('adminLogin');
+            const btnS = document.getElementById('btnStudent');
+            const btnA = document.getElementById('btnAdmin');
 
-        // Check URL for role param
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('role') === 'admin') switchRole('admin');
-
-        function switchRole(role) {
             if (role === 'admin') {
-                loginPage.className = 'login-page admin-login';
-                studentTab.className = 'role-tab';
-                adminTab.className = 'role-tab active-admin';
-                loginTitle.textContent = 'Admin Login';
-                loginSubtitle.textContent = 'Access the admin portal';
-                emailInput.placeholder = 'admin@example.com';
-                demoCredentials.textContent = 'admin@eduflow.com / admin123';
-                logoIcon.style.background = 'linear-gradient(135deg,#9333ea,#ec4899)';
-                logoIcon.style.boxShadow = '0 12px 24px rgba(147,51,234,0.3)';
-                svgStroke1.setAttribute('stroke', '#f472b6');
-                svgStroke2.setAttribute('stroke', '#f472b6');
-                svgDot.setAttribute('fill', '#f472b6');
+                // State
+                studentSection.classList.add('hidden');
+                adminSection.classList.remove('hidden');
+                body.className = 'admin-body';
+                
+                // Toggle Buttons
+                btnA.className = 'role-btn active bg-slate-900 text-white';
+                btnS.className = 'role-btn bg-slate-100 text-slate-400';
             } else {
-                loginPage.className = 'login-page student-login';
-                studentTab.className = 'role-tab active-student';
-                adminTab.className = 'role-tab';
-                loginTitle.textContent = 'Student Login';
-                loginSubtitle.textContent = 'Access your learning dashboard';
-                emailInput.placeholder = 'student@example.com';
-                demoCredentials.textContent = 'xyz@gmail.com / xyz@123';
-                logoIcon.style.background = 'linear-gradient(135deg,#0891b2,#2563eb)';
-                logoIcon.style.boxShadow = '0 12px 24px rgba(8,145,178,0.3)';
-                svgStroke1.setAttribute('stroke', '#34d399');
-                svgStroke2.setAttribute('stroke', '#34d399');
-                svgDot.setAttribute('fill', '#34d399');
+                // State
+                adminSection.classList.add('hidden');
+                studentSection.classList.remove('hidden');
+                body.className = 'student-body';
+                
+                // Toggle Buttons
+                btnS.className = 'role-btn active bg-blue-600 text-white';
+                btnA.className = 'role-btn bg-slate-100 text-slate-400';
             }
         }
-        function handleLogin(e) {
+
+        function handleLogin(e, type) {
             e.preventDefault();
-            // Static template — just redirect to the correct dashboard
-            const isAdmin = loginPage.classList.contains('admin-login');
-            window.location.href = isAdmin ? '/Admin/Dashboard' : '/Student/Dashboard';
-            return false;
+            // In a real app, this would be a POST request. 
+            // Here we just simulate a redirect based on type.
+            alert('Logging in as ' + type.toUpperCase() + '...');
+            window.location.href = type === 'admin' ? '/Admin/Dashboard' : '/Student/Dashboard';
         }
     </script>
 </body>
