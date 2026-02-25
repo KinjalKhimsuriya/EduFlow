@@ -13,17 +13,17 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="~/css/site_new.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     
 </head>
 <body class="login-body student-body" id="mainBody">
 
     <!-- TOP ROLE TOGGLE -->
     <div class="role-toggle">
-        <button id="btnStudent" onclick="toggleRole('student')" class="role-btn active bg-blue-600 text-white">
+        <button id="btnStudent" onclick="toggleRole('student')" class="role-btn active bg-indigo-600 text-white">
             <i class="fas fa-user-graduate mr-2"></i> Student
         </button>
-        <button id="btnAdmin" onclick="toggleRole('admin')" class="role-btn bg-slate-100 text-slate-400">
+        <button id="btnAdmin" onclick="toggleRole('admin')" class="role-btn bg-white text-slate-400">
             <i class="fas fa-user-shield mr-2"></i> Admin
         </button>
     </div>
@@ -116,30 +116,30 @@
 
     <!-- START ADMIN LOGIN (Split Screen & Dark) -->
     <div id="adminLogin" class="hidden min-h-screen flex items-stretch">
-        <!-- Left Banner (Corporate) -->
-        <div class="hidden lg:flex flex-1 admin-gradient p-16 flex-col justify-between relative overflow-hidden">
+        <!-- Left Banner (Corporate Light) -->
+        <div class="hidden lg:flex flex-1 bg-slate-50 p-16 flex-col justify-between relative overflow-hidden border-r border-slate-100">
             <div class="z-10">
                 <div class="flex items-center gap-4 mb-12">
                     <div class="w-12 h-12">
                         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="white" opacity="0.95" />
-                            <path d="M42 30c3-6 6-12 6-20" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" fill="none" />
-                            <path d="M44 10l4-5 4 5" stroke="#3b82f6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                            <circle cx="48" cy="4" r="3" fill="#3b82f6" />
+                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="#0f172a" opacity="0.95" />
+                            <path d="M42 30c3-6 6-12 6-20" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path d="M44 10l4-5 4 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                            <circle cx="48" cy="4" r="3" fill="#4f46e5" />
                         </svg>
                     </div>
-                    <h1 class="text-2xl font-extrabold text-white tracking-widest uppercase">EduFlow</h1>
+                    <h1 class="text-2xl font-extrabold text-slate-900 tracking-widest uppercase">EduFlow</h1>
                 </div>
-                <h2 class="text-5xl font-extrabold text-white leading-tight mb-6">Centralize Your <br><span class="text-blue-400">Operations.</span></h2>
-                <div class="w-20 h-1.5 bg-blue-500 rounded-full"></div>
+                <h2 class="text-5xl font-extrabold text-slate-900 leading-tight mb-6">Centralize Your <br><span class="text-indigo-600">Operations.</span></h2>
+                <div class="w-20 h-1.5 bg-indigo-500 rounded-full"></div>
             </div>
             
             <div class="z-10 space-y-6">
-                <div class="flex items-start gap-4 p-6 bg-white/5 rounded-2xl border border-white/10 backdrop-blur-md">
-                    <i class="fas fa-bolt text-amber-400 mt-1"></i>
+                <div class="flex items-start gap-4 p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                    <i class="fas fa-bolt text-amber-500 mt-1"></i>
                     <div>
-                        <h4 class="font-bold text-white text-sm">Real-time Monitoring</h4>
-                        <p class="text-slate-400 text-xs mt-1">Global system logs and automated security patrols active.</p>
+                        <h4 class="font-bold text-slate-800 text-sm">Real-time Monitoring</h4>
+                        <p class="text-slate-500 text-xs mt-1">Global system logs and automated security patrols active.</p>
                     </div>
                 </div>
             </div>
@@ -149,32 +149,32 @@
         </div>
 
         <!-- Right Side (Login Form) -->
-        <div class="w-full lg:w-[500px] flex items-center justify-center p-8 bg-[#0f172a]">
+        <div class="w-full lg:w-[500px] flex items-center justify-center p-8 bg-white">
             <div class="w-full max-w-sm">
                 <div class="text-center mb-10">
-                    <h3 class="text-2xl font-bold text-white mb-2 underline decoration-blue-500 decoration-4 underline-offset-8">Admin Access</h3>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-2 underline decoration-indigo-500 decoration-4 underline-offset-8">Admin Access</h3>
                     <p class="text-slate-500 text-sm font-medium">Verify your administrative identity</p>
                 </div>
 
                 <form onsubmit="handleLogin(event, 'admin')" class="space-y-6">
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">System ID / Email</label>
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">System ID / Email</label>
                         <input type="text" placeholder="admin.001@eduflow.sys"
-                               class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-4 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition outline-none text-white text-sm font-medium">
+                               class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-4 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition outline-none text-slate-700 text-sm font-medium">
                     </div>
 
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Secure Key</label>
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Secure Key</label>
                         <input type="password" placeholder="••••••••••••"
-                               class="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-4 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition outline-none text-white text-sm font-medium">
+                               class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-4 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition outline-none text-slate-700 text-sm font-medium">
                     </div>
 
-                    <div class="p-4 bg-amber-900/10 border border-amber-900/20 rounded-xl flex gap-3">
-                        <i class="fas fa-circle-exclamation text-amber-500 mt-0.5"></i>
-                        <p class="text-[10px] text-amber-200 leading-relaxed font-medium uppercase tracking-tight">Login activity is monitored and logged for security compliance. Unauthorized access is strictly prohibited.</p>
+                    <div class="p-4 bg-indigo-50 border border-indigo-100 rounded-xl flex gap-3">
+                        <i class="fas fa-circle-exclamation text-indigo-500 mt-0.5"></i>
+                        <p class="text-[10px] text-slate-600 leading-relaxed font-medium uppercase tracking-tight">Login activity is monitored and logged for security compliance. Unauthorized access is strictly prohibited.</p>
                     </div>
 
-                    <button type="submit" class="w-full bg-slate-100 text-slate-950 py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-white transition duration-300">
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-black text-sm uppercase tracking-widest hover:bg-indigo-700 shadow-lg shadow-indigo-100 transition duration-300">
                         Initiate Session
                     </button>
                     
@@ -196,20 +196,20 @@
                 // State
                 studentSection.classList.add('hidden');
                 adminSection.classList.remove('hidden');
-                body.className = 'admin-body';
+                body.className = 'login-body admin-body';
                 
                 // Toggle Buttons
-                btnA.className = 'role-btn active bg-slate-900 text-white';
-                btnS.className = 'role-btn bg-slate-100 text-slate-400';
+                btnA.className = 'role-btn active bg-indigo-600 text-white';
+                btnS.className = 'role-btn bg-white text-slate-400';
             } else {
                 // State
                 adminSection.classList.add('hidden');
                 studentSection.classList.remove('hidden');
-                body.className = 'student-body';
+                body.className = 'login-body student-body';
                 
                 // Toggle Buttons
-                btnS.className = 'role-btn active bg-blue-600 text-white';
-                btnA.className = 'role-btn bg-slate-100 text-slate-400';
+                btnS.className = 'role-btn active bg-indigo-600 text-white';
+                btnA.className = 'role-btn bg-white text-slate-400';
             }
         }
 
