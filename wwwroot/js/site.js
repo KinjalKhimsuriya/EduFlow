@@ -54,6 +54,36 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    /* ---------- Theme Toggle (Light/Dark) ---------- */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlElement = document.documentElement;
+
+    // Check for saved theme
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    htmlElement.setAttribute('data-bs-theme', savedTheme);
+    updateThemeIcon(savedTheme);
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+            const currentTheme = htmlElement.getAttribute('data-bs-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-bs-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+    }
+
+    function updateThemeIcon(theme) {
+        if (!themeIcon) return;
+        if (theme === 'dark') {
+            themeIcon.classList.replace('bi-sun-fill', 'bi-moon-stars-fill');
+        } else {
+            themeIcon.classList.replace('bi-moon-stars-fill', 'bi-sun-fill');
+        }
+    }
+
     /* ---------- Animate elements on scroll ---------- */
     const observer = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {

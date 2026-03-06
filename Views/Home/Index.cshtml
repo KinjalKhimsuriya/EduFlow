@@ -3,8 +3,9 @@
 }
 
 
+<div class="landing-page">
 <!-- ========== 1. HERO SECTION ========== -->
-<section id="hero" class="section-padding hero-section">
+<section id="hero" class="section-padding landing-hero">
     <div class="container text-center">
         <div class="row justify-content-center">
             <div class="col-lg-10 animate-in">
@@ -13,16 +14,18 @@
                     <i class="bi bi-stars text-warning"></i> Smarter Education Management
                     @* </div> *@
                 </span>
-                <h1 class="display-2 fw-black mb-4 fade-up-d1" style="font-weight: 800; line-height: 1.1;">
+                <h1 class="display-2 fw-black mb-4" style="font-weight: 800; line-height: 1.1;">
                     Manage Your <span class="gradient-text">Tuition Classes</span><br> Smartly & Effortlessly
                 </h1>
-                <p class="lead mb-5 opacity-75 mx-auto fade-up-d2" style="max-width: 700px;">
+                <p class="lead mb-5 opacity-75 mx-auto" style="max-width: 700px;">
                     Automate attendance, fees, exams, and communication in one unified platform. Spend less time on paperwork and more on teaching.
                 </p>
-                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5 fade-up-d3">
-                    <a href="#" class="btn btn-landing-admin px-5">Get Started Free</a>
-                    <a href="#" class="btn shadow-sm px-5 py-3 rounded-pill fw-bold border-2 d-flex align-items-center justify-content-center gap-2 glass-card">
-                        Watch Demo
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-5">
+                    <a href="#" class="btn btn-primary rounded-pill px-5 py-3 fw-bold shadow-lg transform-hover" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border: none;">
+                        Get Started Free <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light text-dark rounded-pill px-5 py-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 border-2" style="background: rgba(255, 255, 255, 0.8); border-color: #e2e8f0;">
+                        <i class="bi bi-play-circle-fill text-primary"></i> Watch Demo
                     </a>
                 </div>
                 
@@ -45,54 +48,29 @@
             <p class="text-muted mx-auto" style="max-width: 600px;">Everything you need to run a successful tuition center at your fingertips.</p>
         </div>
         <div class="row g-4">
-            <!-- Feature 1 -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card feature-card text-center text-md-start">
-                    <div class="icon-box mx-auto mx-md-0"><i class="bi bi-people-fill"></i></div>
-                    <h4 class="fw-bold">Student Management</h4>
-                    <p class="text-muted small">Efficiently organize student profiles, batch assignments, and academic history.</p>
+            <!-- Feature Cards (Standardized) -->
+            @{
+                var features = new[] {
+                    new { Icon = "people-fill", Title = "Student Management", Desc = "Efficiently organize student profiles, batch assignments, and academic history.", Color = "#4f46e5" },
+                    new { Icon = "calendar-check", Title = "Attendance Tracking", Desc = "Daily attendance logging with automated SMS/Email alerts to parents for absences.", Color = "#06b6d4" },
+                    new { Icon = "wallet2", Title = "Fee Management", Desc = "Track pending fees, send reminders, and generate digital receipts instantly.", Color = "#8b5cf6" },
+                    new { Icon = "journal-text", Title = "Exam & Result System", Desc = "Create periodic tests, manage marks, and generate beautiful progress reports.", Color = "#10b981" },
+                    new { Icon = "shield-lock", Title = "Parent Portal", Desc = "Direct access for parents to monitor their child's progress, attendance, and fees.", Color = "#f43f5e" },
+                    new { Icon = "graph-up-arrow", Title = "Performance Analytics", Desc = "Visual charts to identify learning gaps and track center growth over time.", Color = "#f59e0b" }
+                };
+            }
+
+            @foreach(var f in features) {
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="ef-card-redesign p-4 h-100 transform-hover border-light">
+                        <div class="rounded-pill mb-4 d-flex align-items-center justify-content-center shadow-sm" style="width: 56px; height: 56px; background: @(f.Color)1a; color: @f.Color;">
+                            <i class="bi bi-@f.Icon fs-4"></i>
+                        </div>
+                        <h5 class="fw-bold mb-3">@f.Title</h5>
+                        <p class="text-muted small mb-0 lh-base">@f.Desc</p>
+                    </div>
                 </div>
-            </div>
-            <!-- Feature 2 -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card feature-card text-center text-md-start">
-                    <div class="icon-box mx-auto mx-md-0"><i class="bi bi-calendar-check"></i></div>
-                    <h4 class="fw-bold">Attendance Tracking</h4>
-                    <p class="text-muted small">Daily attendance logging with automated SMS/Email alerts to parents for absences.</p>
-                </div>
-            </div>
-            <!-- Feature 3 -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card feature-card text-center text-md-start">
-                    <div class="icon-box mx-auto mx-md-0"><i class="bi bi-wallet2"></i></div>
-                    <h4 class="fw-bold">Fee Management</h4>
-                    <p class="text-muted small">Track pending fees, send reminders, and generate digital receipts instantly.</p>
-                </div>
-            </div>
-            <!-- Feature 4 -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card feature-card text-center text-md-start">
-                    <div class="icon-box mx-auto mx-md-0"><i class="bi bi-journal-text"></i></div>
-                    <h4 class="fw-bold">Exam & Result System</h4>
-                    <p class="text-muted small">Create periodic tests, manage marks, and generate beautiful progress reports.</p>
-                </div>
-            </div>
-            <!-- Feature 5 -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card feature-card text-center text-md-start">
-                    <div class="icon-box mx-auto mx-md-0"><i class="bi bi-shield-lock"></i></div>
-                    <h4 class="fw-bold">Parent Portal</h4>
-                    <p class="text-muted small">Direct access for parents to monitor their child's progress, attendance, and fees.</p>
-                </div>
-            </div>
-            <!-- Feature 6 -->
-            <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card feature-card text-center text-md-start">
-                    <div class="icon-box mx-auto mx-md-0"><i class="bi bi-graph-up-arrow"></i></div>
-                    <h4 class="fw-bold">Performance Analytics</h4>
-                    <p class="text-muted small">Visual charts to identify learning gaps and track center growth over time.</p>
-                </div>
-            </div>
+            }
         </div>
     </div>
 </section>
@@ -138,47 +116,47 @@
         
         <div class="row g-4 justify-content-center">
             <div class="col-md-6 col-lg-5 reveal">
-                <div class="glass-card p-4 rounded-4 h-100 border-start border-4 border-primary">
+                <div class="ef-card-redesign p-4 h-100 border-start border-4 shadow-sm" style="border-left-color: #4f46e5 !important;">
                     <div class="d-flex gap-3">
-                        <div class="icon-box fs-5 flex-shrink-0" style="width:50px; height:50px; background: rgba(79, 70, 229, 0.1); color: var(--lp-primary); display: flex; align-items: center; justify-content: center; border-radius: 12px;"><i class="bi bi-clock-history"></i></div>
+                        <div class="rounded-pill fs-5 flex-shrink-0 d-flex align-items-center justify-content-center" style="width:50px; height:50px; background: rgba(79, 70, 229, 0.1); color: #4f46e5;"><i class="bi bi-clock-history"></i></div>
                         <div>
-                            <h5 class="fw-bold mb-1">Save 10+ Hours Weekly</h5>
+                            <h5 class="fw-bold mb-2">Save 10+ Hours Weekly</h5>
                             <p class="text-muted small mb-0">Eliminate manual ledger entries and repetitive calculations. Automate your daily routines in seconds.</p>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-md-6 col-lg-5 reveal" style="transition-delay: 0.1s;">
-                <div class="glass-card p-4 rounded-4 h-100 border-start border-4 border-info">
+            <div class="col-md-6 col-lg-5 reveal" style="animation-delay: 0.1s;">
+                <div class="ef-card-redesign p-4 h-100 border-start border-4 shadow-sm" style="border-left-color: #06b6d4 !important;">
                     <div class="d-flex gap-3">
-                        <div class="icon-box fs-5 flex-shrink-0" style="width:50px; height:50px; background: rgba(14, 165, 233, 0.1); color: var(--lp-secondary); display: flex; align-items: center; justify-content: center; border-radius: 12px;"><i class="bi bi-file-earmark-excel"></i></div>
+                        <div class="rounded-pill fs-5 flex-shrink-0 d-flex align-items-center justify-content-center" style="width:50px; height:50px; background: rgba(6, 182, 212, 0.1); color: #06b6d4;"><i class="bi bi-file-earmark-excel"></i></div>
                         <div>
-                            <h5 class="fw-bold mb-1">Reduce Paperwork by 90%</h5>
+                            <h5 class="fw-bold mb-2">Reduce Paperwork by 90%</h5>
                             <p class="text-muted small mb-0">Digitalize records for attendance, fees, and exams secured in the cloud. Access anything, anytime.</p>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-md-6 col-lg-5 reveal" style="transition-delay: 0.2s;">
-                <div class="glass-card p-4 rounded-4 h-100 border-start border-4 border-warning">
+            <div class="col-md-6 col-lg-5 reveal" style="animation-delay: 0.2s;">
+                <div class="ef-card-redesign p-4 h-100 border-start border-4 shadow-sm" style="border-left-color: #8b5cf6 !important;">
                     <div class="d-flex gap-3">
-                        <div class="icon-box fs-5 flex-shrink-0" style="width:50px; height:50px; background: rgba(124, 58, 237, 0.1); color: #7c3aed; display: flex; align-items: center; justify-content: center; border-radius: 12px;"><i class="bi bi-lightning-auto"></i></div>
+                        <div class="rounded-pill fs-5 flex-shrink-0 d-flex align-items-center justify-content-center" style="width:50px; height:50px; background: rgba(139, 92, 246, 0.1); color: #8b5cf6;"><i class="bi bi-lightning-auto"></i></div>
                         <div>
-                            <h5 class="fw-bold mb-1">Automated Reporting</h5>
+                            <h5 class="fw-bold mb-2">Automated Reporting</h5>
                             <p class="text-muted small mb-0">Get instant insights into student progress and revenue collection. Data-driven decisions made easy.</p>
                         </div>
                     </div>
                 </div>
             </div>
             
-            <div class="col-md-6 col-lg-5 reveal" style="transition-delay: 0.3s;">
-                <div class="glass-card p-4 rounded-4 h-100 border-start border-4 border-success">
+            <div class="col-md-6 col-lg-5 reveal" style="animation-delay: 0.3s;">
+                <div class="ef-card-redesign p-4 h-100 border-start border-4 shadow-sm" style="border-left-color: #10b981 !important;">
                     <div class="d-flex gap-3">
-                        <div class="icon-box fs-5 flex-shrink-0" style="width:50px; height:50px; background: rgba(16, 185, 129, 0.1); color: #10b981; display: flex; align-items: center; justify-content: center; border-radius: 12px;"><i class="bi bi-shield-fill-check"></i></div>
+                        <div class="rounded-pill fs-5 flex-shrink-0 d-flex align-items-center justify-content-center" style="width:50px; height:50px; background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-shield-fill-check"></i></div>
                         <div>
-                            <h5 class="fw-bold mb-1">Bank-Grade Security</h5>
+                            <h5 class="fw-bold mb-2">Bank-Grade Security</h5>
                             <p class="text-muted small mb-0">Your institutional data is encrypted and backed up automatically. Peace of mind guaranteed.</p>
                         </div>
                     </div>
@@ -189,44 +167,47 @@
 </section>
 
 <!-- ========== 5. TESTIMONIALS SECTION ========== -->
-<section class="section-padding" style="background: var(--lp-bg-subtle);">
+<section class="section-padding bg-slate-900/40">
     <div class="container text-center">
         <h2 class="display-6 fw-bold mb-5 reveal">What Tutors <span class="gradient-text">Say</span></h2>
         <div class="row g-4">
             <div class="col-md-6 col-lg-4 reveal">
-                <div class="glass-card p-4 rounded-4 text-start h-100">
+                <div class="ef-card-redesign p-5 text-start h-100 shadow-sm border-light position-relative overflow-hidden">
+                    <div class="position-absolute opacity-10" style="right: -10px; bottom: -10px; font-size: 8rem; color: #4f46e5;"><i class="bi bi-quote"></i></div>
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <img src="https://ui-avatars.com/api/?name=Dr+Shalini&background=4f46e5&color=fff" class="rounded-circle shadow-sm" width="60" alt="Avatar">
+                        <img src="https://ui-avatars.com/api/?name=Dr+Shalini&background=4f46e5&color=fff" class="rounded-pill shadow-sm" width="60" alt="Avatar">
                         <div>
                             <h6 class="fw-bold mb-0">Dr. Shalini Gupta</h6>
-                            <small class="text-muted">Math Academy Bangalore</small>
+                            <small class="text-muted fw-medium">Math Academy Bangalore</small>
                         </div>
                     </div>
-                    <p class="fst-italic opacity-75">"EduFlow transformed our center. Fee collection became effortless with automated reminders. Highly recommended!"</p>
+                    <p class="fst-italic opacity-75 position-relative z-1 mb-0">"EduFlow transformed our center. Fee collection became effortless with automated reminders. Highly recommended!"</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.1s;">
-                <div class="glass-card p-4 rounded-4 text-start h-100">
+            <div class="col-md-6 col-lg-4 reveal" style="animation-delay: 0.1s;">
+                <div class="ef-card-redesign p-5 text-start h-100 shadow-sm border-light position-relative overflow-hidden">
+                    <div class="position-absolute opacity-10" style="right: -10px; bottom: -10px; font-size: 8rem; color: #0ea5e9;"><i class="bi bi-quote"></i></div>
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <img src="https://ui-avatars.com/api/?name=Karan+Mehra&background=0ea5e9&color=fff" class="rounded-circle shadow-sm" width="60" alt="Avatar">
+                        <img src="https://ui-avatars.com/api/?name=Karan+Mehra&background=0ea5e9&color=fff" class="rounded-pill shadow-sm" width="60" alt="Avatar">
                         <div>
                             <h6 class="fw-bold mb-0">Karan Mehra</h6>
-                            <small class="text-muted">Director, Physics Wallah</small>
+                            <small class="text-muted fw-medium">Director, Physics Wallah</small>
                         </div>
                     </div>
-                    <p class="fst-italic opacity-75">"The parent portal has improved our transparency significantly. Parents love getting attendance alerts!"</p>
+                    <p class="fst-italic opacity-75 position-relative z-1 mb-0">"The parent portal has improved our transparency significantly. Parents love getting attendance alerts!"</p>
                 </div>
             </div>
-            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.2s;">
-                <div class="glass-card p-4 rounded-4 text-start h-100">
+            <div class="col-md-6 col-lg-4 reveal" style="animation-delay: 0.2s;">
+                <div class="ef-card-redesign p-5 text-start h-100 shadow-sm border-light position-relative overflow-hidden">
+                    <div class="position-absolute opacity-10" style="right: -10px; bottom: -10px; font-size: 8rem; color: #f43f5e;"><i class="bi bi-quote"></i></div>
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <img src="https://ui-avatars.com/api/?name=Sonal+Varma&background=f43f5e&color=fff" class="rounded-circle shadow-sm" width="60" alt="Avatar">
+                        <img src="https://ui-avatars.com/api/?name=Sonal+Varma&background=f43f5e&color=fff" class="rounded-pill shadow-sm" width="60" alt="Avatar">
                         <div>
                             <h6 class="fw-bold mb-0">Sonal Varma</h6>
-                            <small class="text-muted">Aptitude Coaching Delhi</small>
+                            <small class="text-muted fw-medium">Aptitude Coaching Delhi</small>
                         </div>
                     </div>
-                    <p class="fst-italic opacity-75">"Handling 500+ students was a nightmare. Now with EduFlow, I manage everything solo with ease."</p>
+                    <p class="fst-italic opacity-75 position-relative z-1 mb-0">"Handling 500+ students was a nightmare. Now with EduFlow, I manage everything solo with ease."</p>
                 </div>
             </div>
         </div>
@@ -242,7 +223,7 @@
         </div>
         <div class="row g-4 align-items-center">
             <div class="col-lg-4 reveal">
-                <div class="glass-card price-card text-center">
+                <div class="ef-card-redesign price-card text-center">
                     <h5 class="fw-bold">Basic Plan</h5>
                     <div class="display-5 fw-bold my-4">₹9,999<span class="fs-6 text-muted fw-normal">/year</span></div>
                     <ul class="list-unstyled text-start mb-5 opacity-75">
@@ -255,7 +236,7 @@
                 </div>
             </div>
             <div class="col-lg-4 reveal" style="animation-delay: 0.1s;">
-                <div class="glass-card price-card popular text-center">
+                <div class="ef-card-redesign price-card popular text-center">
                     <div class="popular-badge">Popular</div>
                     <h5 class="fw-bold">Standard Plan</h5>
                     <div class="display-5 fw-bold my-4">₹19,999<span class="fs-6 text-muted fw-normal">/year</span></div>
@@ -269,7 +250,7 @@
                 </div>
             </div>
             <div class="col-lg-4 reveal" style="animation-delay: 0.2s;">
-                <div class="glass-card price-card text-center">
+                <div class="ef-card-redesign price-card text-center">
                     <h5 class="fw-bold">Premium Plan</h5>
                     <div class="display-5 fw-bold my-4">₹34,999<span class="fs-6 text-muted fw-normal">/year</span></div>
                     <ul class="list-unstyled text-start mb-5 opacity-75">
@@ -286,95 +267,37 @@
 </section> *@
 
 <!-- ========== 7. FAQ SECTION ========== -->
-<section class="section-padding" style="background: var(--lp-bg-subtle);">
+<section class="section-padding bg-slate-900/20">
     <div class="container" style="max-width: 800px;">
         <h2 class="display-6 fw-bold text-center mb-5 reveal">Frequently Asked <span class="gradient-text">Questions</span></h2>
         <div class="accordion accordion-flush reveal" id="faqAccordion">
-            <div class="accordion-item faq-item glass-card mb-3">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
-                        Is my data safe with EduFlow?
-                    </button>
-                </h2>
-                <div id="f1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body opacity-75">
-                        Yes, absolutely. We use industry-standard encryption and secure cloud servers (AWS/Google Cloud) to ensure your institutional data is protected and backed up.
+            @{
+                var faqs = new[] {
+                    new { Id = "f1", Q = "Is my data safe with EduFlow?", A = "Yes, absolutely. We use industry-standard encryption and secure cloud servers (AWS/Google Cloud) to ensure your institutional data is protected and backed up." },
+                    new { Id = "f2", Q = "Do parents need to pay for the app?", A = "No, the student/parent portal is completely free for your users. It is included as part of your institutional subscription." },
+                    new { Id = "f3", Q = "Can I export data for offline use?", A = "Yes, all student reports, attendance logs, and fee journals can be exported to PDF and Excel formats in one click." },
+                    new { Id = "f4", Q = "Is offline support available?", A = "EduFlow is a cloud-based application, but we offer a progressive web app (PWA) mode that allows basic recording during intermittent internet connectivity." }
+                };
+            }
+
+            @foreach(var faq in faqs) {
+                <div class="accordion-item faq-item ef-card-redesign mb-3 border-light shadow-sm">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed px-4 py-3 fw-bold rounded-4" style="background: transparent; color: #1e293b;" type="button" data-bs-toggle="collapse" data-bs-target="#@faq.Id">
+                            @faq.Q
+                        </button>
+                    </h2>
+                    <div id="@faq.Id" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body px-4 pb-4 opacity-75 small">
+                            @faq.A
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="accordion-item faq-item glass-card mb-3">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
-                        Do parents need to pay for the app?
-                    </button>
-                </h2>
-                <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body opacity-75">
-                        No, the student/parent portal is completely free for your users. It is included as part of your institutional subscription.
-                    </div>
-                </div>
-            </div>
-            <div class="accordion-item faq-item glass-card mb-3">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">
-                        Can I export data for offline use?
-                    </button>
-                </h2>
-                <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body opacity-75">
-                        Yes, all student reports, attendance logs, and fee journals can be exported to PDF and Excel formats in one click.
-                    </div>
-                </div>
-            </div>
-            <div class="accordion-item faq-item glass-card mb-3">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4">
-                        Is offline support available?
-                    </button>
-                </h2>
-                <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-                    <div class="accordion-body opacity-75">
-                        EduFlow is a cloud-based application, but we offer a progressive web app (PWA) mode that allows basic recording during intermittent internet connectivity.
-                    </div>
-                </div>
-            </div>
+            }
         </div>
     </div>
 </section>
 
-@section Scripts {
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Intersection Observer for scroll animations
-            const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal').forEach(el => {
-                observer.observe(el);
-            });
-
-            // Navbar scroll effect
-            const nav = document.querySelector('.smart-nav');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    nav.classList.add('scrolled');
-                } else {
-                    nav.classList.remove('scrolled');
-                }
-            });
-        });
-    </script>
-}
 
 
-
+</div>

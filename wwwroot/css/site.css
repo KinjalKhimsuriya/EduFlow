@@ -1,21 +1,16 @@
 /* ================================================================
-   EduFlow Template – Optimized & Merged Styles
-   - Combined site.css and site_new.css
-   - Modern design system with unified variables
+   EduFlow Template � Custom Styles
+   Matches the React app's design system:
    - Admin: Purple/Pink gradients
    - Student: Cyan/Blue gradients
+   - Modern cards, rounded corners, shadows, hover effects
    ================================================================ */
 
 /* ---------- Google Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* ---------- CSS Variables ---------- */
 :root {
-    /* Design System Gradients */
-    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-    --secondary-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
-    --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
-
     /* Admin palette */
     --admin-primary: #9333ea;
     --admin-secondary: #ec4899;
@@ -24,7 +19,6 @@
     --admin-sidebar-bg: linear-gradient(to bottom, rgba(243, 232, 255, 0.5), rgba(252, 231, 243, 0.3), #ffffff);
     --admin-sidebar-border: rgba(192, 132, 252, 0.3);
     --admin-active-shadow: 0 10px 15px -3px rgba(147, 51, 234, 0.3);
-
     /* Student palette */
     --student-primary: #0891b2;
     --student-secondary: #2563eb;
@@ -33,17 +27,10 @@
     --student-sidebar-bg: linear-gradient(to bottom, rgba(207, 250, 254, 0.5), rgba(219, 234, 254, 0.3), #ffffff);
     --student-sidebar-border: rgba(34, 211, 238, 0.3);
     --student-active-shadow: 0 10px 15px -3px rgba(8, 145, 178, 0.3);
-
-    /* Shared & Backgrounds */
-    --bg-primary: #ffffff;
-    --bg-dark: #020617;
-    /* Keep for potential dashboard use if needed, but LP will use primary */
-    --bg-light: #ffffff;
+    /* Shared & Global */
+    --bg: #f8fafc;
     --card-bg: #ffffff;
-    --card-bg-dark: rgba(30, 41, 59, 0.5);
-    --card-bg-light: rgba(255, 255, 255, 0.9);
     --border: #e2e8f0;
-    --border-color: #e2e8f0;
     --text: #0f172a;
     --text-muted: #64748b;
     --radius: 0.75rem;
@@ -53,23 +40,23 @@
     --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
     --transition: all 0.3s ease;
+
+    /* New Global Variables from Merge */
+    --primary-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --secondary-gradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+    --accent-gradient: linear-gradient(135deg, #f43f5e 0%, #fb7185 100%);
+    --bg-dark: #020617;
+    --card-bg-dark: rgba(30, 41, 59, 0.5);
+    --bg-light: #f8fafc;
+    --card-bg-light: rgba(255, 255, 255, 0.8);
     --transition-speed: 0.4s;
-
-    /* Landing Page Specific (Clean White Theme) */
-    --lp-bg: #ffffff;
-    --lp-bg-subtle: #f8fafc;
-    --lp-text: #0f172a;
-    --lp-text-muted: #64748b;
-    --lp-primary: #4f46e5;
-    --lp-secondary: #0ea5e9;
-    --lp-accent: #f43f5e;
-    --lp-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-    --lp-glass: rgba(255, 255, 255, 0.7);
-    --lp-border: rgba(0, 0, 0, 0.05);
-}
-
-.login-body .admin-gradient {
-    background: linear-gradient(135deg, #0f172a, #1e293b);
+    --border-color: rgba(255, 255, 255, 0.1);
+    /* Added from login styles */
+    --bg-primary: #050a18;
+    /* Added from login styles */
+    --bg-secondary: rgba(255, 255, 255, 0.05);
+    /* Added from login styles */
+    --text-primary: #ffffff;
 }
 
 /* ---------- Base ---------- */
@@ -78,8 +65,8 @@
 }
 
 body {
-    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
     color: var(--text);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
@@ -95,14 +82,13 @@ a {
     position: fixed;
     left: 0;
     top: 0;
-    width: 280px;
+    width: 260px;
     height: 100vh;
     z-index: 1040;
     display: flex;
     flex-direction: column;
     border-right: 1px solid var(--border);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(20px);
+    transition: transform 0.3s ease;
     overflow-y: auto;
 }
 
@@ -260,10 +246,9 @@ a {
 
 /* ---------- Main Content ---------- */
 .ef-main {
-    margin-left: 280px;
+    margin-left: 260px;
     min-height: 100vh;
     padding: 2rem;
-    transition: all 0.4s ease;
 }
 
 /* ---------- Page Header ---------- */
@@ -409,28 +394,6 @@ a {
 
 .ef-card .card-body-custom {
     padding: 1.25rem 1.5rem;
-}
-
-/* ---------- Glass Card (site_new pattern) ---------- */
-.glass-card {
-    position: relative;
-    background: var(--card-bg);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
-    border-radius: var(--radius-xl);
-    padding: 1.5rem;
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-
-[data-bs-theme="light"] .glass-card {
-    background: var(--card-bg-light);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.glass-card:hover {
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
 }
 
 /* Admin card header gradient bg */
@@ -647,11 +610,10 @@ a {
 
 /* ---------- Notification Item ---------- */
 .ef-notification-item {
-    padding: 1.25rem 1.5rem;
+    padding: 1rem 1.25rem;
     border-bottom: 1px solid var(--border);
     border-left: 4px solid transparent;
     transition: var(--transition);
-    position: relative;
 }
 
 .ef-notification-item:hover {
@@ -668,61 +630,6 @@ a {
 
 .ef-notification-item.priority-low {
     border-left-color: #3b82f6;
-}
-
-.notif-dismiss {
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.ef-notification-item:hover .notif-dismiss {
-    opacity: 1;
-}
-
-/* ---------- Global Utilities (from site_new) ---------- */
-.gradient-text {
-    background: var(--primary-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 800;
-}
-
-.section-padding {
-    padding: 100px 0;
-}
-
-.smart-nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 1000;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    transition: all 0.3s ease;
-    background: rgba(2, 6, 23, 0.7);
-}
-
-[data-bs-theme="light"] .smart-nav {
-    background: rgba(248, 250, 252, 0.8);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.shimmer-badge {
-    background: linear-gradient(90deg,
-            rgba(79, 70, 229, 0.2) 0%,
-            rgba(124, 58, 237, 0.4) 25%,
-            rgba(255, 255, 255, 0.6) 50%,
-            rgba(124, 58, 237, 0.4) 75%,
-            rgba(79, 70, 229, 0.2) 100%);
-    background-size: 200% 100%;
-    animation: shimmerFlow 2s infinite linear;
-    color: #4f46e5;
-    border: 1px solid rgba(79, 70, 229, 0.5);
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    box-shadow: 0 0 20px rgba(79, 70, 229, 0.15);
-    backdrop-filter: blur(5px);
 }
 
 /* ---------- Grade Ring (SVG based) ---------- */
@@ -781,65 +688,8 @@ a {
     }
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pulse {
-
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.6;
-        transform: scale(1.1);
-    }
-}
-
-@keyframes shimmerFlow {
-    0% {
-        background-position: -200% 0;
-    }
-
-    100% {
-        background-position: 200% 0;
-    }
-}
-
-@keyframes moveOrb {
-    from {
-        transform: translate(0, 0) scale(1);
-    }
-
-    to {
-        transform: translate(100px, 100px) scale(1.5);
-    }
-}
-
 .animate-in {
     animation: fadeIn 0.4s ease forwards;
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .delay-1 {
@@ -861,13 +711,11 @@ a {
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {
     .ef-sidebar {
-        left: -280px;
-        transform: none;
-        /* Reset transform in favor of left positioning */
+        transform: translateX(-100%);
     }
 
     .ef-sidebar.show {
-        left: 0;
+        transform: translateX(0);
     }
 
     .ef-main {
@@ -941,8 +789,8 @@ a {
    ================================================================ */
 .landing-page {
     min-height: 100vh;
-    background: var(--lp-bg);
-    color: var(--lp-text);
+    background: #050a18;
+    color: #fff;
     overflow-x: hidden;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -1000,8 +848,8 @@ a {
 .landing-bg .grid-overlay {
     position: absolute;
     inset: 0;
-    opacity: 0.05;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px);
+    opacity: 0.03;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
     background-size: 60px 60px;
 }
 
@@ -1030,10 +878,10 @@ a {
 }
 
 .landing-nav.scrolled {
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(5, 10, 24, 0.8);
     backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 }
 
 /* Hero */
@@ -1048,46 +896,43 @@ a {
     gap: 0.5rem;
     padding: 0.625rem 1.25rem;
     border-radius: 999px;
-    background: rgba(79, 70, 229, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(79, 70, 229, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.875rem;
-    color: var(--lp-primary);
+    color: #cbd5e1;
 }
 
 .landing-hero h1 {
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-size: clamp(2.5rem, 6vw, 5rem);
     font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
+    letter-spacing: -0.025em;
+    line-height: 0.95;
     background: none;
     -webkit-text-fill-color: unset;
-    margin-bottom: 1.5rem;
 }
 
 .landing-hero .gradient-text {
-    background: linear-gradient(to right, #4f46e5, #7c3aed, #0ea5e9);
+    background: linear-gradient(to right, #818cf8, #a78bfa, #22d3ee);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 /* Feature cards */
-.feature-card {
-    padding: 2.25rem;
-    border-radius: 1.25rem;
-    background: var(--lp-glass);
-    border: 1px solid var(--lp-border);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+.landing-feature-card {
+    padding: 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: var(--transition);
     cursor: pointer;
-    height: 100%;
 }
 
-.feature-card:hover {
-    background: #ffffff;
-    border-color: rgba(79, 70, 229, 0.2);
-    box-shadow: 0 20px 40px -12px rgba(79, 70, 229, 0.15);
-    transform: translateY(-8px);
+.landing-feature-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
 .landing-feature-card .feature-icon {
@@ -1111,12 +956,11 @@ a {
 .landing-portal-card {
     padding: 2rem 2.5rem;
     border-radius: 1.5rem;
-    border: 1px solid var(--lp-border);
-    background: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
     transition: var(--transition);
     position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow);
 }
 
 .landing-portal-card .hover-bg {
@@ -1131,9 +975,7 @@ a {
 }
 
 .landing-portal-card:hover {
-    border-color: rgba(79, 70, 229, 0.2);
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-lg);
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
 .landing-portal-card .portal-icon {
@@ -1155,9 +997,9 @@ a {
 
 /* Stats section */
 .landing-stats {
-    background: var(--lp-bg-subtle);
-    border-top: 1px solid var(--lp-border);
-    border-bottom: 1px solid var(--lp-border);
+    background: rgba(255, 255, 255, 0.01);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .landing-stats .stat-number {
@@ -1176,8 +1018,8 @@ a {
     gap: 1rem;
     padding: 1rem;
     border-radius: var(--radius-lg);
-    background: #ffffff;
-    border: 1px solid var(--lp-border);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     transition: var(--transition);
 }
 
@@ -1193,17 +1035,17 @@ a {
 
 /* Footer */
 .landing-footer {
-    border-top: 1px solid var(--lp-border);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .landing-footer a {
-    color: var(--lp-text-muted);
+    color: #94a3b8;
     font-size: 0.875rem;
     transition: color 0.2s;
 }
 
 .landing-footer a:hover {
-    color: var(--lp-primary);
+    color: #fff;
 }
 
 /* Gradient buttons for landing */
@@ -1265,12 +1107,12 @@ a {
     pointer-events: none;
 }
 
-.login-bg .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    animation: pulse 8s ease-in-out infinite;
-}
+    .login-bg .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        animation: pulse 8s ease-in-out infinite;
+    }
 
 /* Admin color scheme */
 .login-page.admin-login .blob-1 {
@@ -1349,39 +1191,39 @@ a {
     cursor: pointer;
 }
 
-.role-tab:hover {
-    color: var(--text-primary);
-}
+    .role-tab:hover {
+        color: var(--text-primary);
+    }
 
-.role-tab.active-admin {
-    background: linear-gradient(to right, #9333ea, #ec4899);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
-}
+    .role-tab.active-admin {
+        background: linear-gradient(to right, #9333ea, #ec4899);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(147, 51, 234, 0.3);
+    }
 
-.role-tab.active-student {
-    background: linear-gradient(to right, #0891b2, #2563eb);
-    color: #fff;
-    box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
-}
+    .role-tab.active-student {
+        background: linear-gradient(to right, #0891b2, #2563eb);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(8, 145, 178, 0.3);
+    }
 
 /* Card glow border */
 .login-card-wrapper {
     position: relative;
 }
 
-.login-card-wrapper .glow {
-    position: absolute;
-    inset: -2px;
-    border-radius: 1.25rem;
-    opacity: 0.2;
-    transition: opacity 0.5s ease;
-    filter: blur(4px);
-}
+    .login-card-wrapper .glow {
+        position: absolute;
+        inset: -2px;
+        border-radius: 1.25rem;
+        opacity: 0.2;
+        transition: opacity 0.5s ease;
+        filter: blur(4px);
+    }
 
-.login-card-wrapper:hover .glow {
-    opacity: 0.3;
-}
+    .login-card-wrapper:hover .glow {
+        opacity: 0.3;
+    }
 
 .admin-login .glow {
     background: linear-gradient(to right, #9333ea, #ec4899);
@@ -1407,13 +1249,13 @@ a {
     margin-bottom: 1.25rem;
 }
 
-.login-input-group i.icon {
-    position: absolute;
-    left: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 1.1rem;
-}
+    .login-input-group i.icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.1rem;
+    }
 
 .admin-login .login-input-group i.icon {
     color: #a855f7;
@@ -1462,28 +1304,28 @@ a {
     cursor: pointer;
 }
 
-.login-btn:hover {
-    transform: scale(1.03);
-    color: #fff;
-}
+    .login-btn:hover {
+        transform: scale(1.03);
+        color: #fff;
+    }
 
 .admin-login .login-btn {
     background: linear-gradient(to right, #9333ea, #ec4899);
     box-shadow: 0 8px 24px rgba(147, 51, 234, 0.35);
 }
 
-.admin-login .login-btn:hover {
-    box-shadow: 0 12px 32px rgba(147, 51, 234, 0.5);
-}
+    .admin-login .login-btn:hover {
+        box-shadow: 0 12px 32px rgba(147, 51, 234, 0.5);
+    }
 
 .student-login .login-btn {
     background: linear-gradient(to right, #0891b2, #2563eb);
     box-shadow: 0 8px 24px rgba(8, 145, 178, 0.35);
 }
 
-.student-login .login-btn:hover {
-    box-shadow: 0 12px 32px rgba(8, 145, 178, 0.5);
-}
+    .student-login .login-btn:hover {
+        box-shadow: 0 12px 32px rgba(8, 145, 178, 0.5);
+    }
 
 /* Demo credentials box */
 .demo-box {
@@ -1553,10 +1395,10 @@ a {
     align-items: center;
 }
 
-.role-btn.active {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-    transform: scale(1.05);
-}
+    .role-btn.active {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: scale(1.05);
+    }
 
 .admin-gradient {
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
@@ -1580,16 +1422,16 @@ a {
     overflow: hidden;
 }
 
-.shimmer-badge::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-    animation: shimmer 2s infinite;
-}
+    .shimmer-badge::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+        animation: shimmer 2s infinite;
+    }
 
 @keyframes shimmer {
     100% {
@@ -1610,32 +1452,7 @@ a {
     -webkit-text-fill-color: transparent;
 }
 
-@keyframes pulse {
-
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.6;
-        transform: scale(1.1);
-    }
-}
-
-/* Landing animations */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(24px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+/* Redundant @keyframes removed */
 
 @keyframes float {
 
@@ -1749,19 +1566,8 @@ a {
     animation-delay: 1s;
 }
 
-@keyframes pulse {
 
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1)
-    }
-
-    50% {
-        opacity: .6;
-        transform: scale(1.1)
-    }
-}
+/* Redundant @keyframes pulse removed */
 
 /* Welcome header */
 .dash-header {
@@ -1984,6 +1790,7 @@ a {
     background-clip: text;
 }
 
+
 .standard-badge {
     display: inline-block;
     padding: 0.35rem 0.75rem;
@@ -1993,4 +1800,378 @@ a {
     background: linear-gradient(to right, rgba(147, 51, 234, 0.15), rgba(236, 72, 153, 0.15));
     color: #9333ea;
     border: 1px solid rgba(147, 51, 234, 0.25);
+}
+
+/* ---------- Student Dashboard Redesign ---------- */
+.ef-welcome-banner.student-redesign {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #2563eb 100%);
+    padding: 2.5rem;
+    border-radius: 1.5rem;
+    position: relative;
+    color: white;
+}
+
+.student-welcome-info h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+    color: white !important;
+}
+
+.student-welcome-info p {
+    font-size: 1rem;
+    opacity: 0.9;
+    color: white !important;
+}
+
+.student-quick-actions .btn {
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.25rem;
+    font-weight: 600;
+}
+
+.ef-stat-card-redesign {
+    background: #fff;
+    border: 1px solid #eef2ff;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon-redesign {
+    width: 44px;
+    height: 44px;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.ef-card-redesign {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+    height: 100%;
+}
+
+.card-header-redesign {
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f8fafc;
+}
+
+.card-header-redesign h5 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.overall-grade-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.grade-circle-wrap {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 1rem;
+}
+
+.subject-progress-item {
+    margin-bottom: 0.75rem;
+}
+
+.subject-progress-item .d-flex {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.horizontal-item-card {
+    background: #fff;
+    border: 1px solid #f1f5f9;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: transform 0.2s ease;
+}
+
+.horizontal-item-card:hover {
+    transform: translateX(4px);
+    border-color: #3b82f6;
+}
+
+.item-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.75rem;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+}
+
+.status-badge-redesign {
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.status-overdue {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+
+.status-graded {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.card-header-pending {
+    background: rgba(245, 158, 11, 0.05) !important;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.1) !important;
+}
+
+.card-header-exams {
+    background: rgba(6, 182, 212, 0.05) !important;
+    border-bottom: 1px solid rgba(6, 182, 212, 0.1) !important;
+}
+
+.card-header-grade {
+    background: rgba(16, 185, 129, 0.05) !important;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.1) !important;
+}
+
+.badge-overdue {
+    background: #dc2626 !important;
+    color: #fff !important;
+    font-weight: 700;
+    padding: 0.4rem 1rem !important;
+    border-radius: 2rem !important;
+}
+
+.badge-result-pct {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    font-weight: 600;
+}
+
+.smaller {
+    font-size: 0.75rem;
+}
+
+.ls-1 {
+    letter-spacing: 0.5px;
+}
+
+
+/* Cleaned up duplicate sections from the end */
+
+/* ---------- Chart Utilities (Restored) ---------- */
+.chart-container {
+    height: 260px;
+    min-height: 260px;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.pie-chart-canvas {
+    max-width: 240px;
+    margin: 0 auto;
+}
+
+.card-icon-purple {
+    background: linear-gradient(135deg, #8b5cf6, #ec4899) !important;
+}
+
+.card-icon-blue {
+    background: linear-gradient(135deg, #06b6d4, #2563eb) !important;
+}
+
+.card-icon-green {
+    background: linear-gradient(135deg, #22c55e, #10b981) !important;
+}
+
+/* ---------- Landing Page & Student Profile Restoration ---------- */
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.glass-card {
+    background: var(--card-bg-light);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+}
+
+[data-bs-theme="dark"] .glass-card {
+    background: var(--card-bg-dark);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shimmer-badge {
+    background: linear-gradient(90deg, rgba(79, 70, 229, 0.2) 0%, rgba(124, 58, 237, 0.4) 25%, rgba(255, 255, 255, 0.6) 50%, rgba(124, 58, 237, 0.4) 75%, rgba(79, 70, 229, 0.2) 100%);
+    background-size: 200% 100%;
+    animation: shimmerFlow 2s infinite linear;
+    color: #4f46e5;
+    border: 1px solid rgba(79, 70, 229, 0.5);
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    box-shadow: 0 0 20px rgba(79, 70, 229, 0.15);
+}
+
+@keyframes shimmerFlow {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.feature-card {
+    padding: 40px;
+    border-radius: 35px;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    background: rgba(79, 70, 229, 0.08);
+    color: #4f46e5;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-gradient);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    margin: 0 auto 20px;
+}
+
+.rounded-30 {
+    border-radius: 30px !important;
+}
+
+.hero-section {
+    padding-top: 200px;
+    padding-bottom: 120px;
+}
+
+/* Student Profile Specifics */
+.avatar-large-container {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    margin: 0 auto 1.5rem;
+}
+
+.student-avatar-glow {
+    background: var(--student-gradient);
+    border: 4px solid rgba(34, 211, 238, 0.3);
+    box-shadow: 0 0 20px rgba(8, 145, 178, 0.2);
+}
+
+.avatar-edit-btn {
+    bottom: 0;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+}
+
+.fs-2-5rem {
+    font-size: 2.5rem !important;
+}
+
+.student-primary-icon {
+    color: #0891b2;
+}
+
+/* Grade Rings */
+.grade-ring-container {
+    width: 140px;
+    height: 140px;
+    position: relative;
+}
+
+.grade-ring-svg {
+    transform: rotate(-90deg);
+    width: 140px;
+    height: 140px;
+}
+
+.grade-ring-progress {
+    transition: stroke-dashoffset 1s ease;
+}
+
+/* Utility Colors */
+.bg-purple-light {
+    background: rgba(147, 51, 234, 0.1) !important;
+}
+
+.bg-pink-light {
+    background: rgba(236, 72, 153, 0.1) !important;
+}
+
+.bg-blue-light {
+    background: rgba(37, 99, 235, 0.1) !important;
+}
+
+.bg-emerald-light {
+    background: rgba(16, 185, 129, 0.1) !important;
+}
+
+.bg-red-light {
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+.search-container {
+    max-width: 320px;
+}
+
+.modal-info-panel {
+    background: rgba(8, 145, 178, 0.05);
 }

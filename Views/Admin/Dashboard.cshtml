@@ -1,77 +1,66 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Dashboard - EduFlow Admin";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<!-- Welcome Header (matches React) -->
-<div class="dash-header animate-in">
-    <div class="dash-header-icon"><i class="bi bi-stars"></i></div>
-    <div>
-        <h1>Welcome back, <span>Admin</span>!</h1>
-        <p>Here's what's happening at your tuition center today</p>
+<!-- Welcome Banner (Admin Redesign) -->
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #6d28d9 0%, #a855f7 50%, #db2777 100%); padding: 2.5rem; border-radius: 1.5rem; color: white;">
+    <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+        <div>
+            <p class="mb-1 small opacity-75"><i class="bi bi-stars me-1"></i> Admin Dashboard</p>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 2.2rem;">Welcome back, Admin! 👋</h1>
+            <p class="text-white opacity-90">Here's what's happening at your tuition center today</p>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-light rounded-pill px-4 fw-bold shadow-sm">
+                <i class="bi bi-plus-lg me-1"></i> New Student
+            </button>
+            <button class="btn btn-outline-light rounded-pill px-4 fw-bold">
+                <i class="bi bi-gear me-1"></i> Settings
+            </button>
+        </div>
     </div>
 </div>
 
-<!-- Stats Grid — 4 cards matching StatCard.tsx variants -->
-<div class="row g-4 mb-4 mt-2">
-    <!-- Total Students — primary (violet → purple) -->
+<!-- Stats Grid -->
+<div class="row g-3 mb-4">
+    <!-- Total Students -->
     <div class="col-6 col-lg-3 animate-in delay-1">
-        <div class="stat-card-wrap">
-            <div class="glow glow-purple"></div>
-            <div class="stat-card-inner">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <p class="stat-label">Total Students</p>
-                        <p class="stat-value">156</p>
-                    </div>
-                    <div class="stat-icon-box glow-purple"><i class="bi bi-people-fill"></i></div>
-                </div>
+        <div class="ef-stat-card-redesign" style="border-left: 4px solid #9333ea;">
+            <div class="stat-icon-redesign" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;"><i class="bi bi-people-fill"></i></div>
+            <div>
+                <div class="fw-bold fs-4">124</div>
+                <div class="small text-muted fw-medium">Total Students</div>
             </div>
         </div>
     </div>
-    <!-- Active Batches — accent (cyan → blue) -->
+    <!-- Active Batches -->
     <div class="col-6 col-lg-3 animate-in delay-2">
-        <div class="stat-card-wrap">
-            <div class="glow glow-cyan"></div>
-            <div class="stat-card-inner">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <p class="stat-label">Active Batches</p>
-                        <p class="stat-value">12</p>
-                    </div>
-                    <div class="stat-icon-box glow-cyan"><i class="bi bi-calendar-event"></i></div>
-                </div>
+        <div class="ef-stat-card-redesign" style="border-left: 4px solid #0891b2;">
+            <div class="stat-icon-redesign" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;"><i class="bi bi-calendar-event"></i></div>
+            <div>
+                <div class="fw-bold fs-4">12</div>
+                <div class="small text-muted fw-medium">Active Batches</div>
             </div>
         </div>
     </div>
-    <!-- Study Materials — success (green → emerald) -->
+    <!-- Study Materials -->
     <div class="col-6 col-lg-3 animate-in delay-3">
-        <div class="stat-card-wrap">
-            <div class="glow glow-green"></div>
-            <div class="stat-card-inner">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <p class="stat-label">Study Materials</p>
-                        <p class="stat-value">42</p>
-                    </div>
-                    <div class="stat-icon-box glow-green"><i class="bi bi-book-fill"></i></div>
-                </div>
+        <div class="ef-stat-card-redesign" style="border-left: 4px solid #10b981;">
+            <div class="stat-icon-redesign" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-book-fill"></i></div>
+            <div>
+                <div class="fw-bold fs-4">48</div>
+                <div class="small text-muted fw-medium">Study Materials</div>
             </div>
         </div>
     </div>
-    <!-- Monthly Revenue — info (pink → rose) -->
+    <!-- Total Revenue -->
     <div class="col-6 col-lg-3 animate-in delay-4">
-        <div class="stat-card-wrap">
-            <div class="glow glow-pink"></div>
-            <div class="stat-card-inner">
-                <div class="d-flex align-items-start justify-content-between">
-                    <div>
-                        <p class="stat-label">Monthly Revenue</p>
-                        <p class="stat-value">$12.5k</p>
-                    </div>
-                    <div class="stat-icon-box glow-pink"><i class="bi bi-currency-dollar"></i></div>
-                </div>
+        <div class="ef-stat-card-redesign" style="border-left: 4px solid #f43f5e;">
+            <div class="stat-icon-redesign" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;"><i class="bi bi-currency-dollar"></i></div>
+            <div>
+                <div class="fw-bold fs-4">$12.4k</div>
+                <div class="small text-muted fw-medium">Total Revenue</div>
             </div>
         </div>
     </div>
@@ -81,41 +70,37 @@
 <div class="row g-4 mb-4">
     <!-- Bar Chart — Students per Standard -->
     <div class="col-lg-6 animate-in delay-2">
-        <div class="glass-card h-100">
-            <div class="d-flex align-items-center gap-3 mb-4">
-                <div class="card-icon card-icon-purple">
-                    <i class="bi bi-graph-up"></i>
-                </div>
-                <h5>Students per Standard</h5>
+        <div class="ef-card-redesign h-100">
+            <div class="card-header-redesign" style="background: rgba(139, 92, 246, 0.05); border-bottom: 1px solid rgba(139, 92, 246, 0.1);">
+                <h5 style="color: #8b5cf6;"><i class="bi bi-graph-up me-1"></i> Students per Standard</h5>
             </div>
-            <div class="chart-container"><canvas id="barChart"></canvas></div>
+            <div class="card-body p-4">
+                <div class="chart-container"><canvas id="barChart"></canvas></div>
+            </div>
         </div>
     </div>
     <!-- Pie Chart — Distribution by Standard -->
     <div class="col-lg-6 animate-in delay-3">
-        <div class="glass-card h-100">
-            <div class="d-flex align-items-center gap-3 mb-4">
-                <div class="card-icon card-icon-blue">
-                    <i class="bi bi-mortarboard-fill"></i>
-                </div>
-                <h5>Distribution by Standard</h5>
+        <div class="ef-card-redesign h-100">
+            <div class="card-header-redesign" style="background: rgba(6, 182, 212, 0.05); border-bottom: 1px solid rgba(6, 182, 212, 0.1);">
+                <h5 style="color: #06b6d4;"><i class="bi bi-mortarboard-fill me-1"></i> Distribution by Standard</h5>
             </div>
-            <div class="d-flex align-items-center justify-content-center chart-container">
-                <canvas id="pieChart" class="pie-chart-canvas"></canvas>
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-center chart-container">
+                    <canvas id="pieChart" class="pie-chart-canvas"></canvas>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Recent Student Registrations (matches React) -->
-<div class="glass-card animate-in delay-4">
-    <div class="d-flex align-items-center gap-3 mb-4">
-        <div class="card-icon card-icon-green">
-            <i class="bi bi-people-fill"></i>
-        </div>
-        <h5>Recent Student Registrations</h5>
+<!-- Recent Student Registrations -->
+<div class="ef-card-redesign animate-in delay-4 mb-4">
+    <div class="card-header-redesign" style="background: rgba(147, 51, 234, 0.05); border-bottom: 1px solid rgba(147, 51, 234, 0.1);">
+        <h5 style="color: #9333ea;"><i class="bi bi-people-fill me-1"></i> Recent Student Registrations</h5>
+        <a href="#" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">View All</a>
     </div>
-    <div class="table-responsive">
+    <div class="card-body p-0">
         <table class="students-table">
             <thead>
                 <tr>
@@ -133,9 +118,9 @@
                             <span class="fw-medium">Arjun Patel</span>
                         </div>
                     </td>
-                    <td class="text-muted d-none d-sm-table-cell">arjun@example.com</td>
-                    <td><span class="standard-badge">11th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 15, 2026</td>
+                    <td class="text-muted d-none d-sm-table-cell">arjun.patel@email.com</td>
+                    <td><span class="standard-badge">12th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 12, 2026</td>
                 </tr>
                 <tr class="animate-in delay-2">
                     <td>
@@ -144,44 +129,107 @@
                             <span class="fw-medium">Priya Sharma</span>
                         </div>
                     </td>
-                    <td class="text-muted d-none d-sm-table-cell">priya@example.com</td>
-                    <td><span class="standard-badge">10th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 12, 2026</td>
+                    <td class="text-muted d-none d-sm-table-cell">priya.s@email.com</td>
+                    <td><span class="standard-badge">11th Standard</span></td>
+                    <td class="text-muted d-none d-md-table-cell">Feb 11, 2026</td>
                 </tr>
                 <tr class="animate-in delay-3">
                     <td>
                         <div class="d-flex align-items-center gap-3">
                             <div class="student-avatar"><span>R</span></div>
-                            <span class="fw-medium">Rahul Verma</span>
+                            <span class="fw-medium">Rahul Mehta</span>
                         </div>
                     </td>
-                    <td class="text-muted d-none d-sm-table-cell">rahul@example.com</td>
+                    <td class="text-muted d-none d-sm-table-cell">rahul.m@email.com</td>
                     <td><span class="standard-badge">12th Standard</span></td>
                     <td class="text-muted d-none d-md-table-cell">Feb 10, 2026</td>
-                </tr>
-                <tr class="animate-in delay-4">
-                    <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="student-avatar"><span>S</span></div>
-                            <span class="fw-medium">Sneha Gupta</span>
-                        </div>
-                    </td>
-                    <td class="text-muted d-none d-sm-table-cell">sneha@example.com</td>
-                    <td><span class="standard-badge">11th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 08, 2026</td>
-                </tr>
-                <tr class="animate-in delay-4">
-                    <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="student-avatar"><span>V</span></div>
-                            <span class="fw-medium">Vivek Joshi</span>
-                        </div>
-                    </td>
-                    <td class="text-muted d-none d-sm-table-cell">vivek@example.com</td>
-                    <td><span class="standard-badge">9th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 05, 2026</td>
                 </tr>
             </tbody>
         </table>
     </div>
 </div>
+
+@section Scripts {
+    <script>
+        (function() {
+            function initCharts() {
+                // Bar Chart
+                const barChartElem = document.getElementById('barChart');
+                if (barChartElem) {
+                    const barCtx = barChartElem.getContext('2d');
+                    const barGradient = barCtx.createLinearGradient(0, 0, 0, 260);
+                    barGradient.addColorStop(0, 'hsla(266,65%,58%,0.8)');
+                    barGradient.addColorStop(1, 'hsla(340,75%,60%,0.8)');
+
+                    new Chart(barCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['10th', '11th', '12th', 'Other'],
+                            datasets: [{
+                                label: 'Students',
+                                data: [45, 38, 52, 10],
+                                backgroundColor: barGradient,
+                                borderRadius: 8,
+                                borderSkipped: false,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                x: { grid: { display: false }, ticks: { color: '#9ca3af' } },
+                                y: { grid: { color: 'rgba(0,0,0,0.06)', drawBorder: false }, ticks: { color: '#9ca3af' } }
+                            }
+                        }
+                    });
+                }
+
+                // Pie Chart
+                const pieChartElem = document.getElementById('pieChart');
+                if (pieChartElem) {
+                    new Chart(pieChartElem, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['10th', '11th', '12th', 'Other'],
+                            datasets: [{
+                                data: [30, 25, 35, 10],
+                                backgroundColor: [
+                                    'hsl(266, 65%, 58%)',
+                                    'hsl(200, 80%, 55%)',
+                                    'hsl(340, 75%, 60%)',
+                                    'hsl(160, 60%, 50%)'
+                                ],
+                                borderWidth: 0,
+                                borderRadius: 4,
+                            }]
+                        },
+                        options: {
+                            cutout: '55%',
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: {
+                                        padding: 16,
+                                        usePointStyle: true,
+                                        pointStyle: 'circle',
+                                        font: { size: 12 },
+                                        color: '#64748b'
+                                    }
+                                }
+                            },
+                            maintainAspectRatio: true,
+                        }
+                    });
+                }
+            }
+
+            if (document.readyState === 'complete' || document.readyState === 'interactive') {
+                initCharts();
+            } else {
+                document.addEventListener('DOMContentLoaded', initCharts);
+            }
+        })();
+    </script>
+}
+

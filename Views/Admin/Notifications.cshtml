@@ -3,160 +3,149 @@
     ViewData["Title"] = "Notifications";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
-<div class="ef-page-header animate-in">
-    <div>
-        <h1>Notification Management</h1>
-        <p class="subtitle">Send announcements to students</p>
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Notification Management</h1>
+            <p class="text-white opacity-90 mb-0">Broadcast announcements and important alerts to students</p>
+        </div>
+        <button class="btn btn-light rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addNotifModal">
+            <i class="bi bi-plus-lg me-1"></i> Create Notification
+        </button>
     </div>
-    <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addNotifModal">
-        <i class="bi bi-plus-lg me-1"></i> Create Notification
-    </button>
 </div>
 
 <!-- Filter -->
-<div class="ef-filter-bar mb-4 animate-in delay-1">
-    <div class="position-relative flex-grow-1 search-container">
-        <i class="bi bi-search position-absolute search-icon"></i>
-        <input type="text" class="form-control ps-5" placeholder="Search notifications...">
+<!-- Filter Bar -->
+<div class="ef-card-redesign mb-4 animate-in delay-1">
+    <div class="card-body p-3 d-flex flex-column flex-md-row gap-3 align-items-md-center">
+        <div class="position-relative flex-grow-1">
+            <i class="bi bi-search position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #64748b;"></i>
+            <input type="text" class="form-control ps-5 rounded-pill border-light" style="background: #f8fafc;" placeholder="Search notifications by title...">
+        </div>
+        <div class="d-flex gap-2">
+            <select class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;">
+                <option selected>All Types</option>
+                <option>Announcement</option>
+                <option>Exam</option>
+                <option>Assignment</option>
+            </select>
+            <select class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;">
+                <option selected>All Priority</option>
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+            </select>
+        </div>
     </div>
-    <select class="form-select w-180px">
-        <option selected>All Types</option>
-        <option>Announcement</option>
-        <option>Exam</option>
-        <option>Assignment</option>
-    </select>
-    <select class="form-select w-180px">
-        <option selected>All Priority</option>
-        <option>High</option>
-        <option>Medium</option>
-        <option>Low</option>
-    </select>
 </div>
 
 <!-- Notification List -->
-<div class="ef-card animate-in delay-2">
-    <div class="card-body-custom p-0">
-        <!-- Notification 1 â€“ High Priority -->
-        <div class="ef-notification-item priority-high d-flex align-items-start gap-3">
-            <div class="rounded-3 p-2 icon-red flex-shrink-0">
-                <i class="bi bi-exclamation-triangle-fill"></i>
+<div class="animate-in delay-2">
+    <!-- Notification 1 – High Priority -->
+    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #ef4444 !important;">
+        <div class="card-body p-4 d-flex align-items-start gap-4">
+            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                <i class="bi bi-exclamation-triangle-fill fs-4"></i>
             </div>
             <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-semibold mb-0">Mid-term Examination Schedule</h6>
-                    <span class="badge badge-soft-red rounded-pill small">High</span>
-                    <span class="badge badge-soft-amber rounded-pill small">Exam</span>
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                    <h6 class="fw-bold text-dark mb-0">Mid-term Examination Schedule</h6>
+                    <span class="status-badge-redesign" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">High Priority</span>
+                    <span class="status-badge-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Exam</span>
                 </div>
-                <p class="text-muted small mb-1">
-                    Mid-term examinations will begin from March 1st. Students must
-                    carry their hall tickets. Check the detailed schedule on the notice board.
+                <p class="text-muted small mb-3 lh-base">
+                    Mid-term examinations will begin from March 1st. Students must carry their hall tickets. Check the detailed schedule on the notice board.
                 </p>
-                <div class="d-flex gap-3 small text-muted">
+                <div class="d-flex align-items-center gap-4 small text-muted">
                     <span><i class="bi bi-calendar3 me-1"></i>Feb 15, 2026</span>
                     <span><i class="bi bi-mortarboard me-1"></i>All Standards</span>
                 </div>
             </div>
             <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary"
-                        onclick="openEditNotif('Mid-term Examination Schedule','Mid-term examinations will begin from March 1st. Students must carry their hall tickets. Check the detailed schedule on the notice board.','Exam','High','all')">
-                    <i class="bi bi-pencil"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                        data-bs-target="#deleteNotifModal">
-                    <i class="bi bi-trash"></i>
-                </button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('Mid-term Examination Schedule','Mid-term examinations will begin from March 1st. Students must carry their hall tickets. Check the detailed schedule on the notice board.','Exam','High','all')"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
             </div>
         </div>
+    </div>
 
-        <!-- Notification 2 â€“ Medium Priority -->
-        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3">
-            <div class="rounded-3 p-2 icon-amber flex-shrink-0"><i class="bi bi-megaphone-fill"></i></div>
+    <!-- Notification 2 – Medium Priority -->
+    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #f59e0b !important;">
+        <div class="card-body p-4 d-flex align-items-start gap-4">
+            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                <i class="bi bi-megaphone-fill fs-4"></i>
+            </div>
             <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-semibold mb-0">New Study Materials Available</h6>
-                    <span class="badge badge-soft-amber rounded-pill small">Medium</span>
-                    <span class="badge badge-soft-blue rounded-pill small">Announcement</span>
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                    <h6 class="fw-bold text-dark mb-0">New Study Materials Available</h6>
+                    <span class="status-badge-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Medium Priority</span>
+                    <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">Announcement</span>
                 </div>
-                <p class="text-muted small mb-1">
-                    New study materials for Physics and Chemistry have been
-                    uploaded. Students can download them from the Materials section.
+                <p class="text-muted small mb-3 lh-base">
+                    New study materials for Physics and Chemistry have been uploaded. Students can download them from the Materials section.
                 </p>
-                <div class="d-flex gap-3 small text-muted">
+                <div class="d-flex align-items-center gap-4 small text-muted">
                     <span><i class="bi bi-calendar3 me-1"></i>Feb 12, 2026</span>
                     <span><i class="bi bi-mortarboard me-1"></i>11th, 12th</span>
                 </div>
             </div>
             <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary"
-                        onclick="openEditNotif('New Study Materials Available','New study materials for Physics and Chemistry have been uploaded. Students can download them from the Materials section.','Announcement','Medium','11th,12th')">
-                    <i class="bi bi-pencil"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                        data-bs-target="#deleteNotifModal">
-                    <i class="bi bi-trash"></i>
-                </button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('New Study Materials Available','New study materials for Physics and Chemistry have been uploaded.','Announcement','Medium','11th,12th')"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
             </div>
         </div>
+    </div>
 
-        <!-- Notification 3 â€“ Low Priority -->
-        <div class="ef-notification-item priority-low d-flex align-items-start gap-3">
-            <div class="rounded-3 p-2 icon-blue flex-shrink-0"><i class="bi bi-info-circle-fill"></i></div>
+    <!-- Notification 3 – Low Priority -->
+    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #3b82f6 !important;">
+        <div class="card-body p-4 d-flex align-items-start gap-4">
+            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                <i class="bi bi-info-circle-fill fs-4"></i>
+            </div>
             <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-semibold mb-0">Holiday Notice â€“ Republic Day</h6>
-                    <span class="badge badge-soft-blue rounded-pill small">Low</span>
-                    <span class="badge badge-soft-purple rounded-pill small">Announcement</span>
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                    <h6 class="fw-bold text-dark mb-0">Holiday Notice – Republic Day</h6>
+                    <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">Low Priority</span>
+                    <span class="status-badge-redesign" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;">Announcement</span>
                 </div>
-                <p class="text-muted small mb-1">
-                    School will remain closed on January 26th for Republic Day.
-                    Regular classes will resume on January 27th.
+                <p class="text-muted small mb-3 lh-base">
+                    School will remain closed on January 26th for Republic Day. Regular classes will resume on January 27th.
                 </p>
-                <div class="d-flex gap-3 small text-muted">
+                <div class="d-flex align-items-center gap-4 small text-muted">
                     <span><i class="bi bi-calendar3 me-1"></i>Jan 24, 2026</span>
                     <span><i class="bi bi-mortarboard me-1"></i>All Standards</span>
                 </div>
             </div>
             <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary"
-                        onclick="openEditNotif('Holiday Notice â€“ Republic Day','School will remain closed on January 26th for Republic Day. Regular classes will resume on January 27th.','Announcement','Low','all')">
-                    <i class="bi bi-pencil"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                        data-bs-target="#deleteNotifModal">
-                    <i class="bi bi-trash"></i>
-                </button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('Holiday Notice – Republic Day','School will remain closed on January 26th for Republic Day.','Announcement','Low','all')"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
             </div>
         </div>
+    </div>
 
-        <!-- Notification 4 -->
-        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3">
-            <div class="rounded-3 p-2 icon-purple flex-shrink-0">
-                <i class="bi bi-file-earmark-text-fill"></i>
+    <!-- Notification 4 – Medium Priority -->
+    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #06b6d4 !important;">
+        <div class="card-body p-4 d-flex align-items-start gap-4">
+            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                <i class="bi bi-file-earmark-text-fill fs-4"></i>
             </div>
             <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-semibold mb-0">Assignment Deadline Extended</h6>
-                    <span class="badge badge-soft-amber rounded-pill small">Medium</span>
-                    <span class="badge badge-soft-cyan rounded-pill small">Assignment</span>
+                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                    <h6 class="fw-bold text-dark mb-0">Assignment Deadline Extended</h6>
+                    <span class="status-badge-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Medium Priority</span>
+                    <span class="status-badge-redesign" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;">Assignment</span>
                 </div>
-                <p class="text-muted small mb-1">
-                    The deadline for the Mathematics assignment has been extended
-                    to February 25th.
+                <p class="text-muted small mb-3 lh-base">
+                    The deadline for the Mathematics assignment has been extended to February 25th.
                 </p>
-                <div class="d-flex gap-3 small text-muted">
+                <div class="d-flex align-items-center gap-4 small text-muted">
                     <span><i class="bi bi-calendar3 me-1"></i>Feb 16, 2026</span>
                     <span><i class="bi bi-mortarboard me-1"></i>11th Standard</span>
                 </div>
             </div>
             <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary"
-                        onclick="openEditNotif('Assignment Deadline Extended','The deadline for the Mathematics assignment has been extended to February 25th.','Assignment','Medium','11th')">
-                    <i class="bi bi-pencil"></i>
-                </button>
-                <button class="btn btn-sm btn-outline-danger" data-bs-toggle="modal"
-                        data-bs-target="#deleteNotifModal">
-                    <i class="bi bi-trash"></i>
-                </button>
+                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('Assignment Deadline Extended','The deadline for the Mathematics assignment has been extended.','Assignment','Medium','11th')"><i class="bi bi-pencil"></i></button>
+                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
             </div>
         </div>
     </div>
@@ -215,10 +204,8 @@
                 </div>
             </div>
             <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-outline-secondary"
-                        data-bs-dismiss="modal">
-                    Cancel
-                </button><button class="btn btn-admin">Send Notification</button>
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #f59e0b, #ef4444); border: none;">Send Notification</button>
             </div>
         </div>
     </div>
@@ -283,10 +270,8 @@
                 </div>
             </div>
             <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-outline-secondary"
-                        data-bs-dismiss="modal">
-                    Cancel
-                </button><button class="btn btn-admin">Save Changes</button>
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #6d28d9, #a855f7); border: none;">Save Changes</button>
             </div>
         </div>
     </div>

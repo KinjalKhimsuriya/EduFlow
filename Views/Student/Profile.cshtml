@@ -1,8 +1,8 @@
-﻿
-@{
-    ViewData["Title"] = "My Profile - EduFlow Student";
+﻿@{
+    ViewData["Title"] = "My Profile - EduFlow";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
 }
+
 <div class="ef-page-header animate-in">
     <div>
         <h1>My Profile</h1>
@@ -13,115 +13,99 @@
 <div class="row g-4">
     <!-- Profile Card -->
     <div class="col-lg-4 animate-in delay-1">
-        <div class="ef-card text-center">
-            <div class="card-body-custom py-5">
+        <div class="ef-card-redesign text-center">
+            <div class="card-body p-5">
                 <!-- Avatar -->
-                <div class="mx-auto mb-3 position-relative" style="width:100px;height:100px">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center w-100 h-100"
-                         style="background:var(--student-gradient);border:4px solid rgba(34,211,238,0.3)">
-                        <i class="bi bi-person-fill text-white" style="font-size:2.5rem"></i>
+                <div class="avatar-large-container">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center w-100 h-100 student-avatar-glow">
+                        <i class="bi bi-person-fill text-white fs-2-5rem"></i>
                     </div>
-                    <button class="btn btn-light btn-sm position-absolute rounded-circle shadow-sm"
-                            style="bottom:0;right:0;width:32px;height:32px;padding:0">
+                    <button class="btn btn-light btn-sm position-absolute rounded-circle shadow-sm avatar-edit-btn">
                         <i class="bi bi-camera-fill small"></i>
                     </button>
                 </div>
-                <h5 class="fw-bold mb-0">Arjun Patel</h5>
-                <p class="text-muted small mb-3">arjun@example.com</p>
+                <h5 class="fw-bold mb-0">Student One</h5>
+                <p class="text-muted small mb-3">student1@example.com</p>
                 <div class="d-flex justify-content-center gap-3">
                     <div class="text-center">
-                        <div class="fw-bold">11th</div><small class="text-muted">Standard</small>
+                        <div class="fw-bold">10th</div><small class="text-muted">Standard</small>
                     </div>
                     <div class="vr"></div>
                     <div class="text-center">
-                        <div class="fw-bold">101</div><small class="text-muted">Roll No</small>
-                    </div>
-                    <div class="vr"></div>
-                    <div class="text-center">
-                        <div class="fw-bold">B+</div><small class="text-muted">Grade</small>
+                        <div class="fw-bold">ST1001</div><small class="text-muted">ID</small>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <!-- Profile Details Form -->
     <div class="col-lg-8 animate-in delay-2">
-        <div class="ef-card">
-            <div class="card-header-custom">
+        <div class="ef-card-redesign">
+            <div class="card-header-redesign card-header-exams">
                 <h5>
-                    <i class="bi bi-person-lines-fill me-1 student-primary-icon"></i> Personal
-                    Details
+                    <i class="bi bi-person-lines-fill me-1 student-primary-icon"></i> Personal Details
                 </h5>
-                <button class="btn btn-sm btn-student"><i class="bi bi-pencil me-1"></i> Edit</button>
+                <button class="btn btn-sm btn-student rounded-pill px-3 fw-bold"><i class="bi bi-pencil me-1"></i> Edit</button>
             </div>
-            <div class="card-body-custom">
+            <div class="card-body p-4">
                 <div class="row g-3">
                     <div class="col-md-6">
                         <label class="form-label small fw-medium text-muted">Full Name</label>
-                        <input type="text" class="form-control" value="Arjun Patel" disabled>
+                        <input type="text" class="form-control" value="Student One" disabled>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-medium text-muted">Email</label>
-                        <input type="email" class="form-control" value="arjun@example.com" disabled>
+                        <input type="email" class="form-control" value="student1@example.com" disabled>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-medium text-muted">Phone</label>
-                        <input type="tel" class="form-control" value="+91 98765 43210" disabled>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Roll Number</label>
-                        <input type="text" class="form-control" value="101" disabled>
+                        <input type="tel" class="form-control" value="+1 234 567 890" disabled>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small fw-medium text-muted">Standard</label>
-                        <input type="text" class="form-control" value="11th Standard" disabled>
+                        <input type="text" class="form-control" value="10th" disabled>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Date of Birth</label>
-                        <input type="text" class="form-control" value="15 Mar 2009" disabled>
+                        <label class="form-label small fw-medium text-muted">Gender</label>
+                        <input type="text" class="form-control" value="Male" disabled>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small fw-medium text-muted">Joined On</label>
+                        <input type="text" class="form-control" value="01 Jan 2026" disabled>
                     </div>
                     <div class="col-12">
                         <label class="form-label small fw-medium text-muted">Address</label>
-                        <textarea class="form-control" rows="2"
-                                  disabled>123, Green Park Colony, Mumbai, Maharashtra - 400001</textarea>
+                        <textarea class="form-control" rows="2" disabled>123 Education Lane, Learning City</textarea>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- Change Password -->
-        <div class="ef-card mt-4">
-            <div class="card-header-custom">
-                <h5><i class="bi bi-shield-lock-fill me-1 text-amber"></i> Change Password</h5>
+        <div class="ef-card-redesign mt-4">
+            <div class="card-header-redesign" style="background: rgba(245, 158, 11, 0.05); border-bottom: 1px solid rgba(245, 158, 11, 0.1);">
+                <h5><i class="bi bi-shield-lock-fill me-1" style="color: #f59e0b;"></i> Change Password</h5>
             </div>
-            <div class="card-body-custom">
+            <div class="card-body p-4">
                 <div class="row g-3">
                     <div class="col-md-4">
-                        <label class="form-label small fw-medium text-muted">
-                            Current
-                            Password
-                        </label><input type="password" class="form-control" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
+                        <label class="form-label small fw-medium text-muted">Current Password</label>
+                        <input type="password" class="form-control" placeholder="••••••••">
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-medium text-muted">
-                            New
-                            Password
-                        </label><input type="password" class="form-control" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
+                        <label class="form-label small fw-medium text-muted">New Password</label>
+                        <input type="password" class="form-control" placeholder="••••••••">
                     </div>
                     <div class="col-md-4">
-                        <label class="form-label small fw-medium text-muted">
-                            Confirm
-                            Password
-                        </label><input type="password" class="form-control" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢">
+                        <label class="form-label small fw-medium text-muted">Confirm Password</label>
+                        <input type="password" class="form-control" placeholder="••••••••">
                     </div>
                 </div>
                 <button class="btn btn-student mt-3">
-                    <i class="bi bi-check-lg me-1"></i> Update
-                    Password
+                    <i class="bi bi-check-lg me-1"></i> Update Password
                 </button>
             </div>
         </div>
     </div>
 </div>
-
-

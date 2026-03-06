@@ -12,139 +12,143 @@
 </div>
 
 <!-- Filter -->
-<div class="ef-filter-bar mb-4 animate-in delay-1">
-    <div class="position-relative flex-grow-1 search-container">
-        <i class="bi bi-search position-absolute search-icon"></i>
-        <input type="text" class="form-control ps-5" placeholder="Search assignments...">
+<div class="ef-card-redesign mb-4 animate-in delay-1">
+    <div class="card-body p-3 d-flex flex-wrap gap-3 align-items-center">
+        <div class="position-relative flex-grow-1 search-container">
+            <i class="bi bi-search position-absolute search-icon" style="top: 50%; transform: translateY(-50%); left: 1rem; color: #64748b;"></i>
+            <input type="text" class="form-control ps-5 rounded-pill border-light shadow-sm" style="background: #f8fafc;" placeholder="Search assignments...">
+        </div>
+        <select class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;">
+            <option selected>All Subjects</option>
+            <option>Mathematics</option>
+            <option>Physics</option>
+            <option>Chemistry</option>
+            <option>English</option>
+        </select>
+        <select class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;">
+            <option selected>All Status</option>
+            <option>Pending</option>
+            <option>Submitted</option>
+            <option>Graded</option>
+            <option>Overdue</option>
+        </select>
     </div>
-    <select class="form-select w-200px">
-        <option selected>All Subjects</option>
-        <option>Mathematics</option>
-        <option>Physics</option>
-        <option>Chemistry</option>
-        <option>English</option>
-    </select>
-    <select class="form-select status-select">
-        <option selected>All Status</option>
-        <option>Pending</option>
-        <option>Submitted</option>
-        <option>Graded</option>
-        <option>Overdue</option>
-    </select>
 </div>
 
 <!-- Assignments List -->
 <div class="d-flex flex-column gap-3">
     <!-- Pending Assignment -->
-    <div class="ef-card animate-in delay-1">
-        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="ef-card-redesign animate-in delay-1">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-                <div class="rounded-3 p-2 icon-purple flex-shrink-0">
-                    <i class="bi bi-file-earmark-text-fill"></i>
+                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(147, 51, 234, 0.1); color: #9333ea; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
                 </div>
                 <div>
-                    <h6 class="fw-semibold mb-1">Trigonometry Worksheet</h6>
+                    <h6 class="fw-bold mb-1">Trigonometry Worksheet</h6>
                     <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span>Mathematics</span><span>â€¢</span><span>Due: Feb 22</span><span>â€¢</span><span>
-                            50
-                            marks
-                        </span>
+                        <span class="badge rounded-pill bg-light text-muted border">Mathematics</span>
+                        <span>•</span>
+                        <span>Due: Feb 22, 2026</span>
+                        <span>•</span>
+                        <span>50 marks</span>
                     </div>
                 </div>
             </div>
             <div class="d-flex align-items-center gap-3">
-                <span class="badge badge-soft-amber rounded-pill"><i class="bi bi-clock me-1"></i>Pending</span>
-                <button class="btn btn-sm btn-student" data-bs-toggle="modal"
-                        data-bs-target="#submitModal">
+                <span class="status-badge-redesign px-3 py-1" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="bi bi-clock me-1"></i>Pending</span>
+                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#submitModal">
                     Submit <i class="bi bi-arrow-right ms-1"></i>
                 </button>
             </div>
         </div>
     </div>
     <!-- Submitted -->
-    <div class="ef-card animate-in delay-2">
-        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="ef-card-redesign animate-in delay-2">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-                <div class="rounded-3 p-2 icon-cyan flex-shrink-0">
-                    <i class="bi bi-file-earmark-text-fill"></i>
+                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(8, 145, 178, 0.1); color: #0891b2; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
                 </div>
                 <div>
-                    <h6 class="fw-semibold mb-1">Newton's Laws Lab Report</h6>
+                    <h6 class="fw-bold mb-1">Newton's Laws Lab Report</h6>
                     <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span>Physics</span><span>â€¢</span><span>Due: Feb 18</span><span>â€¢</span><span>
-                            100
-                            marks
-                        </span>
+                        <span class="badge rounded-pill bg-light text-muted border">Physics</span>
+                        <span>•</span>
+                        <span>Due: Feb 18, 2026</span>
+                        <span>•</span>
+                        <span>100 marks</span>
                     </div>
                 </div>
             </div>
-            <span class="badge badge-soft-blue rounded-pill"><i class="bi bi-check2 me-1"></i>Submitted</span>
+            <span class="status-badge-redesign px-3 py-1" style="background: rgba(37, 99, 235, 0.1); color: #2563eb;"><i class="bi bi-check2 me-1"></i>Submitted</span>
         </div>
     </div>
     <!-- Graded -->
-    <div class="ef-card animate-in delay-3">
-        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="ef-card-redesign animate-in delay-3">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-                <div class="rounded-3 p-2 icon-blue flex-shrink-0">
-                    <i class="bi bi-file-earmark-text-fill"></i>
+                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(37, 99, 235, 0.1); color: #2563eb; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
                 </div>
                 <div>
-                    <h6 class="fw-semibold mb-1">Quadratic Equations Practice</h6>
+                    <h6 class="fw-bold mb-1">Quadratic Equations Practice</h6>
                     <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span>Mathematics</span><span>â€¢</span><span>Due: Feb 15</span><span>â€¢</span><span>
-                            50
-                            marks
-                        </span>
+                        <span class="badge rounded-pill bg-light text-muted border">Mathematics</span>
+                        <span>•</span>
+                        <span>Due: Feb 15, 2026</span>
+                        <span>•</span>
+                        <span>50 marks</span>
                     </div>
                 </div>
             </div>
-            <span class="badge badge-soft-green rounded-pill">
-                <i class="bi bi-check-circle me-1"></i>Graded:
-                42/50
+            <span class="status-badge-redesign status-graded px-3 py-1">
+                <i class="bi bi-check-circle me-1"></i>Graded: 42/50
             </span>
         </div>
     </div>
     <!-- Graded 2 -->
-    <div class="ef-card animate-in delay-4">
-        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="ef-card-redesign animate-in delay-4">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-                <div class="rounded-3 p-2 icon-emerald flex-shrink-0">
-                    <i class="bi bi-file-earmark-text-fill"></i>
+                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(16, 185, 129, 0.1); color: #10b981; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
                 </div>
                 <div>
-                    <h6 class="fw-semibold mb-1">Chemical Bonding Worksheet</h6>
+                    <h6 class="fw-bold mb-1">Chemical Bonding Worksheet</h6>
                     <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span>Chemistry</span><span>â€¢</span><span>Due: Feb 10</span><span>â€¢</span><span>
-                            30
-                            marks
-                        </span>
+                        <span class="badge rounded-pill bg-light text-muted border">Chemistry</span>
+                        <span>•</span>
+                        <span>Due: Feb 10, 2026</span>
+                        <span>•</span>
+                        <span>30 marks</span>
                     </div>
                 </div>
             </div>
-            <span class="badge badge-soft-green rounded-pill">
-                <i class="bi bi-check-circle me-1"></i>Graded:
-                22/30
+            <span class="status-badge-redesign status-graded px-3 py-1">
+                <i class="bi bi-check-circle me-1"></i>Graded: 22/30
             </span>
         </div>
     </div>
     <!-- Overdue -->
-    <div class="ef-card animate-in delay-4">
-        <div class="card-body-custom d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+    <div class="ef-card-redesign animate-in delay-4">
+        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
             <div class="d-flex align-items-center gap-3">
-                <div class="rounded-3 p-2 icon-red flex-shrink-0">
-                    <i class="bi bi-file-earmark-text-fill"></i>
+                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
                 </div>
                 <div>
-                    <h6 class="fw-semibold mb-1">Essay Writing â€“ My Inspiration</h6>
+                    <h6 class="fw-bold mb-1">Essay Writing – My Inspiration</h6>
                     <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span>English</span><span>â€¢</span><span>Due: Feb 5</span><span>â€¢</span><span>
-                            50
-                            marks
-                        </span>
+                        <span class="badge rounded-pill bg-light text-muted border">English</span>
+                        <span>•</span>
+                        <span>Due: Feb 5, 2026</span>
+                        <span>•</span>
+                        <span>50 marks</span>
                     </div>
                 </div>
             </div>
-            <span class="badge badge-soft-red rounded-pill">
+            <span class="status-badge-redesign status-overdue px-3 py-1">
                 <i class="bi bi-exclamation-circle me-1"></i>Overdue
             </span>
         </div>
@@ -158,30 +162,28 @@
                 <h5 class="modal-title fw-bold">Submit Assignment</h5><button type="button" class="btn-close"
                                                                               data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body">
-                <div class="p-3 rounded-3 mb-3 modal-info-panel">
-                    <h6 class="fw-semibold mb-1">Trigonometry Worksheet</h6>
+            <div class="modal-body p-4">
+                <div class="p-3 rounded-4 mb-4 border shadow-sm" style="background: #f8fafc;">
+                    <h6 class="fw-bold mb-2">Trigonometry Worksheet</h6>
                     <div class="d-flex gap-3 small text-muted">
-                        <span>Mathematics</span><span>
-                            Due: Feb
-                            22
-                        </span><span>50 marks</span>
+                        <span class="badge rounded-pill bg-white border text-muted px-2">Mathematics</span>
+                        <span>Due: Feb 22, 2026</span>
+                        <span>•</span>
+                        <span>50 marks</span>
                     </div>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Answer Text</label><textarea class="form-control" rows="4"
-                                                                                     placeholder="Type your answer or paste your solution..."></textarea>
+                <div class="mb-4">
+                    <label class="form-label fw-bold small text-muted">ANSWER TEXT</label>
+                    <textarea class="form-control rounded-4 border-light shadow-sm" rows="4" style="background: #f8fafc;" placeholder="Type your answer or paste your solution..."></textarea>
                 </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Or Upload File (PDF)</label><input type="file"
-                                                                                           class="form-control" accept=".pdf">
+                <div class="mb-2">
+                    <label class="form-label fw-bold small text-muted">ATTACH FILE (PDF)</label>
+                    <input type="file" class="form-control rounded-4 border-light shadow-sm" style="background: #f8fafc;" accept=".pdf">
                 </div>
             </div>
-            <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-outline-secondary"
-                        data-bs-dismiss="modal">
-                    Cancel
-                </button><button class="btn btn-student">Submit</button>
+            <div class="modal-footer border-0 p-4 pt-0">
+                <button class="btn btn-light rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Cancel</button>
+                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">Submit Assignment</button>
             </div>
         </div>
     </div>

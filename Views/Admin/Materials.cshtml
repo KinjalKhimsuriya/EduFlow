@@ -1,317 +1,166 @@
-﻿
-@{
-    ViewData["Title"] = "Materials";
+﻿@{
+    ViewData["Title"] = "Materials - EduFlow Admin";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<div class="ef-page-header animate-in">
-    <div>
-        <h1>Material Management</h1>
-        <p class="subtitle">Upload and manage study materials</p>
+<!-- Page Header -->
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Material Management</h1>
+            <p class="text-white opacity-90 mb-0">Upload and manage study materials for all standards</p>
+        </div>
+        <button class="btn btn-light rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addMaterialModal">
+            <i class="bi bi-plus-lg me-1"></i> Add Material
+        </button>
     </div>
-    <button class="btn btn-admin" data-bs-toggle="modal" data-bs-target="#addMaterialModal">
-        <i class="bi bi-plus-lg me-1"></i> Add Material
-    </button>
 </div>
 
 <!-- Filter Bar -->
-<div class="ef-filter-bar mb-4 animate-in delay-1">
-    <div class="position-relative flex-grow-1 search-container">
-        <i class="bi bi-search position-absolute search-icon"></i>
-        <input type="text" class="form-control ps-5" placeholder="Search materials...">
+<!-- Filter Bar -->
+<div class="ef-card-redesign mb-4 animate-in delay-1">
+    <div class="card-body p-3 d-flex flex-column flex-md-row gap-3 align-items-md-center">
+        <div class="position-relative flex-grow-1">
+            <i class="bi bi-search position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #64748b;"></i>
+            <input type="text" class="form-control ps-5 rounded-pill border-light" style="background: #f8fafc;" placeholder="Search materials by title or subject...">
+        </div>
+        <div class="d-flex gap-2">
+            <select class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;">
+                <option selected>All Standards</option>
+                <option value="1">10th</option>
+                <option value="2">11th</option>
+                <option value="3">12th</option>
+            </select>
+            <select class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;">
+                <option selected>All Subjects</option>
+                <option>Mathematics</option>
+                <option>Physics</option>
+                <option>Chemistry</option>
+                <option>English</option>
+            </select>
+        </div>
     </div>
-    <select class="form-select w-200px">
-        <option selected>All Standards</option>
-        <option>10th Standard</option>
-        <option>11th Standard</option>
-        <option>12th Standard</option>
-    </select>
-    <select class="form-select w-200px">
-        <option selected>All Subjects</option>
-        <option>Mathematics</option>
-        <option>Physics</option>
-        <option>Chemistry</option>
-        <option>English</option>
-    </select>
 </div>
 
 <!-- Materials Grid -->
 <div class="row g-4">
-    <!-- Material Card 1 -->
     <div class="col-md-6 col-xl-4 animate-in delay-1">
-        <div class="ef-card h-100">
-            <div class="card-body-custom">
+        <div class="ef-card-redesign h-100 transform-hover">
+            <div class="card-body p-4">
                 <div class="d-flex align-items-start gap-3 mb-3">
-                    <div class="material-icon icon-purple"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: rgba(124, 58, 237, 0.1); color: #7c3aed;">
+                        <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
+                    </div>
                     <div class="flex-grow-1">
-                        <h6 class="fw-semibold mb-0">Algebra Chapter 1 Notes</h6>
-                        <small class="text-muted">Mathematics</small>
+                        <h6 class="fw-bold mb-1">C++ Programming Guide</h6>
+                        <span class="text-muted small fw-medium">Mathematics</span>
                     </div>
                     <div class="dropdown">
-                        <button class="btn btn-sm btn-light" data-bs-toggle="dropdown">
+                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
                             <i class="bi bi-three-dots-vertical"></i>
                         </button>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="#"
-                                   onclick="openEditMaterial('Algebra Chapter 1 Notes','Comprehensive notes covering linear equations, quadratic equations, and polynomials.','11th','Mathematics')">
-                                    <i class="bi bi-pencil me-2"></i>Edit
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
-                                   data-bs-target="#deleteMaterialModal">
-                                    <i class="bi bi-trash me-2"></i>Delete
-                                </a>
-                            </li>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3">
+                            <li><a class="dropdown-item small" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                            <li><a class="dropdown-item small text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
                         </ul>
                     </div>
                 </div>
-                <p class="text-muted small mb-3">
-                    Comprehensive notes covering linear equations, quadratic
-                    equations, and polynomials.
-                </p>
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="badge badge-soft-purple">11th Standard</span>
-                    <span class="badge badge-soft-blue"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>
+                <p class="text-muted small mb-4 lh-base" style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">Introduction to C++ and basic syntax for 12th standard students.</p>
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <span class="status-badge-redesign" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">12th Standard</span>
+                    <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>
                 </div>
-                <div class="d-flex align-items-center justify-content-between">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 10, 2026</small>
-                    <button class="btn btn-sm btn-outline-primary">
-                        <i class="bi bi-download me-1"></i>Download
-                    </button>
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 17, 2026</small>
+                    <a href="#" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold shadow-sm" style="background: linear-gradient(to right, #7c3aed, #db2777); border: none;">
+                        <i class="bi bi-eye me-1"></i>View
+                    </a>
                 </div>
             </div>
         </div>
     </div>
-    <!-- Material Card 2 -->
     <div class="col-md-6 col-xl-4 animate-in delay-2">
-        <div class="ef-card h-100">
-            <div class="card-body-custom">
+        <div class="ef-card-redesign h-100 transform-hover">
+            <div class="card-body p-4">
                 <div class="d-flex align-items-start gap-3 mb-3">
-                    <div class="material-icon icon-blue"><i class="bi bi-file-earmark-text-fill"></i></div>
+                    <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 48px; height: 48px; background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                        <i class="bi bi-file-earmark-pdf-fill fs-4"></i>
+                    </div>
                     <div class="flex-grow-1">
-                        <h6 class="fw-semibold mb-0">Newton's Laws of Motion</h6>
-                        <small class="text-muted">Physics</small>
+                        <h6 class="fw-bold mb-1">Chapter 1 C#</h6>
+                        <span class="text-muted small fw-medium">Science</span>
                     </div>
                     <div class="dropdown">
-                        <button class="btn btn-sm btn-light" data-bs-toggle="dropdown">
+                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
                             <i class="bi bi-three-dots-vertical"></i>
                         </button>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="#"
-                                   onclick="openEditMaterial('Newton&#39;s Laws of Motion','Detailed explanation of all three laws with practical examples and diagrams.','12th','Physics')">
-                                    <i class="bi bi-pencil me-2"></i>Edit
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
-                                   data-bs-target="#deleteMaterialModal">
-                                    <i class="bi bi-trash me-2"></i>Delete
-                                </a>
-                            </li>
+                        <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3">
+                            <li><a class="dropdown-item small" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                            <li><a class="dropdown-item small text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
                         </ul>
                     </div>
                 </div>
-                <p class="text-muted small mb-3">
-                    Detailed explanation of all three laws with practical examples
-                    and diagrams.
-                </p>
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="badge badge-soft-purple">12th Standard</span>
-                    <span class="badge badge-soft-blue"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>
+                <p class="text-muted small mb-4 lh-base" style="height: 40px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;">Advanced C# concepts and patterns for higher secondary students.</p>
+                <div class="d-flex align-items-center gap-2 mb-4">
+                    <span class="status-badge-redesign" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">11th Standard</span>
+                    <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>
                 </div>
-                <div class="d-flex align-items-center justify-content-between">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 8, 2026</small>
-                    <button class="btn btn-sm btn-outline-primary">
-                        <i class="bi bi-download me-1"></i>Download
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Material Card 3 -->
-    <div class="col-md-6 col-xl-4 animate-in delay-3">
-        <div class="ef-card h-100">
-            <div class="card-body-custom">
-                <div class="d-flex align-items-start gap-3 mb-3">
-                    <div class="material-icon icon-emerald"><i class="bi bi-file-earmark-text-fill"></i></div>
-                    <div class="flex-grow-1">
-                        <h6 class="fw-semibold mb-0">Organic Chemistry Basics</h6>
-                        <small class="text-muted">Chemistry</small>
-                    </div>
-                    <div class="dropdown">
-                        <button class="btn btn-sm btn-light" data-bs-toggle="dropdown">
-                            <i class="bi bi-three-dots-vertical"></i>
-                        </button>
-                        <ul class="dropdown-menu">
-                            <li>
-                                <a class="dropdown-item" href="#"
-                                   onclick="openEditMaterial('Organic Chemistry Basics','Introduction to organic chemistry including carbon bonding and nomenclature.','11th','Chemistry')">
-                                    <i class="bi bi-pencil me-2"></i>Edit
-                                </a>
-                            </li>
-                            <li>
-                                <a class="dropdown-item text-danger" href="#" data-bs-toggle="modal"
-                                   data-bs-target="#deleteMaterialModal">
-                                    <i class="bi bi-trash me-2"></i>Delete
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <p class="text-muted small mb-3">
-                    Introduction to organic chemistry including carbon bonding and
-                    nomenclature.
-                </p>
-                <div class="d-flex align-items-center gap-2 mb-3">
-                    <span class="badge badge-soft-purple">11th Standard</span>
-                    <span class="badge badge-soft-blue"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</span>
-                </div>
-                <div class="d-flex align-items-center justify-content-between">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 5, 2026</small>
-                    <button class="btn btn-sm btn-outline-primary">
-                        <i class="bi bi-download me-1"></i>Download
-                    </button>
+                <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Dec 24, 2025</small>
+                    <a href="#" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold shadow-sm" style="background: linear-gradient(to right, #7c3aed, #db2777); border: none;">
+                        <i class="bi bi-eye me-1"></i>View
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
 
 <!-- Add Material Modal -->
 <div class="modal fade" id="addMaterialModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 rounded-4 shadow-lg">
             <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold">Upload Material</h5><button type="button" class="btn-close"
-                                                                            data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Title</label><input type="text"
-                                                                            class="form-control" placeholder="Material title">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Description</label><textarea class="form-control" rows="2" placeholder="Brief description"></textarea>
-                </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Standard</label><select class="form-select">
-                            <option>Select Standard</option>
-                            <option>10th</option>
-                            <option>11th</option>
-                            <option>12th</option>
-                        </select>
-                    </div>
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Subject</label><select class="form-select">
-                            <option>Select Subject</option>
-                            <option>Mathematics</option>
-                            <option>Physics</option>
-                            <option>Chemistry</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Upload File (PDF)</label><input type="file"
-                                                                                        class="form-control" accept=".pdf">
-                </div>
-            </div>
-            <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-outline-secondary"
-                        data-bs-dismiss="modal">
-                    Cancel
-                </button><button class="btn btn-admin">Upload</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Edit Material Modal -->
-<div class="modal fade" id="editMaterialModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow-lg">
-            <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold">
-                    <i class="bi bi-pencil-square me-2 admin-primary-icon"></i>Edit Material
-                </h5>
+                <h5 class="modal-title fw-bold">Upload Material</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Title</label><input type="text"
-                                                                            class="form-control" id="editMatTitle">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Description</label><textarea class="form-control" rows="2" id="editMatDesc"></textarea>
-                </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Standard</label><select class="form-select" id="editMatStandard">
-                            <option>Select Standard</option>
-                            <option>10th</option>
-                            <option>11th</option>
-                            <option>12th</option>
-                        </select>
+                <form id="addMaterialForm">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title</label>
+                        <input type="text" class="form-control" placeholder="Material title" required>
                     </div>
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Subject</label><select class="form-select" id="editMatSubject">
-                            <option>Select Subject</option>
-                            <option>Mathematics</option>
-                            <option>Physics</option>
-                            <option>Chemistry</option>
-                        </select>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Description</label>
+                        <textarea class="form-control" rows="2" placeholder="Brief description"></textarea>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Replace File (PDF)</label><input type="file"
-                                                                                         class="form-control" accept=".pdf">
-                    <small class="text-muted">Leave empty to keep existing file</small>
-                </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Standard</label>
+                            <select class="form-select" required>
+                                <option value="">Select Standard</option>
+                                <option value="1">10th</option>
+                                <option value="2">11th</option>
+                                <option value="3">12th</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Subject</label>
+                            <select class="form-select" required>
+                                <option value="">Select Subject</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="English">English</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
             </div>
             <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-outline-secondary"
-                        data-bs-dismiss="modal">
-                    Cancel
-                </button><button class="btn btn-admin">Save Changes</button>
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="addMaterialForm" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #7c3aed, #db2777); border: none;">Upload Material</button>
             </div>
         </div>
     </div>
 </div>
-
-<!-- Delete Confirmation Modal -->
-<div class="modal fade" id="deleteMaterialModal" tabindex="-1">
-    <div class="modal-dialog modal-sm modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow-lg">
-            <div class="modal-body text-center py-4">
-                <div class="delete-icon-box">
-                    <i class="bi bi-trash-fill fs-4 text-danger"></i>
-                </div>
-                <h6 class="fw-bold mb-1">Delete Material?</h6>
-                <p class="text-muted small mb-3">This action cannot be undone.</p>
-                <div class="d-flex gap-2 justify-content-center">
-                    <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-                    <button class="btn btn-danger btn-sm">Delete</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
-        function openEditMaterial(title, desc, standard, subject) {
-            document.getElementById('editMatTitle').value = title;
-            document.getElementById('editMatDesc').value = desc;
-            const stdSel = document.getElementById('editMatStandard');
-            const subSel = document.getElementById('editMatSubject');
-            for (let o of stdSel.options) { if (o.text === standard) { stdSel.value = o.value; break; } }
-            for (let o of subSel.options) { if (o.text === subject) { subSel.value = o.value; break; } }
-            new bootstrap.Modal(document.getElementById('editMaterialModal')).show();
-        }
-    </script>
-}
-

@@ -1,10 +1,7 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Progress - EduFlow Student";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
 }
-
-
 
 <div class="ef-page-header animate-in">
     <div>
@@ -16,38 +13,38 @@
 <!-- Overall Stats -->
 <div class="row g-3 mb-4">
     <div class="col-6 col-lg-3 animate-in delay-1">
-        <div class="ef-stat-card">
-            <div class="stat-icon icon-cyan"><i class="bi bi-journal-check"></i></div>
+        <div class="ef-stat-card-redesign">
+            <div class="stat-icon-redesign" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;"><i class="bi bi-journal-check"></i></div>
             <div>
-                <div class="stat-value">8</div>
-                <div class="stat-label">Total Assignments</div>
+                <div class="fw-bold fs-5">3</div>
+                <div class="small text-muted">Total Exams</div>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-3 animate-in delay-2">
-        <div class="ef-stat-card">
-            <div class="stat-icon icon-emerald"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="ef-stat-card-redesign">
+            <div class="stat-icon-redesign" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-check-circle-fill"></i></div>
             <div>
-                <div class="stat-value">6</div>
-                <div class="stat-label">Completed</div>
+                <div class="fw-bold fs-5">2</div>
+                <div class="small text-muted">Graded</div>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-3 animate-in delay-3">
-        <div class="ef-stat-card">
-            <div class="stat-icon icon-amber"><i class="bi bi-clock-fill"></i></div>
+        <div class="ef-stat-card-redesign">
+            <div class="stat-icon-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="bi bi-clock-fill"></i></div>
             <div>
-                <div class="stat-value">1</div>
-                <div class="stat-label">Pending</div>
+                <div class="fw-bold fs-5">1</div>
+                <div class="small text-muted">Pending</div>
             </div>
         </div>
     </div>
     <div class="col-6 col-lg-3 animate-in delay-4">
-        <div class="ef-stat-card">
-            <div class="stat-icon icon-blue"><i class="bi bi-award-fill"></i></div>
+        <div class="ef-stat-card-redesign">
+            <div class="stat-icon-redesign" style="background: rgba(37, 99, 235, 0.1); color: #2563eb;"><i class="bi bi-award-fill"></i></div>
             <div>
-                <div class="stat-value">78%</div>
-                <div class="stat-label">Average Score</div>
+                <div class="fw-bold fs-5">73%</div>
+                <div class="small text-muted">Average Score</div>
             </div>
         </div>
     </div>
@@ -56,103 +53,81 @@
 <div class="row g-4 mb-4">
     <!-- Performance Chart -->
     <div class="col-lg-8 animate-in delay-2">
-        <div class="ef-card h-100">
-            <div class="card-header-custom">
+        <div class="ef-card-redesign h-100">
+            <div class="card-header-redesign card-header-exams">
                 <h5>
                     <i class="bi bi-graph-up me-1 student-primary-icon"></i> Performance Trend
                 </h5>
             </div>
-            <div class="card-body-custom min-h-300">
+            <div class="card-body p-3 min-h-300">
                 <canvas id="perfChart"></canvas>
             </div>
         </div>
     </div>
-    <!-- Subject Breakdown (Radar) -->
+    <!-- Attendance Summary -->
     <div class="col-lg-4 animate-in delay-3">
-        <div class="ef-card h-100">
-            <div class="card-header-custom">
-                <h5><i class="bi bi-pie-chart-fill me-1 text-blue"></i> By Subject</h5>
+        <div class="ef-card-redesign h-100">
+            <div class="card-header-redesign card-header-grade">
+                <h5><i class="bi bi-calendar-check-fill me-1" style="color: #10b981;"></i> Attendance</h5>
             </div>
-            <div class="card-body-custom d-flex align-items-center justify-content-center min-h-300">
-                <canvas id="radarChart"></canvas>
+            <div class="card-body p-3">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item px-0 border-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-medium small">Feb 17, 2026</div>
+                            <div class="text-muted extra-small">Regular session</div>
+                        </div>
+                        <span class="badge badge-soft-green rounded-pill">Present</span>
+                    </div>
+                    <div class="list-group-item px-0 border-0 d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-medium small">Feb 16, 2026</div>
+                            <div class="text-muted extra-small">Regular session</div>
+                        </div>
+                        <span class="badge badge-soft-green rounded-pill">Present</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Subject-wise Scores Table -->
-<div class="ef-card animate-in delay-3">
-    <div class="card-header-custom">
-        <h5><i class="bi bi-table me-1 student-primary-icon"></i> Subject-wise Scores</h5>
+<!-- Exam Results Table -->
+<div class="ef-card-redesign animate-in delay-3">
+    <div class="card-header-redesign card-header-exams">
+        <h5><i class="bi bi-table me-1 student-primary-icon"></i> Exam Results</h5>
     </div>
-    <div class="card-body-custom p-0">
+    <div class="card-body p-0">
         <table class="ef-table">
             <thead>
                 <tr>
-                    <th>Subject</th>
-                    <th>Assignments</th>
-                    <th>Completed</th>
-                    <th>Avg Score</th>
+                    <th>Exam</th>
+                    <th>Date</th>
+                    <th>Score</th>
+                    <th>Grade</th>
                     <th>Progress</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td class="fw-medium">Mathematics</td>
-                    <td>3</td>
-                    <td>2</td>
-                    <td><span class="text-emerald-bold">84%</span></td>
+                    <td class="fw-medium">Mid-term Exam</td>
+                    <td class="text-muted small">Feb 15, 2026</td>
+                    <td><span class="text-emerald-bold">85%</span></td>
+                    <td><span class="badge badge-soft-blue rounded-pill">A</span></td>
                     <td class="w-200px">
                         <div class="progress progress-xs">
-                            <div class="progress-bar rounded-pill progress-bar-emerald"
-                                 style="width:84%"></div>
+                            <div class="progress-bar rounded-pill progress-bar-emerald" style="width:85%"></div>
                         </div>
                     </td>
                 </tr>
                 <tr>
-                    <td class="fw-medium">Physics</td>
-                    <td>2</td>
-                    <td>2</td>
-                    <td><span class="text-emerald-bold">88%</span></td>
-                    <td>
+                    <td class="fw-medium">Unit Test 1</td>
+                    <td class="text-muted small">Jan 20, 2026</td>
+                    <td><span class="fw-bold student-primary-text">60%</span></td>
+                    <td><span class="badge badge-soft-blue rounded-pill">B</span></td>
+                    <td class="w-200px">
                         <div class="progress progress-xs">
-                            <div class="progress-bar rounded-pill progress-bar-emerald"
-                                 style="width:88%"></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="fw-medium">Chemistry</td>
-                    <td>1</td>
-                    <td>1</td>
-                    <td><span class="fw-bold student-primary-text">73%</span></td>
-                    <td>
-                        <div class="progress progress-xs">
-                            <div class="progress-bar rounded-pill progress-bar-cyan"
-                                 style="width:73%"></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="fw-medium">English</td>
-                    <td>1</td>
-                    <td>1</td>
-                    <td><span class="fw-bold student-primary-text">76%</span></td>
-                    <td>
-                        <div class="progress progress-xs">
-                            <div class="progress-bar rounded-pill progress-bar-cyan"
-                                 style="width:76%"></div>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="fw-medium">Biology</td>
-                    <td>1</td>
-                    <td>0</td>
-                    <td><span class="text-muted">â€”</span></td>
-                    <td>
-                        <div class="progress progress-xs">
-                            <div class="progress-bar rounded-pill" style="width:0%"></div>
+                            <div class="progress-bar rounded-pill progress-bar-cyan" style="width:60%"></div>
                         </div>
                     </td>
                 </tr>
@@ -163,14 +138,14 @@
 
 @section Scripts{
     <script>
-        // Performance Trend Line Chart
+        // Performance Trend Line Chart - Static Data
         new Chart(document.getElementById('perfChart'), {
             type: 'line',
             data: {
-                labels: ['Assignment 1', 'Assignment 2', 'Assignment 3', 'Assignment 4', 'Assignment 5', 'Assignment 6'],
+                labels: ['Unit Test 1', 'Mid-term Exam'],
                 datasets: [{
                     label: 'Score (%)',
-                    data: [72, 85, 78, 84, 88, 73],
+                    data: [60, 85],
                     borderColor: '#0891b2',
                     backgroundColor: 'rgba(8,145,178,0.1)',
                     fill: true,
@@ -183,30 +158,11 @@
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 scales: {
                     y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } },
                     x: { grid: { display: false } }
                 },
-                plugins: { legend: { display: false } }
-            }
-        });
-
-        // Subject Radar Chart
-        new Chart(document.getElementById('radarChart'), {
-            type: 'radar',
-            data: {
-                labels: ['Mathematics', 'Physics', 'Chemistry', 'English', 'Biology'],
-                datasets: [{
-                    label: 'Score',
-                    data: [84, 88, 73, 76, 0],
-                    borderColor: '#0891b2',
-                    backgroundColor: 'rgba(8,145,178,0.15)',
-                    pointBackgroundColor: '#0891b2',
-                }]
-            },
-            options: {
-                responsive: true,
-                scales: { r: { beginAtZero: true, max: 100 } },
                 plugins: { legend: { display: false } }
             }
         });
