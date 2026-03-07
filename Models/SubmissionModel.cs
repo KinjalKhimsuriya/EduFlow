@@ -24,7 +24,8 @@ namespace EduFlow.Models
 
         public string? Feedback { get; set; }
 
-        public decimal? Score { get; set; }
+        [Column(TypeName = "decimal(10,2)")]
+        public decimal Score { get; set; }
 
         public string? Grade { get; set; } // A, B, C etc.
 

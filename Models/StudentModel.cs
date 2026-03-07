@@ -1,33 +1,40 @@
-﻿using EduFlow.Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-public class StudentModel
+
+namespace EduFlow.Models
 {
-    public int Id { get; set; }
+    public class StudentModel
+    {
+        public int Id { get; set; }
 
-    [Required]
-    public int UserId { get; set; }
-    public UserModel User { get; set; }
+        [Required]
+        public int UserId { get; set; }
 
-    [Required]
-    public string FullName { get; set; }
+        [ForeignKey("UserId")]
+        public virtual UserModel User { get; set; }
 
-    [Required]
-    public string Email { get; set; }
+        [Required]
+        public string FullName { get; set; }
 
-    [Required]
-    public string MobileNumber { get; set; }
+        [Required]
+        public string Email { get; set; }
 
-    [Required]
-    public int StandardId { get; set; }
-    public StandardModel Standard { get; set; }
+        [Required]
+        public string MobileNumber { get; set; }
 
-    [Required]
-    public string Gender { get; set; }
+        [Required]
+        public int StandardId { get; set; }
 
-    public string? Address { get; set; }
+        [ForeignKey("StandardId")]
+        public virtual StandardModel Standard { get; set; }
 
-    public string? ProfilePicture { get; set; }
+        [Required]
+        public string Gender { get; set; }
 
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
-}
+        public string? Address { get; set; }
+
+        public string? ProfilePicture { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+    }
+}

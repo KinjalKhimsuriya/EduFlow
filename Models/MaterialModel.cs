@@ -1,31 +1,38 @@
-﻿using EduFlow.Models;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-public class MaterialModel
+namespace EduFlow.Models
 {
-    public int Id { get; set; }
+    public class MaterialModel
+    {
+        public int Id { get; set; }
 
-    [Required]
-    public string Title { get; set; }
+        [Required]
+        public string Title { get; set; }
 
-    public string? Description { get; set; }
+        public string? Description { get; set; }
 
-    [Required]
-    public int StandardId { get; set; }
-    public StandardModel Standard { get; set; }
+        [Required]
+        public int StandardId { get; set; }
 
-    [Required]
-    public string Subject { get; set; }
+        [ForeignKey("StandardId")]
+        public virtual StandardModel Standard { get; set; }
 
-    [Required]
-    public string FileType { get; set; }
+        [Required]
+        public string Subject { get; set; }
 
-    [Required]
-    public string FileUrl { get; set; }
+        [Required]
+        public string FileType { get; set; }
 
-    [Required]
-    public int UploadedBy { get; set; }
-    public UserModel User { get; set; }
+        [Required]
+        public string FileUrl { get; set; }
 
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
-}
+        [Required]
+        public int UploadedBy { get; set; }
+
+        [ForeignKey("UploadedBy")]
+        public virtual UserModel User { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+    }
+}

@@ -1,28 +1,35 @@
-﻿using EduFlow.Models;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-public class NotificationModel
+namespace EduFlow.Models
 {
-    public int Id { get; set; }
+    public class NotificationModel
+    {
+        public int Id { get; set; }
 
-    [Required]
-    public string Title { get; set; }
+        [Required]
+        public string Title { get; set; }
 
-    [Required]
-    public string Message { get; set; }
+        [Required]
+        public string Message { get; set; }
 
-    public string? Type { get; set; }
+        public string? Type { get; set; }
 
-    public string? TargetAudience { get; set; }
+        public string? TargetAudience { get; set; }
 
-    public int? StandardId { get; set; }
-    public StandardModel Standard { get; set; }
+        public int? StandardId { get; set; }
 
-    [Required]
-    public int CreatedBy { get; set; }
-    public UserModel User { get; set; }
+        [ForeignKey("StandardId")]
+        public virtual StandardModel? Standard { get; set; }
 
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+        [Required]
+        public int CreatedBy { get; set; }
 
-    public DateTime? ExpiresAt { get; set; }
-}
+        [ForeignKey("CreatedBy")]
+        public virtual UserModel User { get; set; }
+
+        public DateTime CreatedAt { get; set; } = DateTime.Now;
+
+        public DateTime? ExpiresAt { get; set; }
+    }
+}

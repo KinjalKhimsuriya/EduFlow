@@ -19,7 +19,7 @@ namespace EduFlow.Models
         [ForeignKey("StudentId")]
         public virtual StudentModel Student { get; set; }
 
-        [Required]
+        [Column(TypeName = "decimal(10,2)")]
         public decimal MarksObtained { get; set; }
 
         public string? Grade { get; set; } // A+, B, etc.

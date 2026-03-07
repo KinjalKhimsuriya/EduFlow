@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EduFlow.Models
 {
-    public class Attendance
+    public class AttendanceModel
     {
         public int Id { get; set; }
 
