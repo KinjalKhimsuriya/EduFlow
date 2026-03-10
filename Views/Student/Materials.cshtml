@@ -38,19 +38,37 @@
     @foreach (var item in Model)
     {
         <div class="col-md-6 col-xl-4 animate-in delay-@delay material-item" data-title="@item.Title.ToLower()" data-subject="@item.Subject">
-            <div class="horizontal-item-card border shadow-sm p-4 flex-column align-items-stretch">
-                <div class="d-flex align-items-start gap-3 mb-4">
-                    <div class="item-icon-box bg-white border" style="background: #f0f9ff !important; width: 50px; height: 50px;">
-                        <i class="bi bi-file-earmark-text-fill" style="color: #3b82f6; font-size: 1.5rem;"></i>
+            <div class="ef-card-redesign h-100 transform-hover shadow-sm border-0">
+                <div class="card-body p-4 d-flex flex-column">
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <div class="rounded-3 d-flex align-items-center justify-content-center border shadow-sm" style="width: 54px; height: 54px; background: #fff; color: #7c3aed;">
+                            @{
+                                string iconClass = "bi-file-earmark-text";
+                                string iconColor = "#64748b";
+                                if (item.FileType?.ToUpper() == "PDF") { iconClass = "bi-file-earmark-pdf-fill"; iconColor = "#ef4444"; }
+                                else if (item.FileType?.ToUpper() == "DOCX" || item.FileType?.ToUpper() == "DOC") { iconClass = "bi-file-earmark-word-fill"; iconColor = "#2563eb"; }
+                            }
+                            <i class="bi @iconClass fs-3" style="color: @iconColor;"></i>
+                        </div>
+                        <div class="flex-grow-1 overflow-hidden">
+                            <h6 class="fw-bold mb-1 text-dark text-truncate" title="@item.Title">@item.Title</h6>
+                            <span class="status-badge-redesign" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed; font-size: 0.7rem;">@item.Subject</span>
+                        </div>
                     </div>
-                    <div class="flex-grow-1">
-                        <h6 class="fw-bold mb-1 fs-5">@item.Title</h6>
-                        <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2);">@item.Subject</span>
+                    
+                    <p class="text-muted small mb-4 lh-base flex-grow-1" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 38px;">
+                        @(string.IsNullOrEmpty(item.Description) ? "No description provided for this material." : item.Description)
+                    </p>
+
+                    <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                        <div class="d-flex flex-column">
+                            <span class="text-muted smaller fw-medium"><i class="bi bi-calendar3 me-1"></i>@item.CreatedAt.ToString("MMM dd, yyyy")</span>
+                            <span class="text-muted smaller">@item.FileType</span>
+                        </div>
+                        <a href="@item.FileUrl" target="_blank" class="btn btn-primary rounded-pill px-4 fw-bold btn-sm shadow-sm" style="background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); border: none;">
+                            <i class="bi bi-download me-1"></i> Access
+                        </a>
                     </div>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mt-auto">
-                            <div class="small text-muted"><i class="bi bi-calendar3 me-1"></i> @item.CreatedAt.ToString("dd MMM yyyy")</div>
-                            <a href="@item.FileUrl" target="_blank" class="small fw-bold text-student"><i class="bi bi-file-earmark-arrow-down me-1"></i> @item.FileUrl.Split('/').Last()</a>
                 </div>
             </div>
         </div>
@@ -58,9 +76,12 @@
     }
     @if (!Model.Any())
     {
-        <div class="col-12 text-center py-5">
-            <i class="bi bi-book text-muted fs-1 mb-3 d-block"></i>
-            <p class="text-muted">No materials available for your standard yet.</p>
+        <div class="col-12 text-center py-5 animate-in">
+            <div class="bg-light rounded-circle d-inline-flex align-items-center justify-content-center mb-4 shadow-sm" style="width: 100px; height: 100px;">
+                <i class="bi bi-journal-x text-muted fs-1"></i>
+            </div>
+            <h4 class="fw-bold text-dark">No Materials Found</h4>
+            <p class="text-muted mx-auto" style="max-width: 400px;">Your instructors haven't uploaded any study materials for your standard yet. Check back later!</p>
         </div>
     }
 </div>

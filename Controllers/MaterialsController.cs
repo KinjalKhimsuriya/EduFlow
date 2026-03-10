@@ -25,7 +25,16 @@ namespace EduFlow.Controllers
 
         public async Task<IActionResult> StudentMaterials()
         {
-            var materials = await _context.Materials.Include(m => m.Standard).ToListAsync();
+            if (HttpContext.Session.GetString("UserRole") != "Student") return RedirectToAction("Login", "Home");
+            
+            int? studentUserId = HttpContext.Session.GetInt32("UserId");
+            var student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == studentUserId);
+            if (student == null) return RedirectToAction("Login", "Home");
+
+            var materials = await _context.Materials.Include(m => m.Standard)
+                .Where(m => m.StandardId == student.StandardId)
+                .OrderByDescending(m => m.CreatedAt).ToListAsync();
+
             return View("../Student/Materials", materials);
         }
 

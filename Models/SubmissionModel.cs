@@ -5,22 +5,22 @@ namespace EduFlow.Models
 {
     public class SubmissionModel
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         [Required]
         public int AssignmentId { get; set; }
         
         [ForeignKey("AssignmentId")]
-        public virtual AssignmentModel Assignment { get; set; }
+        public virtual AssignmentModel? Assignment { get; set; }
 
         [Required]
         public int StudentId { get; set; }
         
         [ForeignKey("StudentId")]
-        public virtual StudentModel Student { get; set; }
+        public virtual StudentModel? Student { get; set; }
 
         [Required]
-        public string FileUrl { get; set; }
+        public string FileUrl { get; set; } = string.Empty;
 
         public string? Feedback { get; set; }
 

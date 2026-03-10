@@ -5,22 +5,22 @@ namespace EduFlow.Models
 {
     public class PaymentModel
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         [Required]
         public int StudentId { get; set; }
         
         [ForeignKey("StudentId")]
-        public virtual StudentModel Student { get; set; }
+        public virtual StudentModel? Student { get; set; }
 
         [Required]
         [Column(TypeName = "decimal(18,2)")]
         public decimal Amount { get; set; }
 
         [Required]
-        public string TransactionId { get; set; }
+        public string TransactionId { get; set; } = string.Empty;
 
-        public string PaymentMethod { get; set; } // Card, Cash, UPI
+        public string PaymentMethod { get; set; } = "Cash"; // Card, Cash, UPI
 
         public string Status { get; set; } = "Completed"; // Completed, Pending, Failed
 

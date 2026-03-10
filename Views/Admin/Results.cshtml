@@ -1,0 +1,203 @@
+@model IEnumerable<EduFlow.Models.ResultModel>
+@{
+    ViewData["Title"] = "Results Management";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Page Header -->
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Results Management</h1>
+            <p class="text-white opacity-90 mb-0">Record and manage academic performance of students</p>
+        </div>
+    </div>
+</div>
+
+<!-- Selection Bar -->
+<div class="ef-card-redesign mb-4 animate-in delay-1">
+    <div class="card-body p-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-bold small text-muted text-uppercase mb-2">Select Standard</label>
+                <select id="standardId" class="form-select rounded-pill border-light bg-light" onchange="loadExams()">
+                    <option value="">Choose Standard...</option>
+                    @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                    {
+                        <option value="@std.Id">@std.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-bold small text-muted text-uppercase mb-2">Select Exam</label>
+                <select id="examId" class="form-select rounded-pill border-light bg-light">
+                    <option value="">Choose Exam...</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary rounded-pill px-4 fw-bold w-100 shadow-sm" onclick="fetchStudentResults()">
+                    <i class="bi bi-search me-1"></i> Retrieve
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Results Table Section -->
+<div id="resultsSection" class="ef-card-redesign animate-in delay-2" style="display: none;">
+    <div class="card-header-redesign d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-award-fill me-2 text-success"></i>Enter Marks</h5>
+        <div class="small fw-bold text-muted" id="examMaxMarks"></div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="students-table mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th style="width: 15%">Enrollment No</th>
+                        <th style="width: 30%">Student Name</th>
+                        <th style="width: 20%">Marks Obtained</th>
+                        <th style="width: 10%">Grade</th>
+                        <th style="width: 25%">Remarks</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody">
+                    <!-- Dynamic Rows -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white p-4 border-top border-light">
+        <button class="btn btn-success rounded-pill px-5 fw-bold shadow-sm float-end" onclick="submitResults()">
+            <i class="bi bi-check2-circle me-1"></i> Save All Results
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentMaxMarks = 100;
+
+        function loadExams() {
+            const stdId = document.getElementById('standardId').value;
+            const examDropdown = document.getElementById('examId');
+            
+            if (!stdId) {
+                examDropdown.innerHTML = '<option value="">Choose Exam...</option>';
+                return;
+            }
+
+            fetch(`/Results/GetExamsByStandard?standardId=${stdId}`)
+                .then(r => r.json())
+                .then(data => {
+                    let html = '<option value="">Choose Exam...</option>';
+                    data.forEach(e => {
+                        html += `<option value="${e.id}">${e.title} (${e.subject})</option>`;
+                    });
+                    examDropdown.innerHTML = html;
+                });
+        }
+
+        function fetchStudentResults() {
+            const examId = document.getElementById('examId').value;
+            const standardId = document.getElementById('standardId').value;
+            
+            if(!examId) {
+                alert("Please select an exam");
+                return;
+            }
+
+            fetch(`/Results/GetStudentsByExam?examId=${examId}&standardId=${standardId}`)
+                .then(r => r.json())
+                .then(data => {
+                    currentMaxMarks = data.maxMarks;
+                    document.getElementById('examMaxMarks').innerText = `Maximum Marks: ${currentMaxMarks}`;
+                    
+                    const body = document.getElementById('resultsBody');
+                    body.innerHTML = '';
+                    
+                    data.results.forEach(r => {
+                        const row = `
+                            <tr>
+                                <td class="fw-medium text-primary">#${r.enrollmentNumber}</td>
+                                <td class="fw-bold text-dark">${r.fullName}</td>
+                                <td>
+                                    <input type="number" class="form-control form-control-sm marks-input" 
+                                           data-sid="${r.id}" 
+                                           value="${r.marksObtained}" 
+                                           max="${currentMaxMarks}" min="0" 
+                                           oninput="updateGrade(this)">
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-light text-dark fw-bold border grade-display" id="grade-${r.id}">${r.grade || '-'}</span>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control form-control-sm remarks-input" 
+                                           data-sid="${r.id}" 
+                                           value="${r.remarks}" placeholder="Good performance">
+                                </td>
+                            </tr>
+                        `;
+                        body.insertAdjacentHTML('beforeend', row);
+                    });
+                    
+                    document.getElementById('resultsSection').style.display = 'block';
+                });
+        }
+
+        function calculateGrade(marks) {
+            const percentage = (marks / currentMaxMarks) * 100;
+            if (percentage >= 90) return 'A+';
+            if (percentage >= 80) return 'A';
+            if (percentage >= 70) return 'B';
+            if (percentage >= 60) return 'C';
+            if (percentage >= 50) return 'D';
+            if (percentage >= 35) return 'E';
+            return 'F';
+        }
+
+        function updateGrade(input) {
+            const sid = input.getAttribute('data-sid');
+            const marks = parseFloat(input.value) || 0;
+            if (marks > currentMaxMarks) {
+                input.value = currentMaxMarks;
+            }
+            const grade = calculateGrade(input.value || 0);
+            document.getElementById(`grade-${sid}`).innerText = grade;
+        }
+
+        function submitResults() {
+            const examId = document.getElementById('examId').value;
+            const records = [];
+            const rows = document.querySelectorAll('#resultsBody tr');
+            
+            rows.forEach(row => {
+                const sid = row.querySelector('.marks-input').getAttribute('data-sid');
+                const marks = row.querySelector('.marks-input').value;
+                const grade = row.querySelector('.grade-display').innerText;
+                const remarks = row.querySelector('.remarks-input').value;
+
+                records.push({ 
+                    studentId: parseInt(sid), 
+                    marksObtained: parseFloat(marks) || 0,
+                    grade: grade,
+                    remarks: remarks
+                });
+            });
+
+            fetch('/Results/SubmitResults', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ examId: parseInt(examId), records: records })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) {
+                    alert(res.message);
+                } else {
+                    alert("Error: " + res.message);
+                }
+            });
+        }
+    </script>
+}

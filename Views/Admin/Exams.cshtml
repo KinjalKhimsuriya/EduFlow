@@ -1,0 +1,299 @@
+@model IEnumerable<EduFlow.Models.ExamModel>
+@{
+    ViewData["Title"] = "Exams - EduFlow Admin";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Page Header -->
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Exam Management</h1>
+            <p class="text-white opacity-90 mb-0">Schedule and manage examinations across all standards</p>
+        </div>
+        <button class="btn btn-light rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addExamModal">
+            <i class="bi bi-plus-lg me-1"></i> Add Exam
+        </button>
+    </div>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show rounded-3 mb-4 animate-in" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<!-- Filter Bar -->
+<div class="ef-card-redesign mb-4 animate-in delay-1">
+    <div class="card-body p-3 d-flex flex-column flex-md-row gap-3 align-items-md-center">
+        <div class="position-relative flex-grow-1">
+            <i class="bi bi-search position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #64748b;"></i>
+            <input type="text" id="searchInput" class="form-control ps-5 rounded-pill border-light" style="background: #f8fafc;" placeholder="Search exams by title..." onkeyup="filterExams()">
+        </div>
+        <div class="d-flex gap-2">
+            <select id="stdFilter" class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;" onchange="filterExams()">
+                <option value="">All Standards</option>
+                @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                {
+                    <option value="@std.Name">@std.Name</option>
+                }
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Exams Grid -->
+<div class="row g-4" id="examsGrid">
+    @{ int delay = 1; }
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-xl-4 animate-in delay-@delay exam-item" 
+             data-title="@item.Title.ToLower()" 
+             data-standard="@(item.Course?.Standard?.Name)">
+            <div class="ef-card-redesign h-100 transform-hover">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                <i class="bi bi-journal-text fs-5"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">@item.Title</h6>
+                                <small class="text-muted">@item.ExamType</small>
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
+                                <i class="bi bi-three-dots-vertical"></i>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm rounded-3">
+                                <li><a class="dropdown-item small" href="javascript:void(0)" onclick="openEditExam('@item.Id', '@item.Title', '@item.CourseId', '@item.Date.ToString("yyyy-MM-dd")', '@item.MaxMarks', '@item.ExamType')"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                                <li>
+                                    <form asp-action="Delete" method="post" style="display:inline;">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="dropdown-item small text-danger" onclick="return confirm('Delete this exam?')">
+                                            <i class="bi bi-trash me-2"></i>Delete
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2 mb-4">
+                        <span class="status-badge-redesign" style="background: rgba(124, 58, 237, 0.1); color: #7c3aed;">@item.Course?.Standard?.Name</span>
+                        <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">@item.Course?.Title</span>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                        <div class="small">
+                            <p class="mb-1 text-muted"><i class="bi bi-calendar-event me-1"></i> @item.Date.ToString("MMM dd, yyyy")</p>
+                            <p class="mb-0 text-dark fw-medium"><i class="bi bi-award me-1"></i> @item.MaxMarks Marks</p>
+                        </div>
+                        <span class="badge @(item.Date < DateTime.Now ? "bg-secondary" : "bg-success") rounded-pill">
+                            @(item.Date < DateTime.Now ? "Completed" : "Upcoming")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        delay++;
+    }
+</div>
+
+<!-- Add Exam Modal -->
+<div class="modal fade" id="addExamModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Schedule New Exam</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addExamForm" asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Exam Title</label>
+                        <input type="text" name="Title" class="form-control" placeholder="e.g. Unit Test - 1" required>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Standard</label>
+                            <select id="add-exam-standard" class="form-select" required onchange="loadCoursesForAdd()">
+                                <option value="">Select Standard</option>
+                                @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                                {
+                                    <option value="@std.Id">@std.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Subject / Course</label>
+                            <select name="CourseId" id="add-exam-course" class="form-select" required>
+                                <option value="">Select Course</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Date</label>
+                            <input type="date" name="Date" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Max Marks</label>
+                            <input type="number" name="MaxMarks" class="form-control" placeholder="100" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Exam Type</label>
+                        <select name="ExamType" class="form-select" required>
+                            <option value="Written">Written</option>
+                            <option value="Online Quiz">Online Quiz</option>
+                            <option value="Practical">Practical</option>
+                            <option value="Viva Voce">Viva Voce</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="addExamForm" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #f59e0b, #ef4444); border: none;">Schedule Exam</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Exam Modal -->
+<div class="modal fade" id="editExamModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Edit Exam Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editExamForm" asp-action="Edit" method="post">
+                    <input type="hidden" name="Id" id="edit-exam-id" />
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Exam Title</label>
+                        <input type="text" name="Title" id="edit-exam-title" class="form-control" required>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Standard</label>
+                            <select id="edit-exam-standard" class="form-select" required onchange="loadCoursesForEdit()">
+                                @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                                {
+                                    <option value="@std.Id">@std.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Subject / Course</label>
+                            <select name="CourseId" id="edit-exam-course" class="form-select" required>
+                                <option value="">Select Course</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Date</label>
+                            <input type="date" name="Date" id="edit-exam-date" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Max Marks</label>
+                            <input type="number" name="MaxMarks" id="edit-exam-marks" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Exam Type</label>
+                        <select name="ExamType" id="edit-exam-type" class="form-select" required>
+                            <option value="Written">Written</option>
+                            <option value="Online Quiz">Online Quiz</option>
+                            <option value="Practical">Practical</option>
+                            <option value="Viva Voce">Viva Voce</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" form="editExamForm" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #f59e0b, #ef4444); border: none;">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function filterExams() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const stdFilter = document.getElementById('stdFilter').value;
+            const items = document.querySelectorAll('.exam-item');
+
+            items.forEach(item => {
+                const title = item.getAttribute('data-title');
+                const standard = item.getAttribute('data-standard');
+
+                const matchesSearch = title.includes(searchText);
+                const matchesStd = stdFilter === "" || standard === stdFilter;
+
+                if (matchesSearch && matchesStd) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        function openEditExam(id, title, courseId, date, marks, type) {
+            document.getElementById('edit-exam-id').value = id;
+            document.getElementById('edit-exam-title').value = title;
+            document.getElementById('edit-exam-date').value = date;
+            document.getElementById('edit-exam-marks').value = marks;
+            document.getElementById('edit-exam-type').value = type;
+            
+            // Find standard and load courses
+            const item = document.querySelector(`.exam-item [onclick*="'${id}'"]`).closest('.exam-item');
+            const standardName = item.getAttribute('data-standard');
+            const standards = @Html.Raw(Json.Serialize(ViewBag.Standards));
+            const std = standards.find(s => s.name === standardName);
+            
+            if (std) {
+                document.getElementById('edit-exam-standard').value = std.id;
+                loadCourses(std.id, 'edit-exam-course', courseId);
+            }
+
+            new bootstrap.Modal(document.getElementById('editExamModal')).show();
+        }
+
+        function loadCoursesForAdd() {
+            const stdId = document.getElementById('add-exam-standard').value;
+            loadCourses(stdId, 'add-exam-course');
+        }
+
+        function loadCoursesForEdit() {
+            const stdId = document.getElementById('edit-exam-standard').value;
+            loadCourses(stdId, 'edit-exam-course');
+        }
+
+        function loadCourses(stdId, targetId, selectedValue = "") {
+            const dropdown = document.getElementById(targetId);
+            if (!stdId) {
+                dropdown.innerHTML = '<option value="">Select Course</option>';
+                return;
+            }
+
+            fetch(`/Standards/GetSubjects?standardId=${stdId}`)
+                .then(r => r.json())
+                .then(data => {
+                    let html = '<option value="">Select Course</option>';
+                    data.forEach(s => {
+                        html += `<option value="${s.id}" ${s.id == selectedValue ? 'selected' : ''}>${s.name}</option>`;
+                    });
+                    dropdown.innerHTML = html;
+                });
+        }
+    </script>
+}

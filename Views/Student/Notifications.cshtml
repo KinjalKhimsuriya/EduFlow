@@ -1,48 +1,62 @@
 @model IEnumerable<EduFlow.Models.NotificationModel>
-@using System.Linq
-@using EduFlow.Models
 @{
-    ViewData["Title"] = "Notifications - EduFlow Student";
+    ViewData["Title"] = "Notifications - EduFlow";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
 }
 
 <div class="ef-page-header animate-in">
     <div>
-        <h1>Notifications</h1>
-        <p class="subtitle">Stay updated with school announcements</p>
+        <h1 class="fw-bold fs-2"><i class="bi bi-bell-fill me-2 text-warning"></i>Notifications</h1>
+        <p class="subtitle opacity-75">Stay informed with the latest updates and announcements</p>
     </div>
 </div>
 
-<div class="ef-card-redesign animate-in delay-1">
-    <div class="card-body p-0">
+<div class="row g-4 animate-in delay-1">
+    <div class="col-lg-10 mx-auto">
         @foreach (var item in Model)
         {
-            <div class="ef-notification-item d-flex align-items-start gap-3 p-4 border-bottom">
-                <div class="rounded-pill p-3 flex-shrink-0" 
-                     style="background: @(item.Type == "Alert" ? "rgba(239, 68, 68, 0.1)" : (item.Type == "Event" ? "rgba(59, 130, 246, 0.1)" : "rgba(245, 158, 11, 0.1)")); color: @(item.Type == "Alert" ? "#ef4444" : (item.Type == "Event" ? "#3b82f6" : "#f59e0b")); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                    <i class="bi @(item.Type == "Alert" ? "bi-exclamation-triangle-fill" : (item.Type == "Event" ? "bi-calendar-event-fill" : "bi-megaphone-fill")) fs-5"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <h6 class="fw-bold mb-0">@item.Title</h6>
-                        <span class="status-badge-redesign px-2 py-0" style="background: rgba(100, 116, 139, 0.1); color: #64748b;">@item.Type</span>
-                    </div>
-                    <p class="text-muted mb-2">@item.Message</p>
-                    <div class="d-flex align-items-center gap-3">
-                        <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>@item.CreatedAt.ToString("MMM dd, yyyy")</small>
-                        <span class="text-muted"><i class="bi bi-clock me-1"></i> @item.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</span>
+            var typeColor = item.Type == "Exam" ? "#ef4444" : (item.Type == "Assignment" ? "#f59e0b" : "#3b82f6");
+            var typeBg = item.Type == "Exam" ? "rgba(239, 68, 68, 0.08)" : (item.Type == "Assignment" ? "rgba(245, 158, 11, 0.08)" : "rgba(59, 130, 246, 0.08)");
+            var icon = item.Type == "Exam" ? "bi-exclamation-triangle-fill" : (item.Type == "Assignment" ? "bi-file-earmark-text-fill" : "bi-megaphone-fill");
+
+            <div class="ef-card-redesign mb-4 transform-hover border-start border-4 shadow-sm" style="border-left-color: @typeColor !important;">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-start gap-4">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 shadow-sm" 
+                             style="width: 56px; height: 56px; background: @typeBg; color: @typeColor;">
+                            <i class="bi @icon fs-c h4 mb-0"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center flex-wrap justify-content-between gap-2 mb-2">
+                                <h5 class="fw-bold text-dark mb-0">@item.Title</h5>
+                                <span class="badge rounded-pill px-3 py-1" style="background: @typeBg; color: @typeColor; border: 1px solid @typeColor;">@item.Type</span>
+                            </div>
+                            <p class="text-secondary mb-3 fs-6 lh-base">@item.Message</p>
+                            <div class="d-flex align-items-center justify-content-between pt-3 border-top border-light">
+                                <div class="d-flex align-items-center gap-3 small text-muted">
+                                    <span><i class="bi bi-calendar3 me-1"></i> @item.CreatedAt.ToString("MMM dd, yyyy")</span>
+                                    <span><i class="bi bi-clock me-1"></i> @item.CreatedAt.ToString("hh:mm tt")</span>
+                                </div>
+                                <div class="text-muted smaller fw-bold ls-1 text-uppercase">
+                                    <i class="bi bi-person-check me-1"></i> @(item.StandardId == 0 ? "Public Announcement" : "Class Specific")
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         }
         @if (!Model.Any())
         {
-            <div class="p-5 text-center">
-                <i class="bi bi-bell-slash text-muted fs-1 mb-3 d-block"></i>
-                <p class="text-muted">No new notifications for you.</p>
+            <div class="ef-card-redesign py-5 text-center animate-in">
+                <div class="py-5">
+                    <div class="rounded-pill p-4 bg-light d-inline-block mb-3">
+                        <i class="bi bi-bell-slash text-muted fs-1 mb-0"></i>
+                    </div>
+                    <h5 class="fw-bold">No New Notifications</h5>
+                    <p class="text-muted mx-auto" style="max-width: 300px;">You are all caught up! Important announcements will appear here.</p>
+                </div>
             </div>
         }
     </div>
 </div>
-
-

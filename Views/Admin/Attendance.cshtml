@@ -1,0 +1,150 @@
+@model IEnumerable<EduFlow.Models.AttendanceModel>
+@{
+    ViewData["Title"] = "Attendance Management";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Page Header -->
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Attendance Management</h1>
+            <p class="text-white opacity-90 mb-0">Track and manage student presence across all standards</p>
+        </div>
+    </div>
+</div>
+
+<!-- Selection Bar -->
+<div class="ef-card-redesign mb-4 animate-in delay-1">
+    <div class="card-body p-4">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label fw-bold small text-muted text-uppercase mb-2">Select Standard</label>
+                <select id="standardId" class="form-select rounded-pill border-light bg-light">
+                    <option value="">Choose Standard...</option>
+                    @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                    {
+                        <option value="@std.Id">@std.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold small text-muted text-uppercase mb-2">Select Date</label>
+                <input type="date" id="attendanceDate" class="form-control rounded-pill border-light bg-light" value="@DateTime.Now.ToString("yyyy-MM-dd")">
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary rounded-pill px-4 fw-bold w-100 shadow-sm" onclick="fetchStudents()">
+                    <i class="bi bi-search me-1"></i> Retrieve Students
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Attendance Table Section -->
+<div id="attendanceSection" class="ef-card-redesign animate-in delay-2" style="display: none;">
+    <div class="card-header-redesign d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-person-check-fill me-2 text-primary"></i>Mark Attendance</h5>
+        <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="markAll('P')">All Present</button>
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="markAll('A')">All Absent</button>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="students-table mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Enrollment No</th>
+                        <th>Student Name</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="studentsBody">
+                    <!-- Dynamic Rows -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="card-footer bg-white p-4 border-top border-light">
+        <button class="btn btn-success rounded-pill px-5 fw-bold shadow-sm float-end" onclick="submitAttendance()">
+            <i class="bi bi-check2-circle me-1"></i> Submit Attendance
+        </button>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function fetchStudents() {
+            const standardId = document.getElementById('standardId').value;
+            const date = document.getElementById('attendanceDate').value;
+            
+            if(!standardId) {
+                alert("Please select a standard");
+                return;
+            }
+
+            fetch(`/Attendance/GetStudentsByStandard?standardId=${standardId}&date=${date}`)
+                .then(r => r.json())
+                .then(data => {
+                    const body = document.getElementById('studentsBody');
+                    body.innerHTML = '';
+                    
+                    data.forEach(s => {
+                        const row = `
+                            <tr>
+                                <td class="fw-medium text-primary">#${s.enrollmentNumber}</td>
+                                <td class="fw-bold text-dark">${s.fullName}</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <input type="radio" class="btn-check" name="status-${s.id}" id="p-${s.id}" value="P" ${s.status === 'P' ? 'checked' : ''}>
+                                        <label class="btn btn-outline-success btn-sm px-3" for="p-${s.id}">P</label>
+
+                                        <input type="radio" class="btn-check" name="status-${s.id}" id="a-${s.id}" value="A" ${s.status === 'A' ? 'checked' : ''}>
+                                        <label class="btn btn-outline-danger btn-sm px-3" for="a-${s.id}">A</label>
+
+                                        <input type="radio" class="btn-check" name="status-${s.id}" id="l-${s.id}" value="L" ${s.status === 'L' ? 'checked' : ''}>
+                                        <label class="btn btn-outline-warning btn-sm px-3" for="l-${s.id}">L</label>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                        body.insertAdjacentHTML('beforeend', row);
+                    });
+                    
+                    document.getElementById('attendanceSection').style.display = 'block';
+                });
+        }
+
+        function markAll(status) {
+            const radios = document.querySelectorAll(`input[type="radio"][value="${status}"]`);
+            radios.forEach(r => r.checked = true);
+        }
+
+        function submitAttendance() {
+            const date = document.getElementById('attendanceDate').value;
+            const records = [];
+            const rows = document.querySelectorAll('#studentsBody tr');
+            
+            rows.forEach(row => {
+                const studentId = row.querySelector('input[type="radio"]').name.split('-')[1];
+                const status = row.querySelector('input[type="radio"]:checked').value;
+                records.push({ studentId: parseInt(studentId), status: status });
+            });
+
+            fetch('/Attendance/MarkAttendance', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ date: date, records: records })
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) {
+                    alert(res.message);
+                } else {
+                    alert("Error: " + res.message);
+                }
+            });
+        }
+    </script>
+}

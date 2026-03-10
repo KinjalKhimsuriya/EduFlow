@@ -1,0 +1,134 @@
+@model IEnumerable<EduFlow.Models.SubmissionModel>
+@{
+    ViewData["Title"] = "Submissions";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
+    <div class="d-flex align-items-center gap-3">
+        <a asp-action="AdminAssignments" class="btn btn-light rounded-circle p-2 shadow-sm" style="width: 40px; height: 40px;">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">@ViewBag.AssignmentTitle</h1>
+            <p class="text-white opacity-90 mb-0">@ViewBag.Subject • Max Marks: @ViewBag.MaxScore</p>
+        </div>
+    </div>
+</div>
+
+<div class="ef-card-redesign animate-in delay-1">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-3 text-muted smaller text-uppercase ls-1">Student</th>
+                        <th class="py-3 text-muted smaller text-uppercase ls-1">Submitted Date</th>
+                        <th class="py-3 text-muted smaller text-uppercase ls-1">Attachment</th>
+                        <th class="py-3 text-muted smaller text-uppercase ls-1">Score</th>
+                        <th class="py-3 text-muted smaller text-uppercase ls-1">Grade</th>
+                        <th class="py-3 text-muted smaller text-uppercase ls-1 text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="avatar-circle-sm bg-primary-subtle text-primary fw-bold" style="width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                                        @item.Student?.FullName.Substring(0, 1)
+                                    </div>
+                                    <span class="fw-bold text-dark">@item.Student?.FullName</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="small text-muted">@item.SubmittedAt.ToString("MMM dd, yyyy")</div>
+                                <div class="smaller text-muted opacity-75">@item.SubmittedAt.ToString("hh:mm tt")</div>
+                            </td>
+                            <td>
+                                <a href="@item.FileUrl" target="_blank" class="btn btn-sm btn-light rounded-pill px-3 fw-bold border">
+                                    <i class="bi bi-file-earmark-arrow-down me-1"></i> Download
+                                </a>
+                            </td>
+                            <td>
+                                @if (item.IsGraded)
+                                {
+                                    <span class="fw-bold text-dark">@item.Score / @ViewBag.MaxScore</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning-subtle text-warning rounded-pill" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Pending Grade</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.IsGraded)
+                                {
+                                    <span class="badge rounded-pill px-3 py-2" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">@item.Grade</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-primary rounded-pill btn-sm px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #10b981, #06b6d4); border: none;"
+                                        onclick="openGradeModal('@item.Id', '@item.Student?.FullName', '@item.Score', '@Html.Raw(item.Feedback)')">
+                                    @(item.IsGraded ? "Edit Grade" : "Grade Now")
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-1 d-block mb-3 opacity-25"></i>
+                                No submissions yet for this assignment.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Grading Modal -->
+<div class="modal fade" id="gradeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 rounded-4 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold">Grade Submission</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="GradeSubmission" method="post">
+                <input type="hidden" name="id" id="gradeSubmissionId" />
+                <div class="modal-body">
+                    <p class="text-muted small mb-4">Grading for <span id="studentName" class="fw-bold text-dark"></span></p>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Score (out of @ViewBag.MaxScore)</label>
+                        <input type="number" step="0.5" name="score" id="gradeScore" class="form-control" max="@ViewBag.MaxScore" min="0" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Teacher Feedback</label>
+                        <textarea name="feedback" id="gradeFeedback" class="form-control" rows="4" placeholder="Provide constructive feedback..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #10b981, #06b6d4); border: none;">Save Grade</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openGradeModal(id, studentName, score, feedback) {
+            document.getElementById('gradeSubmissionId').value = id;
+            document.getElementById('studentName').innerText = studentName;
+            document.getElementById('gradeScore').value = score || '';
+            document.getElementById('gradeFeedback').value = feedback || '';
+
+            new bootstrap.Modal(document.getElementById('gradeModal')).show();
+        }
+    </script>
+}

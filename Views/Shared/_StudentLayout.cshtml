@@ -45,14 +45,17 @@
         </div>
         <nav class="sidebar-nav">
             <a asp-action="Dashboard" asp-controller="Student" class="nav-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
-            <a asp-action="StudentMaterials" asp-controller="Materials" class="nav-link"><i class="bi bi-book-fill"></i> Materials</a>
-            <a asp-action="StudentAssignments" asp-controller="Assignments" class="nav-link"><i class="bi bi-file-earmark-text-fill"></i> Assignments</a>
+            <a asp-action="Materials" asp-controller="Student" class="nav-link"><i class="bi bi-book-fill"></i> Materials</a>
+            <a asp-action="Assignments" asp-controller="Student" class="nav-link"><i class="bi bi-file-earmark-text-fill"></i> Assignments</a>
+            <a asp-action="Attendance" asp-controller="Student" class="nav-link"><i class="bi bi-person-check-fill"></i> Attendance</a>
+            <a asp-action="Results" asp-controller="Student" class="nav-link"><i class="bi bi-award-fill"></i> Results</a>
             <a asp-action="StudentNotifications" asp-controller="Notifications" class="nav-link"><i class="bi bi-bell-fill"></i> Notifications</a>
+            <a asp-action="Submissions" asp-controller="Student" class="nav-link"><i class="bi bi-cloud-upload-fill"></i> My Submissions</a>
+            <a asp-action="Fees" asp-controller="Student" class="nav-link"><i class="bi bi-cash-stack"></i> My Fees</a>
             <a asp-action="Profile" asp-controller="Student" class="nav-link"><i class="bi bi-person-fill"></i> Profile</a>
-            <a asp-action="Progress" asp-controller="Student" class="nav-link"><i class="bi bi-bar-chart-fill"></i> Progress</a>
         </nav>
         <div class="sidebar-footer">
-            <a asp-action="Logout" asp-controller="Student" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Logout</a>
+            <a asp-action="Logout" asp-controller="Home" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Logout</a>
         </div>
     </aside>
 

@@ -137,5 +137,60 @@ namespace EduFlow.Controllers
                 return RedirectToAction(nameof(AdminAssignments));
             }
         }
+
+        public async Task<IActionResult> ManageSubmissions(int assignmentId)
+        {
+            if (!IsAdmin()) return RedirectToAction("Login", "Home");
+
+            var assignment = await _context.Assignments.Include(a => a.Course).FirstOrDefaultAsync(a => a.Id == assignmentId);
+            if (assignment == null) return NotFound();
+
+            var submissions = await _context.Submissions
+                .Include(s => s.Student)
+                .Where(s => s.AssignmentId == assignmentId)
+                .OrderByDescending(s => s.SubmittedAt)
+                .ToListAsync();
+
+            ViewBag.AssignmentTitle = assignment.Title;
+            ViewBag.AssignmentId = assignmentId;
+            ViewBag.MaxScore = assignment.MaxScore;
+            ViewBag.Subject = assignment.Course?.Title;
+
+            return View("../Admin/Submissions", submissions);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> GradeSubmission(int id, decimal score, string feedback)
+        {
+            if (!IsAdmin()) return RedirectToAction("Login", "Home");
+
+            try
+            {
+                var submission = await _context.Submissions.FindAsync(id);
+                if (submission != null)
+                {
+                    submission.Score = score;
+                    submission.Feedback = feedback;
+                    submission.IsGraded = true;
+                    
+                    // Simple grade calculation
+                    var assignment = await _context.Assignments.FindAsync(submission.AssignmentId);
+                    if (assignment != null && assignment.MaxScore > 0)
+                    {
+                        double pct = (double)score / (double)assignment.MaxScore * 100;
+                        submission.Grade = pct >= 90 ? "A+" : pct >= 80 ? "A" : pct >= 70 ? "B" : pct >= 60 ? "C" : pct >= 50 ? "D" : "F";
+                    }
+
+                    await _context.SaveChangesAsync();
+                    TempData["Success"] = "Submission graded successfully!";
+                }
+                return RedirectToAction("ManageSubmissions", new { assignmentId = submission?.AssignmentId });
+            }
+            catch (Exception ex)
+            {
+                TempData["Error"] = "Error grading submission: " + ex.Message;
+                return RedirectToAction(nameof(AdminAssignments));
+            }
+        }
     }
 }

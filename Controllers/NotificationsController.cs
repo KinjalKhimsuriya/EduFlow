@@ -21,7 +21,13 @@ namespace EduFlow.Controllers
 
         public async Task<IActionResult> StudentNotifications()
         {
-            var notifications = await _context.Notifications.OrderByDescending(n => n.CreatedAt).ToListAsync();
+            int? standardId = HttpContext.Session.GetInt32("StandardId");
+            
+            var notifications = await _context.Notifications
+                .Where(n => n.StandardId == 0 || n.StandardId == standardId)
+                .OrderByDescending(n => n.CreatedAt)
+                .ToListAsync();
+                
             return View("../Student/Notifications", notifications);
         }
 

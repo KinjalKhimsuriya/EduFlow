@@ -29,38 +29,126 @@ namespace EduFlow.Controllers
             {
                 return RedirectToAction("Dashboard", "Admin");
             }
+            if (HttpContext.Session.GetString("UserRole") == "Student")
+            {
+                return RedirectToAction("Dashboard", "Student");
+            }
             return View();
         }
 
         [HttpPost]
         public async Task<IActionResult> Login(string username, string password)
         {
-            var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Username == username && u.PasswordHash == password && u.IsActive);
-
-            if (user != null)
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
-                HttpContext.Session.SetInt32("UserId", user.Id);
-                HttpContext.Session.SetString("Username", user.Username);
-                HttpContext.Session.SetString("UserRole", user.Role);
-
-                if (user.Role == "Admin")
-                {
-                    return RedirectToAction("Dashboard", "Admin");
-                }
-                else if (user.Role == "Student")
-                {
-                    var student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == user.Id);
-                    if (student != null)
-                    {
-                        HttpContext.Session.SetInt32("StandardId", student.StandardId ?? 0);
-                    }
-                    return RedirectToAction("Index", "Student");
-                }
+                ViewBag.Error = "Please enter both credentials.";
+                return View();
             }
+
+            // 1. Find user by Username or Email (Case-insensitive for most SQL collations)
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Username == username || u.Email == username);
+
+            if (user == null)
+            {
+                ViewBag.Error = "No account found with this username or email.";
+                return View();
+            }
+
+            // 2. Check password (Case-sensitive in C#)
+            if (user.PasswordHash != password)
+            {
+                ViewBag.Error = "Incorrect password. Please try again.";
+                return View();
+            }
+
+            // 3. Check if active
+            if (!user.IsActive)
+            {
+                ViewBag.Error = "This account is currently inactive. Please contact your administrator.";
+                return View();
+            }
+
+            // 4. Set Sessions and Redirect
+            HttpContext.Session.SetInt32("UserId", user.Id);
+            HttpContext.Session.SetString("Username", user.Username);
+            HttpContext.Session.SetString("UserRole", user.Role);
+
+            if (user.Role.Equals("Admin", StringComparison.OrdinalIgnoreCase))
+            {
+                return RedirectToAction("Dashboard", "Admin");
+            }
+            else if (user.Role.Equals("Student", StringComparison.OrdinalIgnoreCase))
+            {
+                var student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == user.Id);
+                if (student != null)
+                {
+                    HttpContext.Session.SetInt32("StandardId", student.StandardId ?? 0);
+                }
+                return RedirectToAction("Dashboard", "Student");
+            }
+            
+            ViewBag.Error = "User role not recognized.";
+            return View();
 
             ViewBag.Error = "Invalid credentials or access denied.";
             return View();
+        }
+
+        [HttpGet]
+        public IActionResult Activate()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Activate(string enrollmentNo, string email, string password)
+        {
+            var student = await _context.Students.Include(s => s.User)
+                .FirstOrDefaultAsync(s => s.EnrollmentNumber == enrollmentNo && s.Email == email);
+
+            if (student == null)
+            {
+                ViewBag.Error = "No student record found with these details. Please contact your coordinator.";
+                return View();
+            }
+
+            if (student.UserId != null && student.User != null && student.User.IsActive)
+            {
+                ViewBag.Error = "Portal already activated. Please login instead.";
+                return View();
+            }
+
+            // Create or update User
+            UserModel user;
+            if (student.UserId == null)
+            {
+                user = new UserModel
+                {
+                    Username = student.Email,
+                    PasswordHash = password, // In production, use strong hashing
+                    Role = "Student",
+                    IsActive = true,
+                    CreatedAt = DateTime.Now
+                };
+                _context.Users.Add(user);
+                await _context.SaveChangesAsync();
+
+                student.UserId = user.Id;
+                _context.Update(student);
+            }
+            else
+            {
+                user = student.User;
+                user.PasswordHash = password;
+                user.IsActive = true;
+                _context.Update(user);
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Portal activated successfully! You can now login.";
+            return RedirectToAction("Login");
         }
 
         public IActionResult Logout()

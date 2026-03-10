@@ -40,6 +40,14 @@ app.UseSession();
 
 app.UseAuthorization();
 
+// Seed Database
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    var context = services.GetRequiredService<EduFlowDB>();
+    await DbSeeder.SeedAsync(context);
+}
+
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

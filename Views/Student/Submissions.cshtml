@@ -1,0 +1,84 @@
+@model IEnumerable<EduFlow.Models.SubmissionModel>
+@{
+    ViewData["Title"] = "My Submissions - EduFlow";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>My Submissions</h1>
+        <p class="subtitle">Track your submitted work and view feedback</p>
+    </div>
+</div>
+
+<div class="row g-4 animate-in delay-1">
+    <div class="col-12">
+        <div class="ef-card-redesign">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="students-table mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Submitted On</th>
+                                <th>Assignment</th>
+                                <th>Subject</th>
+                                <th class="text-center">Score</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="text-muted small">@item.SubmittedAt.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <div class="fw-bold text-dark">@item.Assignment?.Title</div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-student-light student-primary-text rounded-pill">@item.Assignment?.Course?.Title</span>
+                                    </td>
+                                    <td class="text-center fw-bold">
+                                        @(item.IsGraded ? $"{item.Score} / {item.Assignment?.MaxScore}" : "-")
+                                    </td>
+                                    <td class="text-center">
+                                        @if (item.IsGraded)
+                                        {
+                                            <span class="status-badge-redesign px-3" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">Graded</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="status-badge-redesign px-3" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Waiting</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+                                            <a href="@item.FileUrl" target="_blank" class="btn btn-sm btn-outline-primary rounded-circle shadow-sm" title="View Submission">
+                                                <i class="bi bi-file-earmark-check"></i>
+                                            </a>
+                                            @if (!string.IsNullOrEmpty(item.Feedback))
+                                            {
+                                                <button class="btn btn-sm btn-outline-info rounded-circle shadow-sm" onclick="alert('Feedback: @item.Feedback')" title="View Feedback">
+                                                    <i class="bi bi-chat-dots"></i>
+                                                </button>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center py-5 text-muted">
+                                        <i class="bi bi-cloud-upload d-block fs-1 mb-2 opacity-25"></i>
+                                        You haven't submitted any assignments yet.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

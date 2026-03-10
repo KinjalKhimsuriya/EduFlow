@@ -1,0 +1,80 @@
+@model IEnumerable<EduFlow.Models.PaymentModel>
+@{
+    ViewData["Title"] = "My Fees - EduFlow";
+    Layout = "~/Views/Shared/_StudentLayout.cshtml";
+}
+
+<div class="ef-page-header animate-in">
+    <div>
+        <h1>Fee History</h1>
+        <p class="subtitle">View your payment records and transaction history</p>
+    </div>
+</div>
+
+<!-- Fee Summary -->
+<div class="row g-4 mb-4 animate-in delay-1">
+    <div class="col-md-4">
+        <div class="ef-stat-card-redesign" style="border-bottom: 4px solid #10b981;">
+            <div class="stat-icon-redesign" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-wallet2"></i></div>
+            <div>
+                <div class="fw-bold fs-4">₹@ViewBag.TotalPaid.ToString("N0")</div>
+                <div class="small text-muted fw-medium">Total Paid to Date</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="ef-card-redesign h-100 d-flex align-items-center px-4">
+            <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-info-circle-fill text-primary float-start fs-3"></i>
+                <p class="mb-0 small text-muted">For any discrepancies in your fee records or to request a receipt, please contact the center administration or visit the front desk.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Transaction History -->
+<div class="ef-card-redesign animate-in delay-2">
+    <div class="card-header-redesign">
+        <h5 class="mb-0"><i class="bi bi-clock-history me-2 student-primary-text"></i>Payment History</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="students-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Transaction ID</th>
+                        <th class="text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var record in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@record.PaymentDate.ToString("MMM dd, yyyy")</td>
+                            <td class="fw-bold text-success">₹@record.Amount.ToString("N0")</td>
+                            <td class="text-muted small">
+                                <span class="badge border bg-light text-dark">@record.PaymentMethod</span>
+                            </td>
+                            <td class="text-muted small">@record.TransactionId</td>
+                            <td class="text-center">
+                                <span class="status-badge-redesign px-3" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">@record.Status</span>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-5 text-muted">
+                                <i class="bi bi-cash-stack d-block fs-1 mb-2 opacity-25"></i>
+                                No payment history found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

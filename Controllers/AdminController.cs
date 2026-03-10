@@ -29,11 +29,19 @@ namespace EduFlow.Controllers
 
             // Stats for Dashboard
             ViewBag.TotalStudents = await _context.Students.CountAsync();
-            ViewBag.ActiveBatches = await _context.Standards.CountAsync(); // Assuming Standards ≈ Batches for now
+            ViewBag.ActiveBatches = await _context.Standards.CountAsync(); 
+            ViewBag.TotalCourses = await _context.Courses.CountAsync();
             ViewBag.StudyMaterials = await _context.Materials.CountAsync();
             
-            // Format revenue or other stats as needed
-            ViewBag.TotalRevenue = "12.4k"; 
+            // Real Revenue Calculation
+            var totalRevenue = await _context.Payments
+                .Where(p => p.Status == "Completed")
+                .SumAsync(p => p.Amount);
+            ViewBag.TotalRevenue = totalRevenue.ToString("N0") + "+"; 
+
+            // Dynamic Stats for Cards
+            ViewBag.UpcomingExams = await _context.Exams.CountAsync(e => e.Date >= DateTime.Now);
+            ViewBag.ActiveAssignments = await _context.Assignments.CountAsync(a => a.DueDate >= DateTime.Now);
 
             // Data for Charts
             var standardStats = await _context.Standards
@@ -42,8 +50,8 @@ namespace EduFlow.Controllers
                     Count = s.Students.Count() 
                 }).ToListAsync();
 
-            ViewBag.ChartLabels = standardStats.Select(s => s.Name).ToList() ?? new List<string>();
-            ViewBag.ChartData = standardStats.Select(s => s.Count).ToList() ?? new List<int>();
+            ViewBag.ChartLabels = standardStats.Select(s => s.Name).ToList();
+            ViewBag.ChartData = standardStats.Select(s => s.Count).ToList();
 
             // Recent Registrations
             var recentStudents = await _context.Students
