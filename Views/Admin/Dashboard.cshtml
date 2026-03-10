@@ -1,4 +1,5 @@
-﻿@{
+@model IEnumerable<EduFlow.Models.StudentModel>
+@{
     ViewData["Title"] = "Dashboard - EduFlow Admin";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
@@ -29,7 +30,7 @@
         <div class="ef-stat-card-redesign" style="border-left: 4px solid #9333ea;">
             <div class="stat-icon-redesign" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;"><i class="bi bi-people-fill"></i></div>
             <div>
-                <div class="fw-bold fs-4">124</div>
+                <div class="fw-bold fs-4">@ViewBag.TotalStudents</div>
                 <div class="small text-muted fw-medium">Total Students</div>
             </div>
         </div>
@@ -39,7 +40,7 @@
         <div class="ef-stat-card-redesign" style="border-left: 4px solid #0891b2;">
             <div class="stat-icon-redesign" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;"><i class="bi bi-calendar-event"></i></div>
             <div>
-                <div class="fw-bold fs-4">12</div>
+                <div class="fw-bold fs-4">@ViewBag.ActiveBatches</div>
                 <div class="small text-muted fw-medium">Active Batches</div>
             </div>
         </div>
@@ -49,7 +50,7 @@
         <div class="ef-stat-card-redesign" style="border-left: 4px solid #10b981;">
             <div class="stat-icon-redesign" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-book-fill"></i></div>
             <div>
-                <div class="fw-bold fs-4">48</div>
+                <div class="fw-bold fs-4">@ViewBag.StudyMaterials</div>
                 <div class="small text-muted fw-medium">Study Materials</div>
             </div>
         </div>
@@ -59,7 +60,7 @@
         <div class="ef-stat-card-redesign" style="border-left: 4px solid #f43f5e;">
             <div class="stat-icon-redesign" style="background: rgba(244, 63, 94, 0.1); color: #f43f5e;"><i class="bi bi-currency-dollar"></i></div>
             <div>
-                <div class="fw-bold fs-4">$12.4k</div>
+                <div class="fw-bold fs-4">$@ViewBag.TotalRevenue</div>
                 <div class="small text-muted fw-medium">Total Revenue</div>
             </div>
         </div>
@@ -111,39 +112,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr class="animate-in delay-1">
-                    <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="student-avatar"><span>A</span></div>
-                            <span class="fw-medium">Arjun Patel</span>
-                        </div>
-                    </td>
-                    <td class="text-muted d-none d-sm-table-cell">arjun.patel@email.com</td>
-                    <td><span class="standard-badge">12th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 12, 2026</td>
-                </tr>
-                <tr class="animate-in delay-2">
-                    <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="student-avatar"><span>P</span></div>
-                            <span class="fw-medium">Priya Sharma</span>
-                        </div>
-                    </td>
-                    <td class="text-muted d-none d-sm-table-cell">priya.s@email.com</td>
-                    <td><span class="standard-badge">11th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 11, 2026</td>
-                </tr>
-                <tr class="animate-in delay-3">
-                    <td>
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="student-avatar"><span>R</span></div>
-                            <span class="fw-medium">Rahul Mehta</span>
-                        </div>
-                    </td>
-                    <td class="text-muted d-none d-sm-table-cell">rahul.m@email.com</td>
-                    <td><span class="standard-badge">12th Standard</span></td>
-                    <td class="text-muted d-none d-md-table-cell">Feb 10, 2026</td>
-                </tr>
+                @foreach (var student in Model)
+                {
+                    <tr class="animate-in delay-1">
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="student-avatar"><span>@(student.FullName?.Length > 0 ? student.FullName.Substring(0, 1) : "?")</span></div>
+                                <span class="fw-medium">@(student.FullName ?? "Unknown")</span>
+                            </div>
+                        </td>
+                        <td class="text-muted d-none d-sm-table-cell">@(student.Email ?? "N/A")</td>
+                        <td><span class="standard-badge">@(student.Standard?.Name ?? "N/A")</span></td>
+                        <td class="text-muted d-none d-md-table-cell">@student.CreatedAt.ToShortDateString()</td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted py-3">No recent registrations.</td>
+                    </tr>
+                }
             </tbody>
         </table>
     </div>
@@ -164,10 +152,10 @@
                     new Chart(barCtx, {
                         type: 'bar',
                         data: {
-                            labels: ['10th', '11th', '12th', 'Other'],
+                            labels: @Html.Raw(Json.Serialize(ViewBag.ChartLabels)),
                             datasets: [{
                                 label: 'Students',
-                                data: [45, 38, 52, 10],
+                                data: @Html.Raw(Json.Serialize(ViewBag.ChartData)),
                                 backgroundColor: barGradient,
                                 borderRadius: 8,
                                 borderSkipped: false,
@@ -191,9 +179,9 @@
                     new Chart(pieChartElem, {
                         type: 'doughnut',
                         data: {
-                            labels: ['10th', '11th', '12th', 'Other'],
+                            labels: @Html.Raw(Json.Serialize(ViewBag.ChartLabels)),
                             datasets: [{
-                                data: [30, 25, 35, 10],
+                                data: @Html.Raw(Json.Serialize(ViewBag.ChartData)),
                                 backgroundColor: [
                                     'hsl(266, 65%, 58%)',
                                     'hsl(200, 80%, 55%)',

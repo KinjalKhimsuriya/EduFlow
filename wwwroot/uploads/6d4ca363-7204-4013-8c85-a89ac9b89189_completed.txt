@@ -1,0 +1,30 @@
+L7 CN
+L6 CN
+L5 CN- Done
+L4 CN- Done 
+L3 CN  Done
+L2 CN- DOne
+L1 CN - Done
+
+L22 EDC - Done
+L21 EDC - Done
+L20 EDC -Done	
+L19 EDC -Done	
+L18 EDC -Done
+L17 EDC- Done
+L16 EDC- Done	
+L15 EDC- Done
+L14 EDC- Done
+L13 EDC- Done
+L12 EDC- Done
+L11- Tunnel Zener, Diod
+L10 EDC- Done
+L9 EDC - Done
+L8 EDC - Done
+L7 EDC - Done
+L6 EDC- Done
+L5 EDC - Done
+L4 EDC - Done
+L3 EDC - Done
+L2 EDC - Done
+L1 EDC - Done

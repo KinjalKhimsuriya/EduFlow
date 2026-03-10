@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -38,8 +38,8 @@
                     <i class="bi bi-person-fill student-primary-icon"></i>
                 </div>
                 <div>
-                    <div class="fw-medium small">Arjun Patel</div>
-                    <div class="small student-primary-text">11th Standard</div>
+                    <div class="fw-medium small">@Context.Session.GetString("Username")</div>
+                    <div class="small student-primary-text">@Context.Session.GetString("UserRole")</div>
                 </div>
             </div>
         </div>
@@ -52,7 +52,7 @@
             <a asp-action="Progress" asp-controller="Student" class="nav-link"><i class="bi bi-bar-chart-fill"></i> Progress</a>
         </nav>
         <div class="sidebar-footer">
-            <a asp-action="Login" asp-controller="Home" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Logout</a>
+            <a asp-action="Logout" asp-controller="Student" class="logout-btn"><i class="bi bi-box-arrow-left"></i> Logout</a>
         </div>
     </aside>
 

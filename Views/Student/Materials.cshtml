@@ -1,4 +1,7 @@
-﻿@{
+@model IEnumerable<EduFlow.Models.MaterialModel>
+@using System.Linq
+@using EduFlow.Models
+@{
     ViewData["Title"] = "Materials - EduFlow Student";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
 }
@@ -15,60 +18,74 @@
     <div class="card-body p-3 d-flex flex-wrap gap-3 align-items-center">
         <div class="position-relative flex-grow-1 search-container">
             <i class="bi bi-search position-absolute search-icon" style="top: 50%; transform: translateY(-50%); left: 1rem; color: #64748b;"></i>
-            <input type="text" class="form-control ps-5 rounded-pill border-light shadow-sm" style="background: #f8fafc;" placeholder="Search materials...">
+            <input type="text" id="searchInput" class="form-control ps-5 rounded-pill border-light shadow-sm" style="background: #f8fafc;" placeholder="Search materials..." onkeyup="filterMaterials()">
         </div>
-        <select class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;">
-            <option selected>All Subjects</option>
-            <option>Mathematics</option>
-            <option>Physics</option>
-            <option>Chemistry</option>
-            <option>English</option>
-            <option>Biology</option>
+        <select id="subjectFilter" class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;" onchange="filterMaterials()">
+            <option value="">All Subjects</option>
+            @foreach (var subject in Model.Select(m => m.Subject).Distinct())
+            {
+                <option value="@subject">@subject</option>
+            }
         </select>
     </div>
 </div>
 
-<p class="text-muted small mb-3 animate-in">Showing 2 materials</p>
+<p class="text-muted small mb-3 animate-in">Showing @Model.Count() materials</p>
 
 <!-- Materials Grid -->
-<div class="row g-4">
-    <div class="col-md-6 col-xl-4 animate-in delay-1">
-        <div class="horizontal-item-card border shadow-sm p-4 flex-column align-items-stretch">
-            <div class="d-flex align-items-start gap-3 mb-4">
-                <div class="item-icon-box bg-white border" style="background: #f0f9ff !important; width: 50px; height: 50px;">
-                    <i class="bi bi-file-earmark-text-fill" style="color: #3b82f6; font-size: 1.5rem;"></i>
+<div class="row g-4" id="materialsGrid">
+    @{ int delay = 1; }
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-xl-4 animate-in delay-@delay material-item" data-title="@item.Title.ToLower()" data-subject="@item.Subject">
+            <div class="horizontal-item-card border shadow-sm p-4 flex-column align-items-stretch">
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="item-icon-box bg-white border" style="background: #f0f9ff !important; width: 50px; height: 50px;">
+                        <i class="bi bi-file-earmark-text-fill" style="color: #3b82f6; font-size: 1.5rem;"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="fw-bold mb-1 fs-5">@item.Title</h6>
+                        <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2);">@item.Subject</span>
+                    </div>
                 </div>
-                <div class="flex-grow-1">
-                    <h6 class="fw-bold mb-1 fs-5">C++ Programming Guide</h6>
-                    <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2);">Mathematics</span>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div class="small text-muted"><i class="bi bi-calendar3 me-1"></i> @item.CreatedAt.ToString("dd MMM yyyy")</div>
+                            <a href="@item.FileUrl" target="_blank" class="small fw-bold text-student"><i class="bi bi-file-earmark-arrow-down me-1"></i> @item.FileUrl.Split('/').Last()</a>
                 </div>
-            </div>
-            <div class="d-flex justify-content-between align-items-center mt-auto">
-                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i> Feb 17, 2026</small>
-                <a href="#" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold shadow-sm">
-                    <i class="bi bi-download me-1"></i> Download
-                </a>
             </div>
         </div>
-    </div>
-    <div class="col-md-6 col-xl-4 animate-in delay-2">
-        <div class="horizontal-item-card border shadow-sm p-4 flex-column align-items-stretch">
-            <div class="d-flex align-items-start gap-3 mb-4">
-                <div class="item-icon-box bg-white border" style="background: #f0fdfa !important; width: 50px; height: 50px;">
-                    <i class="bi bi-file-earmark-text-fill" style="color: #0d9488; font-size: 1.5rem;"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <h6 class="fw-bold mb-1 fs-5">Chapter 1 C#</h6>
-                    <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(13, 148, 136, 0.1); color: #0d9488; border: 1px solid rgba(13, 148, 136, 0.2);">Science</span>
-                </div>
-            </div>
-            <div class="d-flex justify-content-between align-items-center mt-auto">
-                <small class="text-muted"><i class="bi bi-calendar3 me-1"></i> Dec 24, 2025</small>
-                <a href="#" class="btn btn-primary btn-sm rounded-pill px-4 fw-bold shadow-sm">
-                    <i class="bi bi-download me-1"></i> Download
-                </a>
-            </div>
+        delay++;
+    }
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center py-5">
+            <i class="bi bi-book text-muted fs-1 mb-3 d-block"></i>
+            <p class="text-muted">No materials available for your standard yet.</p>
         </div>
-    </div>
+    }
 </div>
+
+@section Scripts {
+    <script>
+        function filterMaterials() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const subject = document.getElementById('subjectFilter').value;
+            const items = document.querySelectorAll('.material-item');
+
+            items.forEach(item => {
+                const title = item.getAttribute('data-title');
+                const itemSubject = item.getAttribute('data-subject');
+
+                const matchesQuery = title.includes(query);
+                const matchesSubject = subject === "" || itemSubject === subject;
+
+                if (matchesQuery && matchesSubject) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+}
 

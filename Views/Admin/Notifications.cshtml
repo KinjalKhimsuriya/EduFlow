@@ -1,12 +1,16 @@
-﻿
+@model IEnumerable<EduFlow.Models.NotificationModel>
+@using System.Linq
+@using EduFlow.Models
 @{
     ViewData["Title"] = "Notifications";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
+
+<!-- Page Header -->
 <div class="ef-welcome-banner admin-redesign mb-4 animate-in" style="background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); padding: 2rem; border-radius: 1.25rem; color: white;">
     <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Notification Management</h1>
+            <h1 class="mb-1 text-white fw-bold" style="font-size: 1.75rem;">Notification Hub</h1>
             <p class="text-white opacity-90 mb-0">Broadcast announcements and important alerts to students</p>
         </div>
         <button class="btn btn-light rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#addNotifModal">
@@ -15,140 +19,70 @@
     </div>
 </div>
 
-<!-- Filter -->
 <!-- Filter Bar -->
 <div class="ef-card-redesign mb-4 animate-in delay-1">
     <div class="card-body p-3 d-flex flex-column flex-md-row gap-3 align-items-md-center">
         <div class="position-relative flex-grow-1">
             <i class="bi bi-search position-absolute" style="left: 1rem; top: 50%; transform: translateY(-50%); color: #64748b;"></i>
-            <input type="text" class="form-control ps-5 rounded-pill border-light" style="background: #f8fafc;" placeholder="Search notifications by title...">
+            <input type="text" id="searchInput" class="form-control ps-5 rounded-pill border-light" style="background: #f8fafc;" placeholder="Search notifications by title..." onkeyup="filterNotifs()">
         </div>
         <div class="d-flex gap-2">
-            <select class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;">
-                <option selected>All Types</option>
-                <option>Announcement</option>
-                <option>Exam</option>
-                <option>Assignment</option>
+            <select id="typeFilter" class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;" onchange="filterNotifs()">
+                <option value="">All Types</option>
+                <option value="Announcement">Announcement</option>
+                <option value="Exam">Exam</option>
+                <option value="Assignment">Assignment</option>
             </select>
-            <select class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;">
-                <option selected>All Priority</option>
-                <option>High</option>
-                <option>Medium</option>
-                <option>Low</option>
+            <select id="stdFilter" class="form-select rounded-pill border-light" style="min-width: 140px; background-color: #f8fafc;" onchange="filterNotifs()">
+                <option value="">All Standards</option>
+                @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                {
+                    <option value="@std.Name">@std.Name</option>
+                }
             </select>
         </div>
     </div>
 </div>
 
 <!-- Notification List -->
-<div class="animate-in delay-2">
-    <!-- Notification 1 – High Priority -->
-    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #ef4444 !important;">
-        <div class="card-body p-4 d-flex align-items-start gap-4">
-            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(239, 68, 68, 0.1); color: #ef4444;">
-                <i class="bi bi-exclamation-triangle-fill fs-4"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                    <h6 class="fw-bold text-dark mb-0">Mid-term Examination Schedule</h6>
-                    <span class="status-badge-redesign" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">High Priority</span>
-                    <span class="status-badge-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Exam</span>
+<div class="animate-in delay-2" id="notifList">
+    @{ int delay = 1; }
+    @foreach (var item in Model)
+    {
+        <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm notif-item" 
+             style="border-left-color: @(item.Type == "Exam" ? "#ef4444" : (item.Type == "Assignment" ? "#f59e0b" : "#3b82f6")) !important;"
+             data-title="@item.Title.ToLower()"
+             data-type="@item.Type"
+             data-standard="@(item.Standard?.Name ?? "All Standards")">
+            <div class="card-body p-4 d-flex align-items-start gap-4">
+                <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" 
+                     style="width: 50px; height: 50px; background: @(item.Type == "Exam" ? "rgba(239,68,68,0.1)" : (item.Type == "Assignment" ? "rgba(245,158,11,0.1)" : "rgba(59,130,246,0.1)")); color: @(item.Type == "Exam" ? "#ef4444" : (item.Type == "Assignment" ? "#f59e0b" : "#3b82f6"));">
+                    <i class="bi @(item.Type == "Exam" ? "bi-exclamation-triangle-fill" : (item.Type == "Assignment" ? "bi-file-earmark-text-fill" : "bi-megaphone-fill")) fs-4"></i>
                 </div>
-                <p class="text-muted small mb-3 lh-base">
-                    Mid-term examinations will begin from March 1st. Students must carry their hall tickets. Check the detailed schedule on the notice board.
-                </p>
-                <div class="d-flex align-items-center gap-4 small text-muted">
-                    <span><i class="bi bi-calendar3 me-1"></i>Feb 15, 2026</span>
-                    <span><i class="bi bi-mortarboard me-1"></i>All Standards</span>
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                        <h6 class="fw-bold text-dark mb-0">@item.Title</h6>
+                        <span class="status-badge-redesign" style="background: rgba(100, 116, 139, 0.1); color: #64748b;">@item.Type</span>
+                    </div>
+                    <p class="text-muted small mb-3 lh-base">@item.Message</p>
+                    <div class="d-flex align-items-center gap-4 small text-muted">
+                        <span><i class="bi bi-calendar3 me-1"></i>@item.CreatedAt.ToString("dd MMM yyyy")</span>
+                        <span><i class="bi bi-mortarboard me-1"></i>@(item.Standard?.Name ?? "All Standards")</span>
+                    </div>
                 </div>
-            </div>
-            <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('Mid-term Examination Schedule','Mid-term examinations will begin from March 1st. Students must carry their hall tickets. Check the detailed schedule on the notice board.','Exam','High','all')"><i class="bi bi-pencil"></i></button>
-                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
+                <div class="d-flex gap-1 flex-shrink-0">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('@item.Id', '@item.Title', '@item.Message', '@item.Type', '@item.StandardId')"><i class="bi bi-pencil"></i></button>
+                    <form asp-action="Delete" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="return confirm('Delete notification?')">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-
-    <!-- Notification 2 – Medium Priority -->
-    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #f59e0b !important;">
-        <div class="card-body p-4 d-flex align-items-start gap-4">
-            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
-                <i class="bi bi-megaphone-fill fs-4"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                    <h6 class="fw-bold text-dark mb-0">New Study Materials Available</h6>
-                    <span class="status-badge-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Medium Priority</span>
-                    <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">Announcement</span>
-                </div>
-                <p class="text-muted small mb-3 lh-base">
-                    New study materials for Physics and Chemistry have been uploaded. Students can download them from the Materials section.
-                </p>
-                <div class="d-flex align-items-center gap-4 small text-muted">
-                    <span><i class="bi bi-calendar3 me-1"></i>Feb 12, 2026</span>
-                    <span><i class="bi bi-mortarboard me-1"></i>11th, 12th</span>
-                </div>
-            </div>
-            <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('New Study Materials Available','New study materials for Physics and Chemistry have been uploaded.','Announcement','Medium','11th,12th')"><i class="bi bi-pencil"></i></button>
-                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Notification 3 – Low Priority -->
-    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #3b82f6 !important;">
-        <div class="card-body p-4 d-flex align-items-start gap-4">
-            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
-                <i class="bi bi-info-circle-fill fs-4"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                    <h6 class="fw-bold text-dark mb-0">Holiday Notice – Republic Day</h6>
-                    <span class="status-badge-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">Low Priority</span>
-                    <span class="status-badge-redesign" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;">Announcement</span>
-                </div>
-                <p class="text-muted small mb-3 lh-base">
-                    School will remain closed on January 26th for Republic Day. Regular classes will resume on January 27th.
-                </p>
-                <div class="d-flex align-items-center gap-4 small text-muted">
-                    <span><i class="bi bi-calendar3 me-1"></i>Jan 24, 2026</span>
-                    <span><i class="bi bi-mortarboard me-1"></i>All Standards</span>
-                </div>
-            </div>
-            <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('Holiday Notice – Republic Day','School will remain closed on January 26th for Republic Day.','Announcement','Low','all')"><i class="bi bi-pencil"></i></button>
-                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Notification 4 – Medium Priority -->
-    <div class="ef-card-redesign mb-3 transform-hover border-start border-4 shadow-sm" style="border-left-color: #06b6d4 !important;">
-        <div class="card-body p-4 d-flex align-items-start gap-4">
-            <div class="rounded-pill d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background: rgba(6, 182, 212, 0.1); color: #06b6d4;">
-                <i class="bi bi-file-earmark-text-fill fs-4"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
-                    <h6 class="fw-bold text-dark mb-0">Assignment Deadline Extended</h6>
-                    <span class="status-badge-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Medium Priority</span>
-                    <span class="status-badge-redesign" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;">Assignment</span>
-                </div>
-                <p class="text-muted small mb-3 lh-base">
-                    The deadline for the Mathematics assignment has been extended to February 25th.
-                </p>
-                <div class="d-flex align-items-center gap-4 small text-muted">
-                    <span><i class="bi bi-calendar3 me-1"></i>Feb 16, 2026</span>
-                    <span><i class="bi bi-mortarboard me-1"></i>11th Standard</span>
-                </div>
-            </div>
-            <div class="d-flex gap-1 flex-shrink-0">
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openEditNotif('Assignment Deadline Extended','The deadline for the Mathematics assignment has been extended.','Assignment','Medium','11th')"><i class="bi bi-pencil"></i></button>
-                <button class="btn btn-sm btn-outline-danger rounded-pill px-2" data-bs-toggle="modal" data-bs-target="#deleteNotifModal"><i class="bi bi-trash"></i></button>
-            </div>
-        </div>
-    </div>
+        delay++;
+    }
 </div>
 
 <!-- Create Notification Modal -->
@@ -156,57 +90,45 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 rounded-4 shadow-lg">
             <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold">Create Notification</h5><button type="button" class="btn-close"
-                                                                                data-bs-dismiss="modal"></button>
+                <h5 class="modal-title fw-bold">Create Notification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Title</label><input type="text"
-                                                                            class="form-control" placeholder="Notification title">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Message</label><textarea class="form-control"
-                                                                                 rows="3" placeholder="Notification message"></textarea>
-                </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Type</label><select class="form-select">
-                            <option>Announcement</option>
-                            <option>Exam</option>
-                            <option>Assignment</option>
-                        </select>
+            <form asp-action="Create" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title</label>
+                        <input type="text" name="Title" class="form-control" placeholder="Notification title" required>
                     </div>
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Priority</label><select class="form-select">
-                            <option>Low</option>
-                            <option selected>Medium</option>
-                            <option>High</option>
-                        </select>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Message</label>
+                        <textarea name="Message" class="form-control" rows="3" placeholder="Notification message" required></textarea>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Target Standards</label>
-                    <div class="d-flex flex-wrap gap-2">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="allStd"
-                                   checked><label class="form-check-label" for="allStd">All</label>
+                    <div class="row g-3 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Type</label>
+                            <select name="Type" class="form-select" required>
+                                <option value="Announcement">Announcement</option>
+                                <option value="Exam">Exam</option>
+                                <option value="Assignment">Assignment</option>
+                            </select>
                         </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="std10"><label class="form-check-label" for="std10">10th</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="std11"><label class="form-check-label" for="std11">11th</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" id="std12"><label class="form-check-label" for="std12">12th</label>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Target Standard</label>
+                            <select name="StandardId" class="form-select">
+                                <option value="0">All Standards</option>
+                                @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                                {
+                                    <option value="@std.Id">@std.Name</option>
+                                }
+                            </select>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
-                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #f59e0b, #ef4444); border: none;">Send Notification</button>
-            </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #f59e0b, #ef4444); border: none;">Send Notification</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
@@ -216,102 +138,82 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 rounded-4 shadow-lg">
             <div class="modal-header border-0 pb-0">
-                <h5 class="modal-title fw-bold">
-                    <i class="bi bi-pencil-square me-2 admin-primary-icon"></i>Edit Notification
-                </h5>
+                <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2 text-primary"></i>Edit Notification</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Title</label><input type="text"
-                                                                            class="form-control" id="editNotifTitle">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Message</label><textarea class="form-control"
-                                                                                 rows="3" id="editNotifMsg"></textarea>
-                </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Type</label><select class="form-select"
-                                                                                id="editNotifType">
-                            <option>Announcement</option>
-                            <option>Exam</option>
-                            <option>Assignment</option>
-                        </select>
+            <form asp-action="Edit" method="post">
+                <input type="hidden" name="Id" id="editNotifId" />
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title</label>
+                        <input type="text" name="Title" id="editNotifTitle" class="form-control" required>
                     </div>
-                    <div class="col-6">
-                        <label class="form-label fw-medium">Priority</label><select class="form-select" id="editNotifPriority">
-                            <option>Low</option>
-                            <option>Medium</option>
-                            <option>High</option>
-                        </select>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Message</label>
+                        <textarea name="Message" id="editNotifMsg" class="form-control" rows="3" required></textarea>
                     </div>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label fw-medium">Target Standards</label>
-                    <div class="d-flex flex-wrap gap-2">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox"
-                                   id="editAllStd"><label class="form-check-label" for="editAllStd">All</label>
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Type</label>
+                            <select name="Type" id="editNotifType" class="form-select" required>
+                                <option value="Announcement">Announcement</option>
+                                <option value="Exam">Exam</option>
+                                <option value="Assignment">Assignment</option>
+                            </select>
                         </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox"
-                                   id="editStd10"><label class="form-check-label" for="editStd10">10th</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox"
-                                   id="editStd11"><label class="form-check-label" for="editStd11">11th</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox"
-                                   id="editStd12"><label class="form-check-label" for="editStd12">12th</label>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Target Standard</label>
+                            <select name="StandardId" id="editNotifStd" class="form-select">
+                                <option value="0">All Standards</option>
+                                @foreach (var std in (IEnumerable<EduFlow.Models.StandardModel>)ViewBag.Standards)
+                                {
+                                    <option value="@std.Id">@std.Name</option>
+                                }
+                            </select>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer border-0 pt-0">
-                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
-                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" style="background: linear-gradient(to right, #6d28d9, #a855f7); border: none;">Save Changes</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Delete Confirmation Modal -->
-<div class="modal fade" id="deleteNotifModal" tabindex="-1">
-    <div class="modal-dialog modal-sm modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4 shadow-lg">
-            <div class="modal-body text-center py-4">
-                <div class="delete-icon-box">
-                    <i class="bi bi-trash-fill fs-4 text-danger"></i>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm">Update Notification</button>
                 </div>
-                <h6 class="fw-bold mb-1">Delete Notification?</h6>
-                <p class="text-muted small mb-3">This action cannot be undone.</p>
-                <div class="d-flex gap-2 justify-content-center">
-                    <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-                    <button class="btn btn-danger btn-sm">Delete</button>
-                </div>
-            </div>
+            </form>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <script>
-         function openEditNotif(title, message, type, priority, targets) {
+        function filterNotifs() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const typeFill = document.getElementById('typeFilter').value;
+            const stdFill = document.getElementById('stdFilter').value;
+            const items = document.querySelectorAll('.notif-item');
+
+            items.forEach(item => {
+                const title = item.getAttribute('data-title');
+                const type = item.getAttribute('data-type');
+                const standard = item.getAttribute('data-standard');
+
+                const matchesQuery = title.includes(query);
+                const matchesType = typeFill === "" || type === typeFill;
+                const matchesStd = stdFill === "" || standard === stdFill || (stdFill !== "" && standard === "All Standards");
+
+                if (matchesQuery && matchesType && matchesStd) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        function openEditNotif(id, title, msg, type, stdId) {
+            document.getElementById('editNotifId').value = id;
             document.getElementById('editNotifTitle').value = title;
-            document.getElementById('editNotifMsg').value = message;
-            const typeSel = document.getElementById('editNotifType');
-            const priSel = document.getElementById('editNotifPriority');
-            for (let o of typeSel.options) { if (o.text === type) { typeSel.value = o.value; break; } }
-            for (let o of priSel.options) { if (o.text === priority) { priSel.value = o.value; break; } }
-            // Set target checkboxes
-            document.getElementById('editAllStd').checked = targets === 'all';
-            document.getElementById('editStd10').checked = targets.includes('10th');
-            document.getElementById('editStd11').checked = targets.includes('11th');
-            document.getElementById('editStd12').checked = targets.includes('12th');
+            document.getElementById('editNotifMsg').value = msg;
+            document.getElementById('editNotifType').value = type;
+            document.getElementById('editNotifStd').value = stdId || "0";
             new bootstrap.Modal(document.getElementById('editNotifModal')).show();
         }
     </script>
 }
-

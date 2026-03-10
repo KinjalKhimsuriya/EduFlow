@@ -1,4 +1,4 @@
-﻿@{
+@{
     Layout = null;
 }
 
@@ -157,18 +157,24 @@
                 <div class="text-center mb-10">
                     <h3 class="text-2xl font-bold text-slate-800 mb-2 underline decoration-indigo-500 decoration-4 underline-offset-8">Admin Access</h3>
                     <p class="text-slate-500 text-sm font-medium">Verify your administrative identity</p>
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="mt-4 p-3 bg-red-50 border border-red-100 text-red-600 text-xs rounded-xl font-bold uppercase tracking-wider">
+                            <i class="fas fa-exclamation-circle mr-2"></i> @ViewBag.Error
+                        </div>
+                    }
                 </div>
 
-                <form onsubmit="handleLogin(event, 'admin')" class="space-y-6">
+                <form asp-action="Login" method="post" class="space-y-6">
                     <div class="space-y-2">
                         <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">System ID / Email</label>
-                        <input type="text" placeholder="admin.001@eduflow.sys"
+                        <input type="text" name="username" placeholder="admin" required
                                class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-4 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition outline-none text-slate-700 text-sm font-medium">
                     </div>
 
                     <div class="space-y-2">
                         <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Secure Key</label>
-                        <input type="password" placeholder="••••••••••••"
+                        <input type="password" name="password" placeholder="••••••••••••" required
                                class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl px-4 py-4 focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition outline-none text-slate-700 text-sm font-medium">
                     </div>
 

@@ -5,17 +5,17 @@ namespace EduFlow.Models
 {
     public class AssignmentModel
     {
-        public int Id { get; set; }
+        public int? Id { get; set; }
 
         [Required]
         public int CourseId { get; set; }
         
         [ForeignKey("CourseId")]
-        public virtual CourseModel Course { get; set; }
+        public virtual CourseModel? Course { get; set; }
 
         [Required]
         [StringLength(200)]
-        public string Title { get; set; }
+        public string Title { get; set; } = string.Empty;
 
         public string? Description { get; set; }
 
@@ -27,6 +27,6 @@ namespace EduFlow.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        public virtual ICollection<SubmissionModel> Submissions { get; set; } = new List<SubmissionModel>();
+        public virtual ICollection<SubmissionModel>? Submissions { get; set; } = new List<SubmissionModel>();
     }
 }

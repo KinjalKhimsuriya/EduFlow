@@ -1,4 +1,6 @@
-﻿
+@model IEnumerable<EduFlow.Models.NotificationModel>
+@using System.Linq
+@using EduFlow.Models
 @{
     ViewData["Title"] = "Notifications - EduFlow Student";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
@@ -13,108 +15,33 @@
 
 <div class="ef-card-redesign animate-in delay-1">
     <div class="card-body p-0">
-        <!-- High Priority -->
-        <div class="ef-notification-item priority-high d-flex align-items-start gap-3 p-4 border-bottom">
-            <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-exclamation-triangle-fill fs-5"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-bold mb-0">Mid-term Examination Schedule</h6>
-                    <span class="status-badge-redesign status-overdue px-2 py-0">High Priority</span>
+        @foreach (var item in Model)
+        {
+            <div class="ef-notification-item d-flex align-items-start gap-3 p-4 border-bottom">
+                <div class="rounded-pill p-3 flex-shrink-0" 
+                     style="background: @(item.Type == "Alert" ? "rgba(239, 68, 68, 0.1)" : (item.Type == "Event" ? "rgba(59, 130, 246, 0.1)" : "rgba(245, 158, 11, 0.1)")); color: @(item.Type == "Alert" ? "#ef4444" : (item.Type == "Event" ? "#3b82f6" : "#f59e0b")); width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                    <i class="bi @(item.Type == "Alert" ? "bi-exclamation-triangle-fill" : (item.Type == "Event" ? "bi-calendar-event-fill" : "bi-megaphone-fill")) fs-5"></i>
                 </div>
-                <p class="text-muted mb-2">
-                    Mid-term examinations will begin from March 1st. Students must
-                    carry their hall tickets. Check the detailed schedule on the notice board.
-                </p>
-                <div class="d-flex align-items-center gap-3">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 15, 2026</small>
-                    <small class="text-muted"><i class="bi bi-clock me-1"></i>10:30 AM</small>
-                </div>
-            </div>
-            <button class="btn btn-sm btn-light rounded-circle shadow-sm notif-dismiss" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-x fs-5"></i></button>
-        </div>
-        <!-- Medium -->
-        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3 p-4 border-bottom">
-            <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-megaphone-fill fs-5"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-bold mb-0">New Study Materials Available</h6>
-                    <span class="status-badge-redesign px-2 py-0" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Medium</span>
-                </div>
-                <p class="text-muted mb-2">
-                    New study materials for Physics and Chemistry have been
-                    uploaded for 11th Standard.
-                </p>
-                <div class="d-flex align-items-center gap-3">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 12, 2026</small>
-                    <small class="text-muted"><i class="bi bi-clock me-1"></i>2:15 PM</small>
+                <div class="flex-grow-1">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <h6 class="fw-bold mb-0">@item.Title</h6>
+                        <span class="status-badge-redesign px-2 py-0" style="background: rgba(100, 116, 139, 0.1); color: #64748b;">@item.Type</span>
+                    </div>
+                    <p class="text-muted mb-2">@item.Message</p>
+                    <div class="d-flex align-items-center gap-3">
+                        <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>@item.CreatedAt.ToString("MMM dd, yyyy")</small>
+                        <span class="text-muted"><i class="bi bi-clock me-1"></i> @item.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</span>
+                    </div>
                 </div>
             </div>
-            <button class="btn btn-sm btn-light rounded-circle shadow-sm notif-dismiss" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-x fs-5"></i></button>
-        </div>
-        <!-- Medium -->
-        <div class="ef-notification-item priority-medium d-flex align-items-start gap-3 p-4 border-bottom">
-            <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(147, 51, 234, 0.1); color: #9333ea; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-file-earmark-text-fill fs-5"></i>
+        }
+        @if (!Model.Any())
+        {
+            <div class="p-5 text-center">
+                <i class="bi bi-bell-slash text-muted fs-1 mb-3 d-block"></i>
+                <p class="text-muted">No new notifications for you.</p>
             </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-bold mb-0">Assignment Deadline Extended</h6>
-                    <span class="status-badge-redesign px-2 py-0" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">Medium</span>
-                </div>
-                <p class="text-muted mb-2">
-                    The deadline for the Mathematics assignment has been extended
-                    to February 25th.
-                </p>
-                <div class="d-flex align-items-center gap-3">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Feb 16, 2026</small>
-                    <small class="text-muted"><i class="bi bi-clock me-1"></i>9:00 AM</small>
-                </div>
-            </div>
-            <button class="btn btn-sm btn-light rounded-circle shadow-sm notif-dismiss" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-x fs-5"></i></button>
-        </div>
-        <!-- Low -->
-        <div class="ef-notification-item priority-low d-flex align-items-start gap-3 p-4 border-bottom">
-            <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(37, 99, 235, 0.1); color: #2563eb; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-info-circle-fill fs-5"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-bold mb-0">Holiday Notice â€“ Republic Day</h6>
-                    <span class="status-badge-redesign status-graded px-2 py-0">Low</span>
-                </div>
-                <p class="text-muted mb-2">School will remain closed on January 26th for Republic Day.</p>
-                <div class="d-flex align-items-center gap-3">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Jan 24, 2026</small>
-                    <small class="text-muted"><i class="bi bi-clock me-1"></i>11:00 AM</small>
-                </div>
-            </div>
-            <button class="btn btn-sm btn-light rounded-circle shadow-sm notif-dismiss" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-x fs-5"></i></button>
-        </div>
-        <!-- Low -->
-        <div class="ef-notification-item priority-low d-flex align-items-start gap-3 p-4">
-            <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(16, 185, 129, 0.1); color: #10b981; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                <i class="bi bi-trophy-fill fs-5"></i>
-            </div>
-            <div class="flex-grow-1">
-                <div class="d-flex align-items-center gap-2 mb-1">
-                    <h6 class="fw-bold mb-0">Annual Day Celebration</h6>
-                    <span class="status-badge-redesign status-graded px-2 py-0">Low</span>
-                </div>
-                <p class="text-muted mb-2">
-                    Annual day celebrations will be held on March 15th. All
-                    students are invited to participate.
-                </p>
-                <div class="d-flex align-items-center gap-3">
-                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>Jan 20, 2026</small>
-                    <small class="text-muted"><i class="bi bi-clock me-1"></i>3:30 PM</small>
-                </div>
-            </div>
-            <button class="btn btn-sm btn-light rounded-circle shadow-sm notif-dismiss" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-x fs-5"></i></button>
-        </div>
+        }
     </div>
 </div>
 

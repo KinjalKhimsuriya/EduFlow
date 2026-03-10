@@ -1,4 +1,5 @@
-﻿
+@using System.Linq
+@using EduFlow.Models
 @{
     ViewData["Title"] = "Student Dashboard - EduFlow";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
@@ -9,8 +10,8 @@
     <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
         <div class="student-welcome-info">
             <p class="mb-1 small opacity-75"><i class="bi bi-stars me-1"></i> Student Dashboard</p>
-            <h1 class="mb-1 text-white">Welcome back, student1! 👋</h1>
-            <p class="text-white">Class 11 • Keep up the great work!</p>
+            <h1 class="mb-1 text-white">Welcome back, @ViewBag.StudentName! 👋</h1>
+            <p class="text-white">@ViewBag.StandardName • Keep up the great work!</p>
         </div>
         <div class="d-flex gap-2 student-quick-actions">
             <a asp-action="StudentMaterials" asp-controller="Materials" class="btn btn-light">
@@ -32,7 +33,7 @@
         <div class="ef-stat-card-redesign">
             <div class="stat-icon-redesign" style="background: rgba(8, 145, 178, 0.1); color: #0891b2;"><i class="bi bi-book"></i></div>
             <div>
-                <div class="fw-bold fs-5">2</div>
+                <div class="fw-bold fs-5">@ViewBag.TotalSubjects</div>
                 <div class="small text-muted">Subjects</div>
             </div>
         </div>
@@ -41,7 +42,7 @@
         <div class="ef-stat-card-redesign">
             <div class="stat-icon-redesign" style="background: rgba(37, 99, 235, 0.1); color: #2563eb;"><i class="bi bi-file-earmark-text"></i></div>
             <div>
-                <div class="fw-bold fs-5">2</div>
+                <div class="fw-bold fs-5">@ViewBag.TotalMaterials</div>
                 <div class="small text-muted">Materials</div>
             </div>
         </div>
@@ -50,8 +51,8 @@
         <div class="ef-stat-card-redesign">
             <div class="stat-icon-redesign" style="background: rgba(147, 51, 234, 0.1); color: #9333ea;"><i class="bi bi-bar-chart"></i></div>
             <div>
-                <div class="fw-bold fs-5">2</div>
-                <div class="small text-muted">of 3 Assignments</div>
+                <div class="fw-bold fs-5">@ViewBag.TotalAssignments</div>
+                <div class="small text-muted">Assignments</div>
             </div>
         </div>
     </div>
@@ -59,7 +60,7 @@
         <div class="ef-stat-card-redesign">
             <div class="stat-icon-redesign" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="bi bi-clipboard-check"></i></div>
             <div>
-                <div class="fw-bold fs-5">1</div>
+                <div class="fw-bold fs-5">0</div>
                 <div class="small text-muted">Exams Taken</div>
             </div>
         </div>
@@ -181,29 +182,24 @@
     </div>
     <div class="card-body p-4">
         <div class="row g-3">
-            <div class="col-md-6">
-                <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4">
-                    <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #3b82f6;"></i></div>
-                    <div>
-                        <div class="fw-bold">C++</div>
-                        <div class="text-muted small">mathematics</div>
-                        <div class="text-muted smaller">Feb 17, 2026</div>
-                    </div>
+            @foreach (var m in (IEnumerable<EduFlow.Models.MaterialModel>)ViewBag.RecentMaterials)
+            {
+                <div class="col-md-6">
+                    <a href="@m.FileUrl" target="_blank" class="text-decoration-none">
+                        <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4">
+                            <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #3b82f6;"></i></div>
+                            <div>
+                                <div class="fw-bold text-dark">@m.Title</div>
+                                <div class="text-muted small">@m.Subject</div>
+                                <div class="text-muted smaller">@m.CreatedAt.ToString("MMM dd, yyyy")</div>
+                            </div>
+                        </div>
+                    </a>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4">
-                    <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #3b82f6;"></i></div>
-                    <div>
-                        <div class="fw-bold">Chapter 1 C#</div>
-                        <div class="text-muted small">science</div>
-                        <div class="text-muted smaller">Dec 24, 2025</div>
-                    </div>
-                </div>
-            </div>
+            }
         </div>
         <div class="text-center mt-4">
-            <a href="#" class="small text-decoration-none fw-bold">View All Materials <i class="bi bi-chevron-right ms-1"></i></a>
+            <a asp-action="StudentMaterials" asp-controller="Materials" class="small text-decoration-none fw-bold">View All Materials <i class="bi bi-chevron-right ms-1"></i></a>
         </div>
     </div>
 </div>
@@ -220,51 +216,36 @@
     </div>
     <div class="card-body p-4">
         <div class="row g-3 text-start">
-            <!-- Assignment 1 -->
-            <div class="col-md-4">
-                <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4 flex-column align-items-start text-start">
-                    <div class="d-flex gap-3 w-100">
-                        <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #ef4444;"></i></div>
-                        <div class="flex-grow-1">
-                            <div class="fw-bold">chapter 1</div>
-                            <div class="text-muted small">science</div>
-                            <div class="text-muted smaller">Due: Feb 18, 2026 • 20 marks</div>
+            @foreach (var a in (IEnumerable<EduFlow.Models.AssignmentModel>)ViewBag.RecentAssignments)
+            {
+                <div class="col-md-4">
+                    <a href="@a.FileUrl" target="_blank" class="text-decoration-none">
+                        <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4 flex-column align-items-start text-start">
+                            <div class="d-flex gap-3 w-100">
+                                <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #ef4444;"></i></div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold text-dark">@a.Title</div>
+                                    <div class="text-muted small">@a.Course.Title</div>
+                                    <div class="text-muted smaller">Due: @a.DueDate.ToString("MMM dd, yyyy") • @a.MaxScore marks</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 w-100">
+                                @if (a.DueDate < DateTime.Now)
+                                {
+                                    <span class="status-badge-redesign status-overdue d-inline-block px-3 py-2 small fw-bold"><i class="bi bi-clock-fill me-2"></i>Overdue</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge-redesign status-graded d-inline-block px-3 py-2 small fw-bold" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="bi bi-clock me-2"></i>Pending</span>
+                                }
+                            </div>
                         </div>
-                    </div>
-                    <div class="mt-4 w-100"><span class="status-badge-redesign status-graded d-inline-block px-3 py-2 small fw-bold"><i class="bi bi-check-circle-fill me-2"></i>Graded: 18/20</span></div>
+                    </a>
                 </div>
-            </div>
-            <!-- Assignment 2 -->
-            <div class="col-md-4">
-                <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4 flex-column align-items-start text-start">
-                    <div class="d-flex gap-3 w-100">
-                        <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #ef4444;"></i></div>
-                        <div class="flex-grow-1">
-                            <div class="fw-bold">Chapter 1</div>
-                            <div class="text-muted small">mathematics</div>
-                            <div class="text-muted smaller">Due: Feb 28, 2026 • 20 marks</div>
-                        </div>
-                    </div>
-                    <div class="mt-4 w-100"><span class="status-badge-redesign status-graded d-inline-block px-3 py-2 small fw-bold"><i class="bi bi-check-circle-fill me-2"></i>Graded: 19/20</span></div>
-                </div>
-            </div>
-            <!-- Assignment 3 -->
-            <div class="col-md-4">
-                <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4 flex-column align-items-start text-start">
-                    <div class="d-flex gap-3 w-100">
-                        <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-text" style="color: #ef4444;"></i></div>
-                        <div class="flex-grow-1">
-                            <div class="fw-bold">chapter 3</div>
-                            <div class="text-muted small">science</div>
-                            <div class="text-muted smaller">Due: Feb 22, 2026 • 20 marks</div>
-                        </div>
-                    </div>
-                    <div class="mt-4 w-100"><span class="status-badge-redesign status-overdue d-inline-block px-3 py-2 small fw-bold"><i class="bi bi-clock-fill me-2"></i>Overdue</span></div>
-                </div>
-            </div>
+            }
         </div>
         <div class="text-center mt-5">
-            <a href="#" class="small text-decoration-none fw-bold">View All Assignments <i class="bi bi-chevron-right ms-1"></i></a>
+            <a asp-action="StudentAssignments" asp-controller="Assignments" class="small text-decoration-none fw-bold">View All Assignments <i class="bi bi-chevron-right ms-1"></i></a>
         </div>
     </div>
 </div>

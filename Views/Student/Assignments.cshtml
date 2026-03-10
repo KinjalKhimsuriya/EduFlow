@@ -1,4 +1,6 @@
-﻿
+@model IEnumerable<EduFlow.Models.AssignmentModel>
+@using System.Linq
+@using EduFlow.Models
 @{
     ViewData["Title"] = "Assignments - EduFlow Student";
     Layout = "~/Views/Shared/_StudentLayout.cshtml";
@@ -16,144 +18,101 @@
     <div class="card-body p-3 d-flex flex-wrap gap-3 align-items-center">
         <div class="position-relative flex-grow-1 search-container">
             <i class="bi bi-search position-absolute search-icon" style="top: 50%; transform: translateY(-50%); left: 1rem; color: #64748b;"></i>
-            <input type="text" class="form-control ps-5 rounded-pill border-light shadow-sm" style="background: #f8fafc;" placeholder="Search assignments...">
+            <input type="text" id="searchInput" class="form-control ps-5 rounded-pill border-light shadow-sm" style="background: #f8fafc;" placeholder="Search assignments..." onkeyup="filterAssignments()">
         </div>
-        <select class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;">
-            <option selected>All Subjects</option>
-            <option>Mathematics</option>
-            <option>Physics</option>
-            <option>Chemistry</option>
-            <option>English</option>
-        </select>
-        <select class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;">
-            <option selected>All Status</option>
-            <option>Pending</option>
-            <option>Submitted</option>
-            <option>Graded</option>
-            <option>Overdue</option>
+        <select id="subjectFilter" class="form-select w-200px rounded-pill border-light shadow-sm" style="background: #f8fafc;" onchange="filterAssignments()">
+            <option value="">All Subjects</option>
+            @foreach (var subject in Model.Select(a => a.Course.Title).Distinct())
+            {
+                <option value="@subject">@subject</option>
+            }
         </select>
     </div>
 </div>
 
 <!-- Assignments List -->
-<div class="d-flex flex-column gap-3">
-    <!-- Pending Assignment -->
-    <div class="ef-card-redesign animate-in delay-1">
-        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(147, 51, 234, 0.1); color: #9333ea; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
-                </div>
-                <div>
-                    <h6 class="fw-bold mb-1">Trigonometry Worksheet</h6>
-                    <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span class="badge rounded-pill bg-light text-muted border">Mathematics</span>
-                        <span>•</span>
-                        <span>Due: Feb 22, 2026</span>
-                        <span>•</span>
-                        <span>50 marks</span>
+<div class="d-flex flex-column gap-3" id="assignmentsList">
+    @{ int delay = 1; }
+    @foreach (var item in Model)
+    {
+        bool isOverdue = item.DueDate < DateTime.Now;
+        <div class="ef-card-redesign animate-in delay-@delay assignment-item" data-title="@item.Title.ToLower()" data-subject="@item.Course.Title">
+            <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(147, 51, 234, 0.1); color: #9333ea; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-file-earmark-text-fill fs-5"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">@item.Title</h6>
+                        <span class="badge bg-student-light student-primary-text rounded-pill me-2">@item.Course.Title</span>
+                        <span class="badge bg-light text-muted border rounded-pill">@item.Course.Standard.Name</span>
+                        <div class="d-flex flex-wrap gap-2 small text-muted">
+                            <span>•</span>
+                            <div class="small text-muted"><i class="bi bi-calendar3 me-1"></i> Assigned: @item.CreatedAt.ToString("dd MMM yyyy")</div>
+                            <span>•</span>
+                            <span class="@(isOverdue ? "text-danger fw-bold" : "")">Due: @item.DueDate.ToString("MMM dd, yyyy")</span>
+                            <span>•</span>
+                            <span>@item.MaxScore marks</span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="d-flex align-items-center gap-3">
-                <span class="status-badge-redesign px-3 py-1" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="bi bi-clock me-1"></i>Pending</span>
-                <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#submitModal">
-                    Submit <i class="bi bi-arrow-right ms-1"></i>
-                </button>
+                <div class="d-flex align-items-center gap-3">
+                    @if (!string.IsNullOrEmpty(item.FileUrl))
+                    {
+                        <a href="@item.FileUrl" class="btn btn-sm btn-outline-student rounded-pill px-3" download>
+                            <i class="bi bi-download me-1"></i> Template
+                        </a>
+                    }
+                    @if (isOverdue)
+                    {
+                        <span class="status-badge-redesign px-3 py-1 status-overdue">
+                            <i class="bi bi-exclamation-circle me-1"></i>Overdue
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="status-badge-redesign px-3 py-1" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;"><i class="bi bi-clock me-1"></i>Pending</span>
+                    }
+                    <a href="@item.FileUrl" target="_blank" class="btn btn-primary rounded-pill px-4 fw-bold shadow-sm @(string.IsNullOrEmpty(item.FileUrl) ? "disabled" : "")">
+                        View <i class="bi bi-eye ms-1"></i>
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-    <!-- Submitted -->
-    <div class="ef-card-redesign animate-in delay-2">
-        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(8, 145, 178, 0.1); color: #0891b2; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
-                </div>
-                <div>
-                    <h6 class="fw-bold mb-1">Newton's Laws Lab Report</h6>
-                    <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span class="badge rounded-pill bg-light text-muted border">Physics</span>
-                        <span>•</span>
-                        <span>Due: Feb 18, 2026</span>
-                        <span>•</span>
-                        <span>100 marks</span>
-                    </div>
-                </div>
-            </div>
-            <span class="status-badge-redesign px-3 py-1" style="background: rgba(37, 99, 235, 0.1); color: #2563eb;"><i class="bi bi-check2 me-1"></i>Submitted</span>
+        delay++;
+    }
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-file-earmark-text text-muted fs-1 mb-3 d-block"></i>
+            <p class="text-muted">No assignments assigned to you yet.</p>
         </div>
-    </div>
-    <!-- Graded -->
-    <div class="ef-card-redesign animate-in delay-3">
-        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(37, 99, 235, 0.1); color: #2563eb; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
-                </div>
-                <div>
-                    <h6 class="fw-bold mb-1">Quadratic Equations Practice</h6>
-                    <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span class="badge rounded-pill bg-light text-muted border">Mathematics</span>
-                        <span>•</span>
-                        <span>Due: Feb 15, 2026</span>
-                        <span>•</span>
-                        <span>50 marks</span>
-                    </div>
-                </div>
-            </div>
-            <span class="status-badge-redesign status-graded px-3 py-1">
-                <i class="bi bi-check-circle me-1"></i>Graded: 42/50
-            </span>
-        </div>
-    </div>
-    <!-- Graded 2 -->
-    <div class="ef-card-redesign animate-in delay-4">
-        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(16, 185, 129, 0.1); color: #10b981; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
-                </div>
-                <div>
-                    <h6 class="fw-bold mb-1">Chemical Bonding Worksheet</h6>
-                    <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span class="badge rounded-pill bg-light text-muted border">Chemistry</span>
-                        <span>•</span>
-                        <span>Due: Feb 10, 2026</span>
-                        <span>•</span>
-                        <span>30 marks</span>
-                    </div>
-                </div>
-            </div>
-            <span class="status-badge-redesign status-graded px-3 py-1">
-                <i class="bi bi-check-circle me-1"></i>Graded: 22/30
-            </span>
-        </div>
-    </div>
-    <!-- Overdue -->
-    <div class="ef-card-redesign animate-in delay-4">
-        <div class="card-body p-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-3">
-                <div class="rounded-pill p-3 flex-shrink-0" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;">
-                    <i class="bi bi-file-earmark-text-fill fs-5"></i>
-                </div>
-                <div>
-                    <h6 class="fw-bold mb-1">Essay Writing – My Inspiration</h6>
-                    <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span class="badge rounded-pill bg-light text-muted border">English</span>
-                        <span>•</span>
-                        <span>Due: Feb 5, 2026</span>
-                        <span>•</span>
-                        <span>50 marks</span>
-                    </div>
-                </div>
-            </div>
-            <span class="status-badge-redesign status-overdue px-3 py-1">
-                <i class="bi bi-exclamation-circle me-1"></i>Overdue
-            </span>
-        </div>
-    </div>
+    }
 </div>
+
+@section Scripts {
+    <script>
+        function filterAssignments() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const subject = document.getElementById('subjectFilter').value;
+            const items = document.querySelectorAll('.assignment-item');
+
+            items.forEach(item => {
+                const title = item.getAttribute('data-title');
+                const itemSubject = item.getAttribute('data-subject');
+
+                const matchesQuery = title.includes(query);
+                const matchesSubject = subject === "" || itemSubject === subject;
+
+                if (matchesQuery && matchesSubject) {
+                    item.style.display = "";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+    </script>
+}
 
 <div class="modal fade" id="submitModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
