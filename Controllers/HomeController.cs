@@ -3,6 +3,7 @@ using EduFlow.Models;
 using Microsoft.AspNetCore.Mvc;
 using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 
 namespace EduFlow.Controllers
 {
@@ -10,11 +11,13 @@ namespace EduFlow.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly EduFlowDB _context;
+        private readonly IPasswordHasher<UserModel> _passwordHasher;
 
-        public HomeController(ILogger<HomeController> logger, EduFlowDB context)
+        public HomeController(ILogger<HomeController> logger, EduFlowDB context, IPasswordHasher<UserModel> passwordHasher)
         {
             _logger = logger;
             _context = context;
+            _passwordHasher = passwordHasher;
         }
 
         public IActionResult Index()
@@ -55,8 +58,9 @@ namespace EduFlow.Controllers
                 return View();
             }
 
-            // 2. Check password (Case-sensitive in C#)
-            if (user.PasswordHash != password)
+            // 2. Check password
+            var verificationResult = _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password);
+            if (verificationResult == PasswordVerificationResult.Failed)
             {
                 ViewBag.Error = "Incorrect password. Please try again.";
                 return View();
@@ -126,11 +130,11 @@ namespace EduFlow.Controllers
                 user = new UserModel
                 {
                     Username = student.Email,
-                    PasswordHash = password, // In production, use strong hashing
                     Role = "Student",
                     IsActive = true,
                     CreatedAt = DateTime.Now
                 };
+                user.PasswordHash = _passwordHasher.HashPassword(user, password);
                 _context.Users.Add(user);
                 await _context.SaveChangesAsync();
 
@@ -140,7 +144,7 @@ namespace EduFlow.Controllers
             else
             {
                 user = student.User;
-                user.PasswordHash = password;
+                user.PasswordHash = _passwordHasher.HashPassword(user, password);
                 user.IsActive = true;
                 _context.Update(user);
             }

@@ -4,6 +4,7 @@ using EduFlow.Models;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 
 namespace EduFlow.Controllers
 {
@@ -11,11 +12,13 @@ namespace EduFlow.Controllers
     {
         private readonly EduFlowDB _context;
         private readonly IWebHostEnvironment _hostEnvironment;
+        private readonly IPasswordHasher<UserModel> _passwordHasher;
 
-        public AdminController(EduFlowDB context, IWebHostEnvironment hostEnvironment)
+        public AdminController(EduFlowDB context, IWebHostEnvironment hostEnvironment, IPasswordHasher<UserModel> passwordHasher)
         {
             _context = context;
             _hostEnvironment = hostEnvironment;
+            _passwordHasher = passwordHasher;
         }
 
         private bool IsAdmin()
@@ -115,10 +118,10 @@ namespace EduFlow.Controllers
                     {
                         Username = student.Email.Split('@')[0],
                         Email = student.Email,
-                        PasswordHash = student.Password ?? "Student123",
                         Role = "Student",
                         IsActive = true
                     };
+                    user.PasswordHash = _passwordHasher.HashPassword(user, student.Password ?? "Student123");
                     _context.Users.Add(user);
                     await _context.SaveChangesAsync();
 
@@ -225,7 +228,7 @@ namespace EduFlow.Controllers
                         existing.User.Username = student.Email.Split('@')[0];
                         if (!string.IsNullOrEmpty(student.Password))
                         {
-                            existing.User.PasswordHash = student.Password;
+                            existing.User.PasswordHash = _passwordHasher.HashPassword(existing.User, student.Password);
                         }
                     }
 

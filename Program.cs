@@ -1,6 +1,8 @@
 using EduFlow.Database;
 using System;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using EduFlow.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,8 @@ builder.Services.AddControllersWithViews();
 //basic syntax: (parameter) => expression
 builder.Services.AddDbContext<EduFlowDB>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddScoped<IPasswordHasher<UserModel>, PasswordHasher<UserModel>>();
 
 builder.Services.AddSession(options =>
 {
@@ -45,7 +49,12 @@ using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     var context = services.GetRequiredService<EduFlowDB>();
-    await DbSeeder.SeedAsync(context);
+    
+    // Automatically apply any pending migrations
+    await context.Database.MigrateAsync();
+    
+    var hasher = services.GetRequiredService<IPasswordHasher<UserModel>>();
+    await DbSeeder.SeedAsync(context, hasher);
 }
 
 app.MapControllerRoute(
