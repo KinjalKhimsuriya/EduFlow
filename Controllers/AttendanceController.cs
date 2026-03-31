@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
+using Microsoft.AspNetCore.Http;
 using EduFlow.Models;
+using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class AttendanceController : Controller
     {
         private readonly EduFlowDB _context;
@@ -14,14 +17,9 @@ namespace EduFlow.Controllers
             _context = context;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
 
         public async Task<IActionResult> Index()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             ViewBag.Standards = await _context.Standards.ToListAsync();
             return View("../Admin/Attendance");
@@ -30,7 +28,6 @@ namespace EduFlow.Controllers
         [HttpGet]
         public async Task<IActionResult> GetStudentsByStandard(int standardId, DateTime date)
         {
-            if (!IsAdmin()) return Unauthorized();
 
             var students = await _context.Students
                 .Where(s => s.StandardId == standardId && s.Status == "Active")
@@ -52,7 +49,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> MarkAttendance([FromBody] AttendanceSubmission submission)
         {
-            if (!IsAdmin()) return Json(new { success = false, message = "Unauthorized" });
 
             if (submission == null || submission.Records == null || !submission.Records.Any())
             {

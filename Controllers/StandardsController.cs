@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
+using Microsoft.AspNetCore.Http;
 using EduFlow.Models;
+using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class StandardsController : Controller
     {
         private readonly EduFlowDB _context;
@@ -14,14 +17,8 @@ namespace EduFlow.Controllers
             _context = context;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
-
         public async Task<IActionResult> Index()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var standards = await _context.Standards.ToListAsync();
             return View("../Admin/Standards", standards);
@@ -30,7 +27,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(StandardModel standard)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             if (ModelState.IsValid)
             {
@@ -44,7 +40,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(StandardModel standard)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             if (ModelState.IsValid)
             {
@@ -57,7 +52,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var standard = await _context.Standards.FindAsync(id);
             if (standard != null)
@@ -81,7 +75,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> AddSubject(int standardId, string name)
         {
-            if (!IsAdmin()) return Json(new { success = false, message = "Unauthorized" });
 
             if (string.IsNullOrEmpty(name))
                 return Json(new { success = false, message = "Subject name is required" });

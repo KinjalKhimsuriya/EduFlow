@@ -23,6 +23,8 @@ namespace EduFlow.Models
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Mobile Number is required")]
+        [RegularExpression(@"^\d{10}$", ErrorMessage = "Mobile Number must be exactly 10 digits")]
+        [StringLength(10)]
         public string MobileNumber { get; set; }
 
         [Required(ErrorMessage = "Please select a Standard")]

@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
+using Microsoft.AspNetCore.Http;
 using EduFlow.Models;
+using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class PaymentsController : Controller
     {
         private readonly EduFlowDB _context;
@@ -14,14 +17,9 @@ namespace EduFlow.Controllers
             _context = context;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
 
         public async Task<IActionResult> AdminPayments()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var payments = await _context.Payments
                 .Include(p => p.Student)
@@ -35,7 +33,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(PaymentModel payment)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             try
             {
@@ -63,7 +60,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             try
             {

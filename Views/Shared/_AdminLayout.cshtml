@@ -40,6 +40,25 @@
                 <div class="sidebar-subtitle">Tuition Portal</div>
             </div>
         </div>
+        <!-- User Info -->
+        <div class="px-4 py-3 border-bottom admin-sidebar-user-info">
+            <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle overflow-hidden d-flex align-items-center justify-content-center admin-avatar-box bg-gray" style="width: 40px; height: 40px; border: 2px solid gray;">
+                    @if (!string.IsNullOrEmpty(Context.Session.GetString("ProfilePicture")))
+                    {
+                        <img src="@Context.Session.GetString("ProfilePicture")" class="w-100 h-100 object-fit-cover" alt="User">
+                    }
+                    else
+                    {
+                        <i class="bi bi-person-fill text-gray opacity-50"></i>
+                    }
+                </div>
+                <div>
+                    <div class="fw-medium small text-black">@Context.Session.GetString("FullName")</div>
+                    <div class="small text-black opacity-75">Administrator</div>
+                </div>
+            </div>
+        </div>
         <nav class="sidebar-nav">
             <a asp-action="Dashboard" asp-controller="Admin" class="nav-link"><i class="bi bi-grid-1x2-fill"></i> Dashboard</a>
             <a asp-action="Students" asp-controller="Admin" class="nav-link"><i class="bi bi-people-fill"></i> Students</a>

@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
-using EduFlow.Models;
-using Microsoft.EntityFrameworkCore;
-using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Http;
+using EduFlow.Models;
+using EduFlow.Database;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class AdminController : Controller
     {
         private readonly EduFlowDB _context;
@@ -21,14 +22,8 @@ namespace EduFlow.Controllers
             _passwordHasher = passwordHasher;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
-
         public async Task<IActionResult> Dashboard()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             // Stats for Dashboard
             ViewBag.TotalStudents = await _context.Students.CountAsync();
@@ -40,7 +35,7 @@ namespace EduFlow.Controllers
             var totalRevenue = await _context.Payments
                 .Where(p => p.Status == "Completed")
                 .SumAsync(p => p.Amount);
-            ViewBag.TotalRevenue = totalRevenue.ToString("N0") + "+"; 
+            ViewBag.TotalRevenue = totalRevenue.ToString("N0"); 
 
             // Dynamic Stats for Cards
             ViewBag.UpcomingExams = await _context.Exams.CountAsync(e => e.Date >= DateTime.Now);
@@ -68,7 +63,6 @@ namespace EduFlow.Controllers
 
         public async Task<IActionResult> Students(int? standardId, string? status, string? search)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var query = _context.Students.Include(s => s.Standard).AsQueryable();
 
@@ -90,7 +84,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> AddStudent(StudentModel student, IFormFile? profilePicture)
         {
-            if (!IsAdmin()) return Json(new { success = false, message = "Unauthorized" });
 
             if (ModelState.IsValid)
             {
@@ -158,7 +151,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> ToggleStatus(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
             if (student != null)
@@ -176,7 +168,6 @@ namespace EduFlow.Controllers
         [HttpGet]
         public async Task<IActionResult> GetStudent(int id)
         {
-            if (!IsAdmin()) return Unauthorized();
             var student = await _context.Students.FindAsync(id);
             if (student == null) return NotFound();
             return Json(student);
@@ -185,7 +176,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> EditStudent(StudentModel student, IFormFile? profilePicture)
         {
-            if (!IsAdmin()) return Json(new { success = false, message = "Unauthorized" });
 
             try
             {
@@ -246,7 +236,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> DeleteStudent(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
             if (student != null)

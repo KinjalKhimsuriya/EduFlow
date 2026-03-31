@@ -7,19 +7,35 @@
 <div class="ef-page-header animate-in">
     <div>
         <h1>My Profile</h1>
-        <p class="subtitle">View your information</p>
+        <p class="subtitle">Manage your information and security</p>
     </div>
 </div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-4 animate-in" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
 
 <div class="row g-4">
     <!-- Profile Card -->
     <div class="col-lg-4 animate-in delay-1">
-        <div class="ef-card-redesign text-center">
+        <div class="ef-card-redesign text-center mb-4">
             <div class="card-body p-5">
-                <!-- Avatar -->
-                <div class="avatar-large-container">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center w-100 h-100 student-avatar-glow">
-                        <i class="bi bi-person-fill text-white fs-2-5rem"></i>
+                <div class="avatar-edit-container mb-4">
+                    <div class="avatar-large-container mx-auto">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center w-100 h-100 student-avatar-glow overflow-hidden bg-light">
+                            @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                            {
+                                <img src="@Model.ProfilePicture" class="w-100 h-100 object-fit-cover" alt="Profile">
+                            }
+                            else
+                            {
+                                <i class="bi bi-person-fill text-secondary fs-2-5rem"></i>
+                            }
+                        </div>
                     </div>
                 </div>
                 <h5 class="fw-bold mb-0">@Model.FullName</h5>
@@ -35,47 +51,93 @@
                 </div>
             </div>
         </div>
+
+        <!-- Password Change Card -->
+        <div class="ef-card-redesign animate-in delay-3">
+            <div class="card-header-redesign card-header-pending">
+                <h5 class="fw-bold mb-0"><i class="bi bi-shield-lock-fill me-2"></i>Security Settings</h5>
+            </div>
+            <div class="card-body p-4">
+                @if (TempData["PasswordError"] != null)
+                {
+                    <div class="alert alert-danger small py-2 rounded-3 border-0 mb-4">@TempData["PasswordError"]</div>
+                }
+                @if (TempData["PasswordSuccess"] != null)
+                {
+                    <div class="alert alert-success small py-2 rounded-3 border-0 mb-4">@TempData["PasswordSuccess"]</div>
+                }
+                <form asp-action="ChangePassword" method="post">
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted mb-2">Current Password</label>
+                        <input type="password" name="currentPassword" class="form-control rounded-3 border-light shadow-sm py-2" required placeholder="••••••••">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted mb-2">New Password</label>
+                        <input type="password" name="newPassword" class="form-control rounded-3 border-light shadow-sm py-2" required placeholder="••••••••">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold text-muted mb-2">Confirm New Password</label>
+                        <input type="password" name="confirmPassword" class="form-control rounded-3 border-light shadow-sm py-2" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 rounded-pill fw-bold student-primary-bg border-0 py-2 mt-2">Update Password</button>
+                </form>
+            </div>
+        </div>
     </div>
 
     <!-- Profile Details Form -->
     <div class="col-lg-8 animate-in delay-2">
         <div class="ef-card-redesign">
             <div class="card-header-redesign card-header-exams">
-                <h5>
-                    <i class="bi bi-person-lines-fill me-1 student-primary-icon"></i> Personal Details
+                <h5 class="mb-0">
+                    <i class="bi bi-person-lines-fill me-2 student-primary-icon"></i>Personal Details
                 </h5>
             </div>
             <div class="card-body p-4">
-                <div class="row g-3">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Full Name</label>
-                        <input type="text" class="form-control" value="@Model.FullName" disabled>
+                <form asp-action="UpdateProfile" method="post" enctype="multipart/form-data">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted mb-2">Update Profile Picture</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0 border-light"><i class="bi bi-image text-muted"></i></span>
+                                <input type="file" name="ProfilePic" class="form-control border-start-0 border-light shadow-sm" accept="image/*">
+                            </div>
+                            <div class="form-text mt-2 small text-muted">Max size: 2MB. Format: JPG, PNG.</div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted mb-2">Full Name</label>
+                            <input type="text" name="FullName" class="form-control border-light shadow-sm py-2" value="@Model.FullName" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted mb-2">Email (Read-only)</label>
+                            <input type="email" class="form-control bg-light border-light py-2" value="@Model.Email" readonly disabled>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted mb-2">Phone Number</label>
+                            <input type="tel" name="MobileNumber" class="form-control border-light shadow-sm py-2" value="@Model.MobileNumber" placeholder="10-digit number">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted mb-2">Standard</label>
+                            <input type="text" class="form-control bg-light border-light py-2" value="@Model.Standard?.Name" readonly disabled>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted mb-2">Gender</label>
+                            <select name="Gender" class="form-select border-light shadow-sm py-2">
+                                <option value="Male" selected="@(Model.Gender == "Male")">Male</option>
+                                <option value="Female" selected="@(Model.Gender == "Female")">Female</option>
+                                <option value="Other" selected="@(Model.Gender == "Other")">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted mb-2">Enrollment ID</label>
+                            <input type="text" class="form-control bg-light border-light py-2" value="@Model.EnrollmentNumber" readonly disabled>
+                        </div>
+                        <div class="col-12 pt-3">
+                            <button type="submit" class="btn btn-primary px-5 rounded-pill fw-bold student-primary-bg border-0 py-2 shadow-sm">Save Changes</button>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Email</label>
-                        <input type="email" class="form-control" value="@Model.Email" disabled>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Phone</label>
-                        <input type="tel" class="form-control" value="@Model.MobileNumber" disabled>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Standard</label>
-                        <input type="text" class="form-control" value="@Model.Standard?.Name" disabled>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Gender</label>
-                        <input type="text" class="form-control" value="@Model.Gender" disabled>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-medium text-muted">Status</label>
-                        <input type="text" class="form-control" value="@Model.Status" disabled>
-                    </div>
-                    <div class="col-12">
-                        <label class="form-label small fw-medium text-muted">Enrollment Number</label>
-                        <input type="text" class="form-control" value="@Model.EnrollmentNumber" disabled>
-                    </div>
-                </div>
+                </form>
             </div>
         </div>
     </div>

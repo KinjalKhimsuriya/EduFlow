@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
+using Microsoft.AspNetCore.Http;
 using EduFlow.Models;
+using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
@@ -14,11 +16,7 @@ namespace EduFlow.Controllers
             _context = context;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
-
+        [EduFlowAuthorize(Roles = "Student")]
         public async Task<IActionResult> StudentNotifications()
         {
             int? standardId = HttpContext.Session.GetInt32("StandardId");
@@ -31,9 +29,9 @@ namespace EduFlow.Controllers
             return View("../Student/Notifications", notifications);
         }
 
+        [EduFlowAuthorize(Roles = "Admin")]
         public async Task<IActionResult> AdminNotifications()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             ViewBag.Standards = await _context.Standards.ToListAsync();
             var notifications = await _context.Notifications.Include(n => n.Standard).OrderByDescending(n => n.CreatedAt).ToListAsync();
@@ -41,9 +39,9 @@ namespace EduFlow.Controllers
         }
 
         [HttpPost]
+        [EduFlowAuthorize(Roles = "Admin")]
         public async Task<IActionResult> Create(NotificationModel notification)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             notification.CreatedBy = HttpContext.Session.GetInt32("UserId") ?? 0;
             notification.CreatedAt = DateTime.Now;
@@ -55,9 +53,9 @@ namespace EduFlow.Controllers
         }
 
         [HttpPost]
+        [EduFlowAuthorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(NotificationModel notification)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var existing = await _context.Notifications.FindAsync(notification.Id);
             if (existing != null)
@@ -74,9 +72,9 @@ namespace EduFlow.Controllers
         }
 
         [HttpPost]
+        [EduFlowAuthorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var notification = await _context.Notifications.FindAsync(id);
             if (notification != null)

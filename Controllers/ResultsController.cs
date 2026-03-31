@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
+using Microsoft.AspNetCore.Http;
 using EduFlow.Models;
+using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class ResultsController : Controller
     {
         private readonly EduFlowDB _context;
@@ -14,14 +17,9 @@ namespace EduFlow.Controllers
             _context = context;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
 
         public async Task<IActionResult> Index()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             ViewBag.Standards = await _context.Standards.ToListAsync();
             return View("../Admin/Results");
@@ -30,7 +28,6 @@ namespace EduFlow.Controllers
         [HttpGet]
         public async Task<IActionResult> GetExamsByStandard(int standardId)
         {
-            if (!IsAdmin()) return Unauthorized();
 
             var exams = await _context.Exams
                 .Include(e => e.Course)
@@ -44,7 +41,6 @@ namespace EduFlow.Controllers
         [HttpGet]
         public async Task<IActionResult> GetStudentsByExam(int examId, int standardId)
         {
-            if (!IsAdmin()) return Unauthorized();
 
             var exam = await _context.Exams.Include(e => e.Course).FirstOrDefaultAsync(e => e.Id == examId);
             if (exam == null) return NotFound();
@@ -76,7 +72,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> SubmitResults([FromBody] ResultSubmission submission)
         {
-            if (!IsAdmin()) return Json(new { success = false, message = "Unauthorized" });
 
             if (submission == null || submission.Records == null || !submission.Records.Any())
             {

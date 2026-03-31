@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
-using EduFlow.Models;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Http;
-using System.IO;
+using EduFlow.Models;
+using EduFlow.Database;
+using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class MaterialsController : Controller
     {
         private readonly EduFlowDB _context;
@@ -18,14 +19,9 @@ namespace EduFlow.Controllers
             _environment = environment;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
 
         public async Task<IActionResult> StudentMaterials()
         {
-            if (HttpContext.Session.GetString("UserRole") != "Student") return RedirectToAction("Login", "Home");
             
             int? studentUserId = HttpContext.Session.GetInt32("UserId");
             var student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == studentUserId);
@@ -40,7 +36,6 @@ namespace EduFlow.Controllers
 
         public async Task<IActionResult> AdminMaterials()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             ViewBag.Standards = await _context.Standards.ToListAsync();
             var materials = await _context.Materials.Include(m => m.Standard).ToListAsync();
@@ -50,7 +45,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(MaterialModel? material, IFormFile? file)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
             
             if (material == null)
             {
@@ -96,7 +90,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(MaterialModel material)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             try 
             {
@@ -121,7 +114,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var material = await _context.Materials.FindAsync(id);
             if (material != null)

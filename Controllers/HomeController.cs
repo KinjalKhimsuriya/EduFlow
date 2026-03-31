@@ -80,6 +80,11 @@ namespace EduFlow.Controllers
 
             if (user.Role.Equals("Admin", StringComparison.OrdinalIgnoreCase))
             {
+                var admin = await _context.Admins.FirstOrDefaultAsync(a => a.UserId == user.Id);
+                if (admin != null)
+                {
+                    HttpContext.Session.SetString("ProfilePicture", admin.ProfilePicture ?? "");
+                }
                 return RedirectToAction("Dashboard", "Admin");
             }
             else if (user.Role.Equals("Student", StringComparison.OrdinalIgnoreCase))
@@ -88,6 +93,7 @@ namespace EduFlow.Controllers
                 if (student != null)
                 {
                     HttpContext.Session.SetInt32("StandardId", student.StandardId ?? 0);
+                    HttpContext.Session.SetString("ProfilePicture", student.ProfilePicture ?? "");
                 }
                 return RedirectToAction("Dashboard", "Student");
             }

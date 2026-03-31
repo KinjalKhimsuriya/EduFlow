@@ -14,19 +14,31 @@
 <!-- Fee Summary -->
 <div class="row g-4 mb-4 animate-in delay-1">
     <div class="col-md-4">
+        <div class="ef-stat-card-redesign" style="border-bottom: 4px solid #3b82f6;">
+            <div class="stat-icon-redesign" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;"><i class="bi bi-receipt"></i></div>
+            <div>
+                <div class="fw-bold fs-4">₹@ViewBag.TotalPayable.ToString("N0")</div>
+                <div class="small text-muted fw-medium">Total Payable</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
         <div class="ef-stat-card-redesign" style="border-bottom: 4px solid #10b981;">
             <div class="stat-icon-redesign" style="background: rgba(16, 185, 129, 0.1); color: #10b981;"><i class="bi bi-wallet2"></i></div>
             <div>
                 <div class="fw-bold fs-4">₹@ViewBag.TotalPaid.ToString("N0")</div>
-                <div class="small text-muted fw-medium">Total Paid to Date</div>
+                <div class="small text-muted fw-medium">Total Paid</div>
             </div>
         </div>
     </div>
-    <div class="col-md-8">
-        <div class="ef-card-redesign h-100 d-flex align-items-center px-4">
-            <div class="d-flex align-items-center gap-3">
-                <i class="bi bi-info-circle-fill text-primary float-start fs-3"></i>
-                <p class="mb-0 small text-muted">For any discrepancies in your fee records or to request a receipt, please contact the center administration or visit the front desk.</p>
+    <div class="col-md-4">
+        <div class="ef-stat-card-redesign" style="border-bottom: 4px solid @(ViewBag.Balance > 0 ? "#ef4444" : "#10b981");">
+            <div class="stat-icon-redesign" style="background: @(ViewBag.Balance > 0 ? "rgba(239, 68, 68, 0.1)" : "rgba(16, 185, 129, 0.1)"); color: @(ViewBag.Balance > 0 ? "#ef4444" : "#10b981");">
+                <i class="bi @(ViewBag.Balance > 0 ? "bi-exclamation-circle" : "bi-check-circle")"></i>
+            </div>
+            <div>
+                <div class="fw-bold fs-4">₹@ViewBag.Balance.ToString("N0")</div>
+                <div class="small text-muted fw-medium">Outstanding Balance</div>
             </div>
         </div>
     </div>

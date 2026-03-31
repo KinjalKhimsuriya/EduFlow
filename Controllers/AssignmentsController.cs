@@ -1,10 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
-using EduFlow.Database;
+using Microsoft.AspNetCore.Http;
 using EduFlow.Models;
+using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
+using EduFlow.Filters;
 
 namespace EduFlow.Controllers
 {
+    [EduFlowAuthorize(Roles = "Admin")]
     public class AssignmentsController : Controller
     {
         private readonly EduFlowDB _context;
@@ -16,11 +19,6 @@ namespace EduFlow.Controllers
             _environment = environment;
         }
 
-        private bool IsAdmin()
-        {
-            return HttpContext.Session.GetString("UserRole") == "Admin";
-        }
-
         public async Task<IActionResult> StudentAssignments()
         {
             var assignments = await _context.Assignments.Include(a => a.Course).ThenInclude(c => c.Standard).ToListAsync();
@@ -29,7 +27,6 @@ namespace EduFlow.Controllers
 
         public async Task<IActionResult> AdminAssignments()
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             ViewBag.Standards = await _context.Standards.ToListAsync();
             var assignments = await _context.Assignments.Include(a => a.Course).ThenInclude(c => c.Standard).ToListAsync();
@@ -39,7 +36,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(AssignmentModel? assignment, IFormFile? attachment)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             if (assignment == null)
             {
@@ -80,7 +76,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Edit(AssignmentModel assignment, IFormFile? attachment)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             try
             {
@@ -119,7 +114,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> Delete(int id)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             try
             {
@@ -140,7 +134,6 @@ namespace EduFlow.Controllers
 
         public async Task<IActionResult> ManageSubmissions(int assignmentId)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             var assignment = await _context.Assignments.Include(a => a.Course).FirstOrDefaultAsync(a => a.Id == assignmentId);
             if (assignment == null) return NotFound();
@@ -162,7 +155,6 @@ namespace EduFlow.Controllers
         [HttpPost]
         public async Task<IActionResult> GradeSubmission(int id, decimal score, string feedback)
         {
-            if (!IsAdmin()) return RedirectToAction("Login", "Home");
 
             try
             {
