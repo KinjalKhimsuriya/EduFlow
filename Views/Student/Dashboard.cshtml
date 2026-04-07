@@ -11,7 +11,7 @@
         <div class="d-flex align-items-center gap-3">
             <div class="student-welcome-info">
                 <p class="mb-1 small opacity-75"><i class="bi bi-stars me-1"></i> Student Dashboard</p>
-                <h1 class="mb-1 text-white">Welcome back, <a asp-action="Profile" asp-controller="Student" class="text-white text-decoration-none border-bottom border-2 border-white border-opacity-25 pb-1">@Context.Session.GetString("FullName")! 👋</a></h1>
+                <h1 class="mb-1 text-white">Welcome back, <a asp-action="Profile" asp-controller="Student" class="text-white text-decoration-none border-bottom border-2 border-white border-opacity-25 pb-1">@Context.Session.GetString("FullName")!</a></h1>
                 <p class="text-white mb-0 opacity-90">@Context.Session.GetString("StandardName") • Keep up the great work!</p>
             </div>
         </div>

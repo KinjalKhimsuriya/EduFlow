@@ -40,9 +40,6 @@ namespace EduFlow.Models
 
         public string? ProfilePicture { get; set; }
 
-        [NotMapped]
-        public string? Password { get; set; } // Temporary field for form submission
-
         public string? EnrollmentNumber { get; set; } = string.Empty;
 
         public string? Status { get; set; } = "Active";

@@ -70,6 +70,12 @@
                 <div class="text-center mb-10">
                     <h3 class="text-2xl font-black text-slate-800 mb-2 underline decoration-blue-600 decoration-4 underline-offset-8">Student Portal</h3>
                     <p class="text-slate-400 text-sm font-medium">Continue your academic excellence</p>
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="mt-4 p-3 bg-green-50 border border-green-100 text-green-600 text-xs rounded-xl font-bold uppercase tracking-wider">
+                            <i class="fas fa-check-circle mr-2"></i> @TempData["Success"]
+                        </div>
+                    }
                     @if (ViewBag.Error != null && !Context.Request.Path.Value.Contains("admin", StringComparison.OrdinalIgnoreCase))
                     {
                         <div class="mt-4 p-3 bg-red-50 border border-red-100 text-red-600 text-xs rounded-xl font-bold uppercase tracking-wider">
@@ -80,7 +86,7 @@
 
                 <form asp-action="Login" method="post" class="space-y-6">
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Email / Username</label>
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">ENROLLMENT NO.</label>
                         <div class="relative">
                             <i class="far fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"></i>
                             <input type="text" name="username" placeholder="student@example.edu" required
@@ -91,7 +97,7 @@
                     <div class="space-y-2">
                         <div class="flex justify-between px-1">
                             <label class="text-xs font-bold text-slate-500 uppercase tracking-widest">Secret Passcode</label>
-                            <a href="#" class="text-[10px] font-bold text-blue-600 uppercase hover:underline">Forgot?</a>
+                            <a asp-action="ForgotPassword" class="text-[10px] font-bold text-blue-600 uppercase hover:underline">Forgot?</a>
                         </div>
                         <div class="relative">
                             <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"></i>
@@ -104,12 +110,7 @@
                         Access Dashboard
                     </button>
 
-                    <div class="text-center mt-4">
-                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
-                            First time here? 
-                            <a asp-action="Activate" class="text-blue-600 hover:underline">Activate Portal</a>
-                        </p>
-                    </div>
+
 
                     <div class="flex items-center gap-4 py-4">
                         <div class="flex-1 h-px bg-slate-100"></div>
@@ -241,8 +242,14 @@
         window.addEventListener('DOMContentLoaded', (event) => {
             const lastRole = localStorage.getItem('loginRole');
             const hasAdminError = @(ViewBag.Error != null && Context.Request.Path.Value.Contains("admin", StringComparison.OrdinalIgnoreCase) ? "true" : "false");
+            const justSetPassword = @(TempData["Success"] != null ? "true" : "false");
             
-            if (hasAdminError || lastRole === 'admin') {
+            if (justSetPassword) {
+                // Force student view if they just completed Student Password Setup
+                localStorage.setItem('loginRole', 'student');
+                toggleRole('student');
+            }
+            else if (hasAdminError || lastRole === 'admin') {
                 toggleRole('admin');
             }
         });

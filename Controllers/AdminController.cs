@@ -5,6 +5,7 @@ using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using EduFlow.Filters;
+using EduFlow.Services;
 
 namespace EduFlow.Controllers
 {
@@ -14,12 +15,14 @@ namespace EduFlow.Controllers
         private readonly EduFlowDB _context;
         private readonly IWebHostEnvironment _hostEnvironment;
         private readonly IPasswordHasher<UserModel> _passwordHasher;
+        private readonly IEmailService _emailService;
 
-        public AdminController(EduFlowDB context, IWebHostEnvironment hostEnvironment, IPasswordHasher<UserModel> passwordHasher)
+        public AdminController(EduFlowDB context, IWebHostEnvironment hostEnvironment, IPasswordHasher<UserModel> passwordHasher, IEmailService emailService)
         {
             _context = context;
             _hostEnvironment = hostEnvironment;
             _passwordHasher = passwordHasher;
+            _emailService = emailService;
         }
 
         public async Task<IActionResult> Dashboard()
@@ -87,6 +90,12 @@ namespace EduFlow.Controllers
 
             if (ModelState.IsValid)
             {
+                var isDuplicate = await _context.Students.AnyAsync(s => s.Email == student.Email || s.MobileNumber == student.MobileNumber);
+                if (isDuplicate)
+                {
+                    return Json(new { success = false, message = "Student already exists" });
+                }
+
                 using var transaction = await _context.Database.BeginTransactionAsync();
                 try
                 {
@@ -106,15 +115,18 @@ namespace EduFlow.Controllers
                         student.ProfilePicture = "/uploads/students/" + uniqueFileName;
                     }
 
-                    // Create user account for student
+                    // Create user account for student with secure token
+                    var token = Guid.NewGuid().ToString("N");
                     var user = new UserModel
                     {
                         Username = student.Email.Split('@')[0],
                         Email = student.Email,
                         Role = "Student",
-                        IsActive = true
+                        IsActive = true,
+                        ResetToken = token,
+                        ResetTokenExpiry = DateTime.Now.AddHours(24)
                     };
-                    user.PasswordHash = _passwordHasher.HashPassword(user, student.Password ?? "Student123");
+                    user.PasswordHash = _passwordHasher.HashPassword(user, Guid.NewGuid().ToString());
                     _context.Users.Add(user);
                     await _context.SaveChangesAsync();
 
@@ -129,7 +141,26 @@ namespace EduFlow.Controllers
                     await _context.SaveChangesAsync();
 
                     await transaction.CommitAsync();
-                    return Json(new { success = true, message = "Student added successfully!" });
+
+                    // Send Setup Email
+                    string setPasswordLink = $"{this.Request.Scheme}://{this.Request.Host}/Home/SetPassword?token={token}";
+                    string emailBody = $@"
+                        <h3>Welcome to EduFlow!</h3>
+                        <p>Dear {student.FullName},</p>
+                        <p>Your registration is successful. Your Enrollment Number is: <strong>{student.EnrollmentNumber}</strong></p>
+                        <p>Please click the link below to set up your password and access your portal:</p>
+                        <p><a href='{setPasswordLink}'>Set Password</a></p>
+                        <p>This link will expire in 24 hours.</p>";
+                    
+                    try 
+                    {
+                        await _emailService.SendEmailAsync(student.Email, "EduFlow - Set Your Password", emailBody);
+                        return Json(new { success = true, message = "Student added successfully!" });
+                    }
+                    catch (Exception emailEx)
+                    {
+                        return Json(new { success = true, message = $"Student added successfully, but failed to send email. Error: {emailEx.Message}" });
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -179,6 +210,12 @@ namespace EduFlow.Controllers
 
             try
             {
+                var isDuplicate = await _context.Students.AnyAsync(s => (s.Email == student.Email || s.MobileNumber == student.MobileNumber) && s.Id != student.Id);
+                if (isDuplicate)
+                {
+                    return Json(new { success = false, message = "Another student already uses this Email or Mobile Number" });
+                }
+
                 var existing = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == student.Id);
                 if (existing != null)
                 {
@@ -216,10 +253,6 @@ namespace EduFlow.Controllers
                     {
                         existing.User.Email = student.Email;
                         existing.User.Username = student.Email.Split('@')[0];
-                        if (!string.IsNullOrEmpty(student.Password))
-                        {
-                            existing.User.PasswordHash = _passwordHasher.HashPassword(existing.User, student.Password);
-                        }
                     }
 
                     await _context.SaveChangesAsync();

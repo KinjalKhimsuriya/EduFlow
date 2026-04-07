@@ -22,6 +22,10 @@ namespace EduFlow.Models
 
         public bool IsActive { get; set; } = true;
 
+        public string? ResetToken { get; set; }
+        
+        public DateTime? ResetTokenExpiry { get; set; }
+
         public DateTime CreatedAt { get; set; } = DateTime.Now;
     }
 }

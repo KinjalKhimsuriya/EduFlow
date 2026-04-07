@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using EduFlow.Database;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using EduFlow.Services;
 
 namespace EduFlow.Controllers
 {
@@ -12,12 +13,14 @@ namespace EduFlow.Controllers
         private readonly ILogger<HomeController> _logger;
         private readonly EduFlowDB _context;
         private readonly IPasswordHasher<UserModel> _passwordHasher;
+        private readonly IEmailService _emailService;
 
-        public HomeController(ILogger<HomeController> logger, EduFlowDB context, IPasswordHasher<UserModel> passwordHasher)
+        public HomeController(ILogger<HomeController> logger, EduFlowDB context, IPasswordHasher<UserModel> passwordHasher, IEmailService emailService)
         {
             _logger = logger;
             _context = context;
             _passwordHasher = passwordHasher;
+            _emailService = emailService;
         }
 
         public IActionResult Index()
@@ -54,8 +57,17 @@ namespace EduFlow.Controllers
 
             if (user == null)
             {
-                ViewBag.Error = "No account found with this username or email.";
-                return View();
+                // Fallback: Check if the username is an Enrollment Number in the Students table
+                var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber == username);
+                if (student != null && student.User != null)
+                {
+                    user = student.User;
+                }
+                else
+                {
+                    ViewBag.Error = "No account found with this username, email, or enrollment number.";
+                    return View();
+                }
             }
 
             // 2. Check password
@@ -105,65 +117,182 @@ namespace EduFlow.Controllers
             return View();
         }
 
+
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
+        }
+
         [HttpGet]
-        public IActionResult Activate()
+        public async Task<IActionResult> SetPassword(string token)
+        {
+            if (string.IsNullOrEmpty(token))
+            {
+                TempData["Error"] = "Invalid token.";
+                return RedirectToAction("Login");
+            }
+
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.ResetToken == token && u.ResetTokenExpiry > DateTime.Now);
+            if (user == null)
+            {
+                TempData["Error"] = "The password setup link is invalid or has expired.";
+                return RedirectToAction("Login");
+            }
+
+            ViewBag.Token = token;
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SetPassword(string token, string password)
+        {
+            if (string.IsNullOrEmpty(password) || password.Length < 6)
+            {
+                ViewBag.Error = "Password must be at least 6 characters long.";
+                ViewBag.Token = token;
+                return View();
+            }
+
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.ResetToken == token && u.ResetTokenExpiry > DateTime.Now);
+            if (user == null)
+            {
+                TempData["Error"] = "The password setup link is invalid or has expired.";
+                return RedirectToAction("Login");
+            }
+
+            user.PasswordHash = _passwordHasher.HashPassword(user, password);
+            user.ResetToken = null;
+            user.ResetTokenExpiry = null;
+            user.IsActive = true;
+
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Password set successfully! You can now log in.";
+            return RedirectToAction("Login");
+        }
+
+        [HttpGet]
+        public IActionResult ForgotPassword()
         {
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> Activate(string enrollmentNo, string email, string password)
+        public async Task<IActionResult> ForgotPassword(string username)
         {
-            var student = await _context.Students.Include(s => s.User)
-                .FirstOrDefaultAsync(s => s.EnrollmentNumber == enrollmentNo && s.Email == email);
-
-            if (student == null)
+            if (string.IsNullOrEmpty(username))
             {
-                ViewBag.Error = "No student record found with these details. Please contact your coordinator.";
+                ViewBag.Error = "Please enter an email or enrollment number.";
                 return View();
             }
 
-            if (student.UserId != null && student.User != null && student.User.IsActive)
-            {
-                ViewBag.Error = "Portal already activated. Please login instead.";
-                return View();
-            }
+            username = username.Trim().ToLower();
 
-            // Create or update User
-            UserModel user;
-            if (student.UserId == null)
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Username.ToLower() == username || u.Email.ToLower() == username);
+
+            StudentModel? student = null;
+
+            if (user == null)
             {
-                user = new UserModel
+                student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber.ToLower() == username || s.Email.ToLower() == username);
+                if (student != null && student.User != null)
                 {
-                    Username = student.Email,
-                    Role = "Student",
-                    IsActive = true,
-                    CreatedAt = DateTime.Now
-                };
-                user.PasswordHash = _passwordHasher.HashPassword(user, password);
-                _context.Users.Add(user);
+                    user = student.User;
+                }
+            }
+            else 
+            {
+                student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == user.Id);
+            }
+
+            if (user != null && student != null)
+            {
+                var token = Guid.NewGuid().ToString("N");
+                user.ResetToken = token;
+                user.ResetTokenExpiry = DateTime.Now.AddMinutes(30);
+                
+                _context.Users.Update(user);
                 await _context.SaveChangesAsync();
 
-                student.UserId = user.Id;
-                _context.Update(student);
+                string resetLink = $"{this.Request.Scheme}://{this.Request.Host}/Home/ResetPassword?token={token}";
+                string emailBody = $@"
+                    <h3>Password Reset Request</h3>
+                    <p>Dear {student.FullName},</p>
+                    <p>We received a request to reset the password for your EduFlow portal.</p>
+                    <p>Please click the link below to securely reset your password:</p>
+                    <p><a href='{resetLink}'>Reset Password</a></p>
+                    <p>This link will expire in 30 minutes.</p>
+                    <p>If you did not request this, please ignore this email.</p>";
+
+                try 
+                {
+                    await _emailService.SendEmailAsync(student.Email, "EduFlow - Reset Your Password", emailBody);
+                }
+                catch (Exception ex)
+                {
+                    ViewBag.Error = "Email System Failure: " + ex.Message; 
+                    return View(); 
+                }
             }
             else
             {
-                user = student.User;
-                user.PasswordHash = _passwordHasher.HashPassword(user, password);
-                user.IsActive = true;
-                _context.Update(user);
+                ViewBag.Error = $"Debug info: UserFound={user != null}, StudentFound={student != null}"; 
+                return View();
             }
 
-            await _context.SaveChangesAsync();
-
-            TempData["Success"] = "Portal activated successfully! You can now login.";
+            TempData["Success"] = "If those details are connected to an account, we've sent a reset email.";
             return RedirectToAction("Login");
         }
 
-        public IActionResult Logout()
+        [HttpGet]
+        public async Task<IActionResult> ResetPassword(string token)
         {
-            HttpContext.Session.Clear();
+            if (string.IsNullOrEmpty(token))
+            {
+                TempData["Error"] = "Invalid token.";
+                return RedirectToAction("Login");
+            }
+
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.ResetToken == token && u.ResetTokenExpiry > DateTime.Now);
+            if (user == null)
+            {
+                TempData["Error"] = "The password reset link is invalid or has expired.";
+                return RedirectToAction("Login");
+            }
+
+            ViewBag.Token = token;
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword(string token, string password)
+        {
+            if (string.IsNullOrEmpty(password) || password.Length < 6)
+            {
+                ViewBag.Error = "Password must be at least 6 characters long.";
+                ViewBag.Token = token;
+                return View();
+            }
+
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.ResetToken == token && u.ResetTokenExpiry > DateTime.Now);
+            if (user == null)
+            {
+                TempData["Error"] = "The password reset link is invalid or has expired.";
+                return RedirectToAction("Login");
+            }
+
+            user.PasswordHash = _passwordHasher.HashPassword(user, password);
+            user.ResetToken = null;
+            user.ResetTokenExpiry = null;
+            user.IsActive = true;
+
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Password reset successfully! You can now log in.";
             return RedirectToAction("Login");
         }
 
