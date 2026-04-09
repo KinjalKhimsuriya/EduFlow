@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
@@ -6,54 +6,53 @@
     <title>EduFlow | Smart Tuition Management System</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-
     <link rel="stylesheet" href="~/EduFlow.styles.css" asp-append-version="true" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0f1115; color: #f8f9fa; overflow-x: hidden; }
+        
+        /* Smooth Scroll Config */
+        html { scroll-behavior: smooth; }
+
+        /* Scroll Reveal Animation Styles */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Premium Navbar */
+        .navbar-custom { background-color: rgba(15, 17, 21, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-link { font-weight: 500; font-size: 0.95rem; color: #a1a1aa !important; transition: color 0.3s; }
+        .nav-link:hover { color: #fff !important; }
+        
+        .footer-custom { border-top: 1px solid rgba(255,255,255,0.05); background-color: #0c0e12; }
+    </style>
 </head>
 <body>
-    <div class="landing-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
-        <div class="orb orb-4"></div>
-        <div class="grid-overlay"></div>
-    </div>
-
-    <nav class="landing-nav navbar navbar-expand-lg">
-        <div class="container py-2">
-            <a class="navbar-brand d-flex align-items-center gap-3 navbar-brand-custom" href="#">
-                <div class="ef-logo-icon">
-                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.95" />
-                        <path d="M42 30c3-6 6-12 6-20" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" fill="none" />
-                        <path d="M44 10l4-5 4 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                        <circle cx="48" cy="4" r="3" fill="#4f46e5" />
-                    </svg>
-                </div>
-                <div>
-                    <div class="logo-text">EduFlow</div>
-                </div>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-white fs-4" href="#">
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32" class="text-primary">
+                    <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.95" />
+                    <path d="M42 30c3-6 6-12 6-20" stroke="#6366f1" stroke-width="4" stroke-linecap="round" fill="none" />
+                    <path d="M44 10l4-5 4 5" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                    <circle cx="48" cy="4" r="3" fill="#6366f1" />
+                </svg>
+                <span>EduFlow</span>
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav mx-auto">
-                    <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#how-it-works">Process</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#benefits">Benefits</a></li>
-                    @* <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li> *@
+                <ul class="navbar-nav mx-auto gap-1 gap-lg-4">
+                    <li class="nav-item"><a class="nav-link px-2" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-2" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-2" href="#features">Features</a></li>
                 </ul>
-                <div class="d-flex align-items-center gap-3">
-                    <div id="themeToggle" title="Toggle Light/Dark Mode">
-                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
-                    </div>
-                    <a asp-action="Login" asp-controller="Home" class="btn btn-outline-primary border-2 px-4 rounded-pill fw-bold">Login</a>
-                    <a href="#" class="btn btn-primary px-4 rounded-pill fw-bold shadow-lg btn-gradient">Register</a>
+                <div class="d-flex align-items-center mt-3 mt-lg-0">
+                    <a asp-action="Login" asp-controller="Home" class="btn btn-primary px-4 py-2 rounded-pill fw-medium shadow" style="transition: all 0.3s; background: #6366f1; border-color: #6366f1;">
+                        Login securely
+                    </a>
                 </div>
             </div>
         </div>
@@ -63,106 +62,60 @@
         @RenderBody()
     </main>
 
-    <!-- ========== 8. FOOTER SECTION ========== -->
-    <footer class="section-padding pb-4 border-top border-white/5">
-        <div class="container">
-            <div class="row g-5">
-                <div class="col-lg-4">
-                    <a class="navbar-brand d-flex align-items-center gap-3 mb-4 navbar-brand-custom" href="#">
-                        <div class="ef-logo-icon">
-                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.95" />
-                                <path d="M42 30c3-6 6-12 6-20" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" fill="none" />
-                                <path d="M44 10l4-5 4 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-                                <circle cx="48" cy="4" r="3" fill="#4f46e5" />
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="logo-text">EduFlow</div>
-                        </div>
+    <footer class="footer-custom py-5 mt-5">
+        <div class="container py-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <a class="navbar-brand d-flex align-items-center justify-content-center justify-content-md-start gap-2 fw-bold text-white fs-5 mb-3" href="#" style="text-decoration: none;">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="28" height="28" class="text-primary">
+                            <path d="M8 8h28c2 0 3 1.5 3 3s-1 3-3 3H14v10h18c2 0 3 1.5 3 3s-1 3-3 3H14v10h20c2 0 3 1.5 3 3s-1 3-3 3H10c-1.1 0-2-.9-2-2V10c0-1.1.9-2 2-2z" fill="currentColor" opacity="0.95" />
+                            <path d="M42 30c3-6 6-12 6-20" stroke="#6366f1" stroke-width="4" stroke-linecap="round" fill="none" />
+                            <path d="M44 10l4-5 4 5" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                            <circle cx="48" cy="4" r="3" fill="#6366f1" />
+                        </svg>
+                        EduFlow
                     </a>
-                    <p class="text-muted small mb-4">India's leading smart tuition management platform. Built to simplify administration and empower educators.</p>
-                    <div class="d-flex gap-3">
-                        <a href="#" class="btn btn-sm glass-card border d-flex align-items-center justify-content-center social-btn">
-                            <i class="bi bi-facebook"></i>
-                        </a>
-                        <a href="#" class="btn btn-sm glass-card border d-flex align-items-center justify-content-center social-btn">
-                            <i class="bi bi-twitter-x"></i>
-                        </a>
-                        <a href="#" class="btn btn-sm glass-card border d-flex align-items-center justify-content-center social-btn">
-                            <i class="bi bi-instagram"></i>
-                        </a>
-                        <a href="#" class="btn btn-sm glass-card border d-flex align-items-center justify-content-center social-btn">
-                            <i class="bi bi-linkedin"></i>
-                        </a>
+                    <p class="text-muted small mb-0" style="max-width: 440px; line-height: 1.6; margin: 0 auto 0 0;">
+                        A completely dark-themed, beautifully engineered backend platform designed to fundamentally simplify educational administration seamlessly through the cloud.
+                    </p>
+                </div>
+                <div class="col-md-6 d-flex flex-column align-items-center align-items-md-end mt-4 mt-md-0">
+                    <h6 class="fw-bold mb-3 text-white text-uppercase" style="letter-spacing: 1px; font-size: 0.85rem;">Navigation Log</h6>
+                    <ul class="list-inline mb-3">
+                        <li class="list-inline-item me-4"><a href="#hero" class="text-decoration-none text-muted" style="transition: color 0.3s;" onmouseover="this.className='text-decoration-none text-light'" onmouseout="this.className='text-decoration-none text-muted'">Home</a></li>
+                        <li class="list-inline-item me-4"><a href="#about" class="text-decoration-none text-muted" style="transition: color 0.3s;" onmouseover="this.className='text-decoration-none text-light'" onmouseout="this.className='text-decoration-none text-muted'">About</a></li>
+                        <li class="list-inline-item"><a href="#features" class="text-decoration-none text-muted" style="transition: color 0.3s;" onmouseover="this.className='text-decoration-none text-light'" onmouseout="this.className='text-decoration-none text-muted'">Features</a></li>
+                    </ul>
+                    <div class="text-muted opacity-50 mt-2" style="font-size: 0.8rem;">
+                        &copy; 2026 EduFlow Systems. All rights reserved.
                     </div>
                 </div>
-                <div class="col-6 col-lg-2">
-                    <h6 class="fw-bold mb-4">Quick Links</h6>
-                    <ul class="list-unstyled footer-links small">
-                        <li><a href="#hero">Home</a></li>
-                        <li><a href="#features">Features</a></li>
-                        @* <li><a href="#pricing">Pricing</a></li> *@
-                        <li><a href="#">Terms of Service</a></li>
-                    </ul>
-                </div>
-                <div class="col-6 col-lg-2">
-                    <h6 class="fw-bold mb-4">Support</h6>
-                    <ul class="list-unstyled footer-links small">
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">FAQ</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4">
-                    <h6 class="fw-bold mb-4">Contact Details</h6>
-                    <ul class="list-unstyled small opacity-75">
-                        <li class="mb-4 d-flex align-items-center gap-3">
-                            <div class="icon-box m-0 contact-icon-box"><i class="bi bi-geo-alt-fill"></i></div>
-                            <span>Rajkot, Gujarat.</span>
-                        </li>
-                        <li class="mb-4 d-flex align-items-center gap-3">
-                            <div class="icon-box m-0 contact-icon-box"><i class="bi bi-telephone-fill"></i></div>
-                            <span>+91 98765 43210</span>
-                        </li>
-                        <li class="mb-4 d-flex align-items-center gap-3">
-                            <div class="icon-box m-0 contact-icon-box"><i class="bi bi-envelope-fill"></i></div>
-                            <span>support@eduflow.io</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <hr class="my-5 opacity-5">
-            <div class="text-center text-muted small">
-                &copy; 2026 EduFlow Systems Private Limited. All rights reserved.
             </div>
         </div>
     </footer>
-
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
+    <!-- Scroll Reveal Animation Logic -->
     <script>
-        // Theme Toggle Logic
-        const themeToggle = document.getElementById('themeToggle');
-        const themeIcon = document.getElementById('themeIcon');
-        const htmlElement = document.documentElement;
-
-        themeToggle.addEventListener('click', () => {
-            if (htmlElement.getAttribute('data-bs-theme') === 'dark') {
-                htmlElement.setAttribute('data-bs-theme', 'light');
-                themeIcon.classList.replace('bi-moon-stars-fill', 'bi-sun-fill');
-            } else {
-                htmlElement.setAttribute('data-bs-theme', 'dark');
-                themeIcon.classList.replace('bi-sun-fill', 'bi-moon-stars-fill');
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
             }
-        });
-
-        // Initialize Scroll-Reveal or custom scroll animations can be added here
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
     </script>
+    
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

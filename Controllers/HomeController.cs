@@ -113,8 +113,8 @@ namespace EduFlow.Controllers
             ViewBag.Error = "User role not recognized.";
             return View();
 
-            ViewBag.Error = "Invalid credentials or access denied.";
-            return View();
+            //ViewBag.Error = "Invalid credentials or access denied.";
+            //return View();
         }
 
 
