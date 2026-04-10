@@ -202,58 +202,76 @@
     </div>
 </div>
  *@
-<!-- Recent Study Materials -->
-<div class="ef-card-redesign mb-4 shadow-sm border-0">
-    <div class="card-header-redesign bg-white border-0 p-4 pb-0">
-        <h5 style="color: #3b82f6;" class="fw-bold"><i class="bi bi-journal-bookmark-fill me-2"></i>New Study Materials</h5>
-        <a asp-action="Materials" asp-controller="Student" class="small text-decoration-none fw-bold">Browse All</a>
-    </div>
-    <div class="card-body p-4">
-        <div class="row g-3">
-            @foreach (var m in (IEnumerable<EduFlow.Models.MaterialModel>)ViewBag.RecentMaterials)
-            {
-                <div class="col-md-4">
-                    <a href="@m.FileUrl" target="_blank" class="text-decoration-none">
-                        <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4 transform-hover">
-                            <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-pdf-fill" style="color: #ee1515;"></i></div>
-                            <div class="flex-grow-1 overflow-hidden">
-                                <div class="fw-bold text-dark text-truncate">@m.Title</div>
-                                <div class="text-muted smaller">@m.Subject • @m.CreatedAt.ToString("MMM dd")</div>
+<!-- Second Row: Materials & Assignments -->
+<div class="row g-4 mb-4">
+    <!-- Recent Study Materials -->
+    <div class="col-lg-6">
+        <div class="ef-card-redesign h-100 shadow-sm border-0 d-flex flex-column">
+            <div class="card-header-redesign bg-white border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
+                <h5 style="color: #3b82f6;" class="fw-bold mb-0"><i class="bi bi-journal-bookmark-fill me-2"></i>New Study Materials</h5>
+                <a asp-action="Materials" asp-controller="Student" class="small text-decoration-none fw-bold">Browse All</a>
+            </div>
+            <div class="card-body p-4 flex-grow-1">
+                <div class="d-flex flex-column gap-3 h-100">
+                    @foreach (var m in (IEnumerable<EduFlow.Models.MaterialModel>)ViewBag.RecentMaterials)
+                    {
+                        <a href="@m.FileUrl" target="_blank" class="text-decoration-none">
+                            <div class="horizontal-item-card mb-0 border shadow-sm p-3 transform-hover h-100">
+                                <div class="item-icon-box bg-white border shadow-sm" style="background: #fef2f2 !important;"><i class="bi bi-file-earmark-pdf-fill" style="color: #ee1515;"></i></div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <div class="fw-bold text-dark text-truncate">@m.Title</div>
+                                    <div class="text-muted smaller">@m.Subject • @m.CreatedAt.ToString("MMM dd")</div>
+                                </div>
+                                <i class="bi bi-download text-muted ms-2 ps-2 border-start"></i>
                             </div>
+                        </a>
+                    }
+                    @if (!((IEnumerable<EduFlow.Models.MaterialModel>)ViewBag.RecentMaterials).Any())
+                    {
+                        <div class="text-center py-5 text-muted small my-auto">
+                            <i class="bi bi-folder-x fs-2 d-block mb-2 text-opacity-50"></i>
+                            <span class="fw-medium">No new materials found.</span>
                         </div>
-                    </a>
+                    }
                 </div>
-            }
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Assignments Section -->
-<div class="ef-card-redesign mb-4 shadow-sm border-0">
-    <div class="card-header-redesign bg-white border-0 p-4 pb-0">
-        <h5 style="color: #ef4444;" class="fw-bold"><i class="bi bi-file-earmark-text-fill me-2"></i>Recent Assignments</h5>
-        <a asp-action="Assignments" asp-controller="Student" class="small text-decoration-none fw-bold">View All</a>
-    </div>
-    <div class="card-body p-4">
-        <div class="row g-3 text-start">
-            @foreach (var a in (IEnumerable<EduFlow.Models.AssignmentModel>)ViewBag.RecentAssignmentsOrdered)
-            {
-                <div class="col-md-4">
-                    <div class="horizontal-item-card mb-0 border shadow-sm py-4 px-4 flex-column align-items-start text-start transform-hover">
-                        <div class="d-flex gap-3 w-100 mb-3">
-                            <div class="item-icon-box bg-white border"><i class="bi bi-file-earmark-plus" style="color: #ef4444;"></i></div>
-                            <div class="flex-grow-1 overflow-hidden">
-                                <div class="fw-bold text-dark text-truncate">@a.Title</div>
-                                <div class="text-muted smaller">@a.Course?.Title</div>
+    <!-- Assignments Section -->
+    <div class="col-lg-6">
+        <div class="ef-card-redesign h-100 shadow-sm border-0 d-flex flex-column">
+            <div class="card-header-redesign bg-white border-0 p-4 pb-0 d-flex justify-content-between align-items-center">
+                <h5 style="color: #ef4444;" class="fw-bold mb-0"><i class="bi bi-file-earmark-text-fill me-2"></i>Recent Assignments</h5>
+                <a asp-action="Assignments" asp-controller="Student" class="small text-decoration-none fw-bold">View All</a>
+            </div>
+            <div class="card-body p-4 flex-grow-1">
+                <div class="d-flex flex-column gap-3 h-100">
+                    @foreach (var a in (IEnumerable<EduFlow.Models.AssignmentModel>)ViewBag.RecentAssignmentsOrdered)
+                    {
+                        <div class="horizontal-item-card mb-0 border shadow-sm p-3 flex-column align-items-start text-start transform-hover h-100">
+                            <div class="d-flex gap-3 w-100 mb-2 align-items-center">
+                                <div class="item-icon-box bg-white border shadow-sm" style="background: #fef2f2 !important;"><i class="bi bi-file-earmark-plus" style="color: #ef4444;"></i></div>
+                                <div class="flex-grow-1 overflow-hidden">
+                                    <div class="fw-bold text-dark text-truncate">@a.Title</div>
+                                    <div class="text-muted smaller">@a.Course?.Title</div>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center w-100 mt-2 px-1">
+                                <span class="text-muted smaller fw-medium"><i class="bi bi-calendar-event me-1"></i>Due: @a.DueDate.ToString("MMM dd")</span>
+                                <a asp-action="Assignments" asp-controller="Student" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 smaller fw-bold">View Details</a>
                             </div>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center w-100">
-                            <span class="text-muted smaller">Due: @a.DueDate.ToString("MMM dd")</span>
-                            <a asp-action="Assignments" asp-controller="Student" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 smaller fw-bold">View Details</a>
+                    }
+                    @if (!((IEnumerable<EduFlow.Models.AssignmentModel>)ViewBag.RecentAssignmentsOrdered).Any())
+                    {
+                        <div class="text-center py-5 text-muted small my-auto">
+                            <i class="bi bi-clipboard-x fs-2 d-block mb-2 text-opacity-50"></i>
+                            <span class="fw-medium">No recent assignments found.</span>
                         </div>
-                    </div>
+                    }
                 </div>
-            }
+            </div>
         </div>
     </div>
 </div>

@@ -43,7 +43,7 @@ namespace EduFlow.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Login(string username, string password)
+        public async Task<IActionResult> Login(string username, string password, string loginType = null)
         {
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
@@ -51,23 +51,41 @@ namespace EduFlow.Controllers
                 return View();
             }
 
-            // 1. Find user by Username or Email (Case-insensitive for most SQL collations)
-            var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Username == username || u.Email == username);
+            UserModel user = null;
 
-            if (user == null)
+            if (loginType == "student")
             {
-                // Fallback: Check if the username is an Enrollment Number in the Students table
-                var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber == username);
-                if (student != null && student.User != null)
+                if (username.Contains("@"))
                 {
-                    user = student.User;
+                    var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Email == username);
+                    if (student != null) user = student.User;
                 }
                 else
                 {
-                    ViewBag.Error = "No account found with this username, email, or enrollment number.";
-                    return View();
+                    var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber == username);
+                    if (student != null) user = student.User;
                 }
+            }
+            else
+            {
+                // Original logic for Admin
+                user = await _context.Users
+                    .FirstOrDefaultAsync(u => u.Username == username || u.Email == username);
+
+                if (user == null)
+                {
+                    var student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber == username);
+                    if (student != null && student.User != null)
+                    {
+                        user = student.User;
+                    }
+                }
+            }
+
+            if (user == null)
+            {
+                ViewBag.Error = "No account found with this username, email, or enrollment number.";
+                return View();
             }
 
             // 2. Check password
@@ -145,8 +163,15 @@ namespace EduFlow.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SetPassword(string token, string password)
+        public async Task<IActionResult> SetPassword(string token, string password, string confirmPassword)
         {
+            if (password != confirmPassword)
+            {
+                ViewBag.Error = "Passwords do not match.";
+                ViewBag.Token = token;
+                return View();
+            }
+
             if (string.IsNullOrEmpty(password) || password.Length < 6)
             {
                 ViewBag.Error = "Password must be at least 6 characters long.";
@@ -190,22 +215,18 @@ namespace EduFlow.Controllers
 
             username = username.Trim().ToLower();
 
-            var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Username.ToLower() == username || u.Email.ToLower() == username);
-
             StudentModel? student = null;
+            UserModel user = null;
 
-            if (user == null)
+            if (username.Contains("@"))
             {
-                student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber.ToLower() == username || s.Email.ToLower() == username);
-                if (student != null && student.User != null)
-                {
-                    user = student.User;
-                }
+                student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Email.ToLower() == username);
+                if (student != null) user = student.User;
             }
-            else 
+            else
             {
-                student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == user.Id);
+                student = await _context.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.EnrollmentNumber.ToLower() == username);
+                if (student != null) user = student.User;
             }
 
             if (user != null && student != null)
@@ -268,8 +289,15 @@ namespace EduFlow.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> ResetPassword(string token, string password)
+        public async Task<IActionResult> ResetPassword(string token, string password, string confirmPassword)
         {
+            if (password != confirmPassword)
+            {
+                ViewBag.Error = "Passwords do not match.";
+                ViewBag.Token = token;
+                return View();
+            }
+
             if (string.IsNullOrEmpty(password) || password.Length < 6)
             {
                 ViewBag.Error = "Password must be at least 6 characters long.";

@@ -31,5 +31,7 @@ namespace EduFlow.Models
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
         public DateTime? ExpiresAt { get; set; }
+
+        public bool IsRead { get; set; } = false;
     }
 }

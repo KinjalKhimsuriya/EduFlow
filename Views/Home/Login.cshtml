@@ -86,10 +86,11 @@
 
                 <form asp-action="Login" method="post" class="space-y-6">
                     <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">ENROLLMENT NO.</label>
+                        <label class="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">ENROLLMENT NO OR EMAIL</label>
                         <div class="relative">
                             <i class="far fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-300"></i>
-                            <input type="text" name="username" placeholder="student@example.edu" required
+                            <input type="hidden" name="loginType" value="student" />
+                            <input type="text" name="username" placeholder="Enter Enrollment No or Email" required
                                    class="w-full bg-slate-50 border-2 border-slate-100 rounded-xl pl-11 pr-4 py-4 focus:ring-4 focus:ring-blue-500/10 focus:border-blue-500 transition outline-none text-slate-700 text-sm font-medium">
                         </div>
                     </div>

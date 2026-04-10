@@ -97,6 +97,32 @@ namespace EduFlow.Controllers
             return View();
         }
 
+        public async Task<IActionResult> Notifications()
+        {
+            int? studentUserId = HttpContext.Session.GetInt32("UserId");
+            var student = await _context.Students.FirstOrDefaultAsync(s => s.UserId == studentUserId);
+            if (student == null) return RedirectToAction("Login", "Home");
+
+            var notifications = await _context.Notifications
+                .Where(n => n.StandardId == 0 || n.StandardId == student.StandardId)
+                .OrderByDescending(n => n.CreatedAt)
+                .ToListAsync();
+
+            bool needsUpdate = false;
+            foreach (var n in notifications.Where(x => !x.IsRead))
+            {
+                n.IsRead = true;
+                needsUpdate = true;
+            }
+
+            if (needsUpdate)
+            {
+                await _context.SaveChangesAsync();
+            }
+
+            return View(notifications);
+        }
+
         public async Task<IActionResult> Materials()
         {
             int? studentUserId = HttpContext.Session.GetInt32("UserId");

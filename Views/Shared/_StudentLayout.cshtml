@@ -1,3 +1,23 @@
+@using Microsoft.AspNetCore.Http
+@using EduFlow.Database
+@inject EduFlowDB _context
+@{
+    int notificationCount = 0;
+    
+    // If the student is actively on the Notifications page, we can assume the unread count is 0.
+    bool viewingNotifications = ViewContext.RouteData.Values["controller"]?.ToString() == "Student" 
+                             && ViewContext.RouteData.Values["action"]?.ToString() == "Notifications";
+
+    var studentUserId = Context.Session.GetInt32("UserId");
+    if (studentUserId.HasValue && !viewingNotifications)
+    {
+        var student = _context.Students.FirstOrDefault(s => s.UserId == studentUserId);
+        if (student != null)
+        {
+            notificationCount = _context.Notifications.Count(n => (n.StandardId == 0 || n.StandardId == student.StandardId) && n.IsRead == false);
+        }
+    }
+}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,13 +60,24 @@
                     }
                     else
                     {
-                        <i class="bi bi-person-fill text-white fs-2 text-opacity-75"></i>
+                        <i class="bi bi-person-fill text-black-50 fs-2 text-opacity-75"></i>
                     }
                 </div>
                 <div>
                     <div class="fw-medium logo-text"><b>@Context.Session.GetString("FullName")</b></div>
                     <div class="small sidebar-subtitle">@Context.Session.GetString("StandardName")</div>
                 </div>
+                @if (notificationCount > 0)
+                {
+                    <div class="ms-auto position-relative ms-2">
+                        <a asp-action="Notifications" asp-controller="Student" class="bell-icon-wrapper position-relative">
+                            <i class="bi bi-bell-fill text-warning fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notification-badge">
+                                @notificationCount
+                            </span>
+                        </a>
+                    </div>
+                }
             </div>
         </div>
         <nav class="sidebar-nav">
@@ -56,7 +87,7 @@
             <a asp-action="Attendance" asp-controller="Student" class="nav-link"><i class="bi bi-person-check-fill"></i> Attendance</a>
             <a asp-action="Progress" asp-controller="Student" class="nav-link"><i class="bi bi-graph-up-arrow"></i> Progress Report</a>
             <a asp-action="Results" asp-controller="Student" class="nav-link"><i class="bi bi-award-fill"></i> Results</a>
-            <a asp-action="StudentNotifications" asp-controller="Notifications" class="nav-link"><i class="bi bi-bell-fill"></i> Notifications</a>
+            <a asp-action="Notifications" asp-controller="Student" class="nav-link"><i class="bi bi-bell-fill"></i> Notifications</a>
             <a asp-action="Submissions" asp-controller="Student" class="nav-link"><i class="bi bi-cloud-upload-fill"></i> My Submissions</a>
             <a asp-action="Fees" asp-controller="Student" class="nav-link"><i class="bi bi-cash-stack"></i> My Fees</a>
             <a asp-action="Profile" asp-controller="Student" class="nav-link"><i class="bi bi-person-fill"></i> Profile</a>
